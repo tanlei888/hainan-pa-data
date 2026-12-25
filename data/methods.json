@@ -1,0 +1,582 @@
+{
+  "meta": {
+    "title": "公共管理实证研究方法库：适用条件、前提假设与常见失败原因",
+    "updated": "2026-12-26",
+    "scope": "面向公共管理（含行政管理、社会保障、土地资源管理、应急管理）实证研究的常用方法。偏重「什么时候该用、什么时候会废」，不是软件操作手册。",
+    "how_to_use": "先用 recommend_method 按研究问题类型和分析单位筛方法，再逐条看 key_assumptions 和 common_failures。方法选错或前提不满足，比数据质量差更容易让整篇论文作废。",
+    "disclaimer": "样本量下限是经验判断，不是硬阈值。同一方法在不同数据生成过程下功效差别很大，最终要自己跑功效分析。方法规范会随学界共识变化，投稿前以目标期刊当期的投稿须知为准。",
+    "principle": "选方法先看研究设计（有没有外生冲击、对照组从哪来），不是先看哪个方法「高级」。因果识别力来自制度背景和理论论证，不来自统计方法的复杂度。"
+  },
+  "question_types": [
+    {
+      "id": "causal-policy",
+      "name": "政策效应评估（因果识别）",
+      "desc": "想回答「这项政策/改革有没有效果、有多大」，需要识别反事实。"
+    },
+    {
+      "id": "association",
+      "name": "影响因素与相关关系",
+      "desc": "想回答「什么因素与某结果相关」，不承诺因果。"
+    },
+    {
+      "id": "description",
+      "name": "描述现状、趋势与结构",
+      "desc": "想回答「现在是什么样、怎么变的」，不做推断性因果声明。"
+    },
+    {
+      "id": "evaluation",
+      "name": "指数构建与综合评价",
+      "desc": "把多个指标合成一个得分，用来排序、分档或做回归的被解释变量。"
+    },
+    {
+      "id": "text-analysis",
+      "name": "政策文本量化",
+      "desc": "把政策文件的内容变成可统计的数值（强度、工具类型、演进阶段）。"
+    },
+    {
+      "id": "mechanism",
+      "name": "作用机制与渠道",
+      "desc": "基准效应确认后，追问「通过什么起作用」。"
+    },
+    {
+      "id": "qualitative",
+      "name": "定性研究：案例与过程追踪",
+      "desc": "不靠统计推断，靠证据链和过程重建解释机制。"
+    }
+  ],
+  "methods": [
+    {
+      "id": "descriptive-stats",
+      "name": "描述性统计与趋势分析",
+      "aliases": ["描述统计", "描述性分析"],
+      "question_types": ["description"],
+      "unit_levels": ["individual", "household", "firm", "city-county", "district", "province", "document", "mixed"],
+      "data_requirements": "单期截面或时间序列即可，不需要对照组，不需要面板结构。",
+      "min_sample": "无硬要求。极小样本（如海南全省年度生产安全事故 122 起）只适合做描述，不适合推断。",
+      "key_assumptions": [
+        "数据口径在所跨年份内保持一致",
+        "样本能代表你想描述的总体"
+      ],
+      "common_failures": [
+        "把描述性相关说成因果（「数据显示 X 提高的同时 Y 也提高，因此 X 导致 Y」）",
+        "跨年份口径变了但没声明，把不可比的两段数字画成一条趋势线",
+        "只报均值不报分布，掩盖了市县之间的巨大差异",
+        "小样本下过度解读百分比的波动"
+      ],
+      "not_for": [
+        "需要回答「是不是政策带来的」这类因果问题",
+        "需要检验研究假设"
+      ],
+      "hainan_note": "海南 19 个市县体量差异极大（海口、三亚与白沙、琼中不是一个量级）。报均值时最好同时给中位数和分布，或者按经济圈分组报。",
+      "software": "Stata: sum, tabstat, xtline；R: psych::describe, ggplot2；Python: pandas.describe",
+      "evidence_url": "https://egap.org/resource/10-things-your-null-result-might-mean/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "panel-fe",
+      "name": "面板固定效应 / 混合回归",
+      "aliases": ["双向固定效应", "TWFE", "个体时间固定效应", "混合 OLS"],
+      "question_types": ["association", "causal-policy"],
+      "unit_levels": ["city-county", "district", "firm", "household", "individual"],
+      "data_requirements": "个体 × 时间的面板数据，同一个体有多期观测。",
+      "min_sample": "没有普适下限。经验上：个体数少于 20 时标准误不可靠；聚类数少于 40 时聚类稳健标准误会系统性偏小，需要 wild cluster bootstrap 之类的修正。",
+      "key_assumptions": [
+        "不可观测的个体异质性与解释变量相关，但可以用个体固定效应吸收（这是选用固定效应的理由）",
+        "随机误差项在个体内部可能自相关，需要聚类到个体层面",
+        "如果把结果解释为因果，还需要假设解释变量的外生性——固定效应只能消掉不随时间变化的混杂"
+      ],
+      "common_failures": [
+        "只控制个体固定效应、不控制时间固定效应，导致共同趋势被误当成个体效应",
+        "标准误没有聚类，面板数据几乎必然存在个体内部自相关，不聚类会严重高估显著性",
+        "用 Hausman 检验的结果来「挑」模型，但不报告被舍弃的那个设定",
+        "把固定效应模型结果直接说成因果，忽略了随时间变化的遗漏变量",
+        "19 个市县这类小 N 面板里，加了太多控制变量导致自由度耗尽"
+      ],
+      "not_for": [
+        "只有一期截面数据（那就退化成 OLS，没有固定效应可言）",
+        "核心解释变量不随时间变化（会被个体固定效应完全吸收）",
+        "政策分批实施且处理效应异质——此时 TWFE 的因果解释可能失效，见 did-staggered"
+      ],
+      "hainan_note": "19 个市县 × 若干年。剔除三沙（数据大量缺失）后是 18 个体，个体数偏小，聚类稳健标准误会偏乐观，考虑 wild cluster bootstrap。三沙的处理方式（剔除 / 编码为「数据不详」/ 插补）要写进正文，不要悄悄删掉。",
+      "software": "Stata: xtreg y x, fe vce(cluster id) 或 reghdfe；R: fixest::feols；Python: linearmodels.PanelOLS",
+      "evidence_url": "https://psantanna.com/files/DiD_JEL.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "did-two-period",
+      "name": "两期双重差分",
+      "aliases": ["DID", "经典 DID", "2×2 DID"],
+      "question_types": ["causal-policy"],
+      "unit_levels": ["city-county", "district", "firm", "household", "individual", "province"],
+      "data_requirements": "处理组与对照组，且两组在政策前后各至少有一期观测。",
+      "min_sample": "处理组和对照组都要有足够个体。经验上每组少于 10 个体时推断很脆弱；只有 1 个处理个体时应改用合成控制。",
+      "key_assumptions": [
+        "平行趋势：若无政策，处理组与对照组的结果变量趋势应相同。这是 DID 的核心假设，不可直接检验，只能用政策前的多期数据做间接验证",
+        "无预期效应：个体在政策实施前不会提前调整行为",
+        "无溢出/干扰：处理组的行为不会影响对照组（SUTVA）",
+        "政策实施时点对所有处理组一致"
+      ],
+      "common_failures": [
+        "没有做平行趋势检验，或只报告政策前一期与基准期无差异就宣称平行趋势成立",
+        "对照组选得不当——用本来就会受政策影响的个体当对照（比如同一省份内相邻市县）",
+        "把政策前后的时间趋势直接当作政策效应，没做差分",
+        "政策实施当年既不算处理前也不算处理后，随手归到某一侧",
+        "只有政策前一期数据，无法检验平行趋势却仍宣称满足"
+      ],
+      "not_for": [
+        "政策分批、分地区先后实施（此时应改用 did-staggered）",
+        "只有一个处理个体且没有合适的对照组（改用 synthetic-control）",
+        "处理强度是连续变量（考虑连续 DID 或剂量-反应设计）"
+      ],
+      "hainan_note": "海南 19 个市县如果同时受同一省级政策影响，就缺少省内对照组，平行趋势无法在省内检验。此时要么引入省外对照（如其他自贸试验区或同类城市），要么放弃 DID 改用时间序列或合成控制。",
+      "software": "Stata: regress y did controls, vce(cluster id)；R: fixest::feols(y ~ did + controls | id + year, cluster = ~id)；Python: linearmodels",
+      "evidence_url": "https://psantanna.com/files/DiD_JEL.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "did-staggered",
+      "name": "交叠/多期双重差分（异质性稳健估计量）",
+      "aliases": ["多期 DID", "交错 DID", "staggered DID", "Callaway-Sant'Anna", "CS", "Sun-Abraham", "SA", "Borusyak-Jaravel-Spiess", "BJS", "Bacon 分解"],
+      "question_types": ["causal-policy"],
+      "unit_levels": ["city-county", "district", "firm", "household", "individual", "province"],
+      "data_requirements": "不同个体在不同时间点首次受到处理（交叠处理），且有从未处理或尚未处理的个体作为对照。",
+      "min_sample": "处理批次越多、每批个体越少，估计越不稳。每批只有两三个个体时，组别-时期 ATT 会很噪声。",
+      "key_assumptions": [
+        "平行趋势（可按批次分别成立，或条件于协变量成立）",
+        "无预期效应、无溢出",
+        "处理状态：若为吸收状态（一旦处理就持续），CS / SA / BJS 适用；若处理状态可逆或强度变化，考虑 dCDH",
+        "对照组选择：优先用 never-treated（从未处理）；若无，则用 not-yet-treated（尚未处理）"
+      ],
+      "common_failures": [
+        "仍然只用双向固定效应（TWFE）作为唯一结论。TWFE 在交叠处理 + 异质处理效应下是若干 2×2 比较的加权平均，其中包含「已处理组当对照组」的禁止比较，可能给出误导性的量级甚至符号相反的估计",
+        "没做 Goodman-Bacon 分解来诊断 TWFE 的权重构成",
+        "没有明确说明对照组是 never-treated 还是 not-yet-treated",
+        "没有报告处理时点分布表，读者无法判断批次结构",
+        "跑了一堆估计量，只挑显著的那个报告",
+        "混淆「无干净的从未处理组」的后果：事件研究里处理前系数会出现人为的预趋势，处理后系数会向零衰减"
+      ],
+      "not_for": [
+        "所有个体在同一时点受处理（那就用 did-two-period）",
+        "只有一个处理个体（用 synthetic-control）",
+        "处理强度连续变化且需要估计剂量-反应"
+      ],
+      "hainan_note": "海南省级政策往往是全省统一实施，市县之间没有交叠时点，这种情况下根本用不上交叠 DID——先确认政策是否真的分批落地。儋州与洋浦的合并口径、三沙的缺失都会改变批次结构。",
+      "key_empirical_finding": "Chiu 等（2026）重分析了 49 篇已发表的面板研究：换成异质性稳健估计量后，「不再拒绝零假设」的研究从 TWFE 下的 1 篇升到 12 篇。两位方法学家的解释是，主要原因不是 TWFE 点估计有偏，而是异质性稳健估计量的标准误更宽——同样的数据跨不过显著性门槛。所以「换用 CS 后不显著了」不是算错，是更诚实的推断。",
+      "software": "Stata: csdid、xthdidregress aipw、did_imputation、did_multiplegt、bacondecomp；R: did、fixest::sunab、HonestDiD；Python: differences、StatsPAI",
+      "evidence_url": "https://www.lianxh.cn/details/1805.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "psm-did",
+      "name": "倾向得分匹配 + 双重差分",
+      "aliases": ["PSM-DID", "倾向得分匹配"],
+      "question_types": ["causal-policy"],
+      "unit_levels": ["individual", "household", "firm", "city-county", "district"],
+      "data_requirements": "有足够多的协变量用于估计倾向得分，且处理组与对照组在协变量分布上有重叠。",
+      "min_sample": "处理组个体数明显少于对照组时会丢弃大量观测。匹配后有效样本可能只剩一小部分，需要报告匹配前后的样本量。",
+      "key_assumptions": [
+        "条件独立性：给定协变量后，是否受处理与潜在结果独立（不可直接检验）",
+        "共同支撑：处理组与对照组的倾向得分分布有重叠。重叠差就意味着有些个体根本匹配不到",
+        "匹配后的平行趋势"
+      ],
+      "common_failures": [
+        "把 PSM 当成消除内生性的万能药。PSM 只能平衡可观测变量，可观测变量的选择本身就是研究设计的一部分",
+        "不报告共同支撑域，匹配掉了多少个体、哪些个体被丢掉都不说",
+        "匹配后不做平衡性检验（标准化偏差、方差比）",
+        "先看结果显著再回头调整匹配方式（近邻/半径/核匹配、卡尺值）",
+        "匹配时用到了政策后的变量（不当控制），造成对处理效应的偏误"
+      ],
+      "not_for": [
+        "协变量很少、混杂主要来自不可观测因素",
+        "处理组与对照组几乎没有重叠",
+        "个体数太少（比如 19 个市县做 PSM，实际匹配空间很窄）"
+      ],
+      "hainan_note": "19 个市县做 PSM 的实际意义有限——处理组和对照组都只有个位数，匹配后可能只剩三四对。样本这么小的时候，直接把匹配当稳健性检验的一个环节即可，不要当成识别策略的支柱。",
+      "software": "Stata: psmatch2、psm2、teffects psmatch；R: MatchIt、WeightIt；Python: causalml、psmpy",
+      "evidence_url": "https://psantanna.com/files/DiD_JEL.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "rd-regression",
+      "name": "断点回归",
+      "aliases": ["RD", "RDD", "模糊断点", "清晰断点"],
+      "question_types": ["causal-policy"],
+      "unit_levels": ["individual", "household", "firm", "city-county", "district"],
+      "data_requirements": "有一个连续变量（驱动变量）在某个已知阈值处决定处理分配，且有阈值两侧足够密集的观测。",
+      "min_sample": "阈值两侧各自需要足够的观测密度。窄带宽下有效样本可能很小，需要报告带宽选择方式与敏感性。",
+      "key_assumptions": [
+        "驱动变量在阈值处不能被个体精确操控（无操纵）——需要用密度检验验证",
+        "阈值附近个体在其他方面连续可比",
+        "带宽选择合理，结果对带宽不敏感"
+      ],
+      "common_failures": [
+        "不做密度检验（McCrary / rddensity），无法排除操纵",
+        "只报一个带宽下的结果，不做带宽敏感性分析",
+        "没有报告协变量在阈值两侧的连续性检验",
+        "把断点处的局部效应（LATE）外推到全样本",
+        "阈值附近样本太少，核估计的边界效应严重"
+      ],
+      "not_for": [
+        "处理分配没有明确阈值",
+        "驱动变量是离散取值且跳跃点太多",
+        "需要估计总体平均效应而非阈值附近的局部效应"
+      ],
+      "hainan_note": "公共管理场景里常见的阈值：低保认定标准、养老金领取年龄、耕地保护红线面积、污染物排放限值、审批时限承诺。用之前先确认阈值是硬性的（清晰断点）还是存在违规（模糊断点，需用工具变量法）。",
+      "software": "Stata: rdrobust、rddensity、rdd、mcrobust；R: rdrobust、rddensity、rdd；Python: rdrobust 包",
+      "evidence_url": "https://xb.gdufe.edu.cn/news/gonggao/e29bfac1-a226-4c6d-8a25-8a17f0c1ca40.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "synthetic-control",
+      "name": "合成控制法",
+      "aliases": ["SCM", "合成控制", "广义合成控制"],
+      "question_types": ["causal-policy"],
+      "unit_levels": ["province", "city-county"],
+      "data_requirements": "一个或少数几个处理个体，加上一个足够大的潜在对照池，且有政策前多期数据来拟合权重。",
+      "min_sample": "对照池要足够大且与处理个体有可比性。政策前时期太短（少于 8-10 期）拟合权重会过拟合。",
+      "key_assumptions": [
+        "政策前的拟合效果足够好（合成个体能重现处理个体的历史路径）",
+        "对照池中无个体在同期受到同类政策影响",
+        "政策后不发生影响合成权重的新冲击"
+      ],
+      "common_failures": [
+        "政策前拟合很差（RMSPE 很大）却仍继续解释结果",
+        "不做安慰剂检验（把对照个体依次当作处理个体重新估计，看真实处理个体的效应是否排在极端位置）",
+        "对照池里混入了同期受同类政策影响的个体",
+        "把海南与经济结构差异极大的省份直接放进对照池，没有做筛选",
+        "政策前时期太短，权重过拟合"
+      ],
+      "not_for": [
+        "处理个体很多（那更适合 DID）",
+        "缺少高质量对照池",
+        "政策前时期很短"
+      ],
+      "hainan_note": "海南自贸港建设这类省级政策，天然适合做合成控制（海南为处理个体，其他省份为对照池）。关键是找到结构可比、且未同期受同类政策影响的对照省份——自贸试验区的其他省市（上海、广东、福建、辽宁、浙江、河南、湖北、重庆、四川、陕西）本身也是处理个体，不能直接当对照。",
+      "software": "Stata: synth、synth_runner、gsynth；R: Synth、gsynth、tidysynth；Python: pysyncon",
+      "evidence_url": "https://psantanna.com/files/DiD_JEL.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "iv-2sls",
+      "name": "工具变量法（两阶段最小二乘）",
+      "aliases": ["IV", "2SLS", "工具变量"],
+      "question_types": ["causal-policy", "association"],
+      "unit_levels": ["individual", "household", "firm", "city-county", "district", "province"],
+      "data_requirements": "一个与内生解释变量相关、但只通过该变量影响结果的工具变量。",
+      "min_sample": "弱工具变量在小样本下偏误严重。第一阶段 F 统计量是必查项。",
+      "key_assumptions": [
+        "相关性：工具变量与内生解释变量显著相关（可用第一阶段 F 检验）",
+        "排他性：工具变量只能通过内生解释变量影响结果变量——这条无法检验，只能靠制度背景论证",
+        "外生性：工具变量本身不受结果影响"
+      ],
+      "common_failures": [
+        "不报告第一阶段结果，或第一阶段 F 值很低却照样用（弱工具变量）",
+        "排他性论证只在引言里一句带过，没有制度层面的说明",
+        "工具变量的选择是事后试出来的——试了多个才找到显著的",
+        "用多个工具变量却不做过度识别检验（Sargan / Hansen J）",
+        "把工具变量估计出的 LATE 当成全样本平均效应"
+      ],
+      "not_for": [
+        "找不到有制度依据的工具变量（宁可用别的设计）",
+        "样本太小无法支撑两阶段估计",
+        "只想「让结果显著」——工具变量不是显著性工具"
+      ],
+      "hainan_note": "公共管理研究里常见的工具变量：地理类（到省会距离、地形起伏度）、历史类（历史上某项政策的覆盖情况）、邻近地区同类政策（需注意溢出）。选工具变量时，制度论证要比统计检验更受重视。",
+      "software": "Stata: ivregress 2sls、ivreg2、xtivreg2；R: AER::ivreg、fixest::feols（IV 设定）；Python: linearmodels.IV2SLS",
+      "evidence_url": "https://xb.gdufe.edu.cn/news/gonggao/e29bfac1-a226-4c6d-8a25-8a17f0c1ca40.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "mechanism-two-step",
+      "name": "机制检验（只考察 X→M 的两步法）",
+      "aliases": ["中介效应", "中介效应逐步法", "机制分析", "作用渠道", "江艇两步法"],
+      "question_types": ["mechanism"],
+      "unit_levels": ["individual", "household", "firm", "city-county", "district", "province"],
+      "data_requirements": "基准效应已确认，且有理论上可信的机制变量 M。",
+      "min_sample": "与基准模型一致。机制变量与处理变量高度相关时会因共线性降低功效。",
+      "key_assumptions": [
+        "M 到 Y 的因果关系在理论上足够直观，逻辑和时空关系足够接近，以至于不必用正式的因果推断手段去识别",
+        "能识别 X→M 的因果关系",
+        "关键约束：只有当识别 X→M 和 M→Y 的因果关系都比较容易时，中介效应检验才适用。观测性数据里两条都成立的情况很少"
+      ],
+      "common_failures": [
+        "照搬心理学的逐步法（X→Y、X→M、M→Y、加入 M 后 X 系数下降），逐步法在因果推断语境下偏误严重",
+        "把「加入 M 后 X 的系数变小」当作中介效应成立的证据——这只是一种试探性证据，论证力度有限",
+        "机制变量本身存在严重内生性却被忽略",
+        "机制是常识（「加大投入就会提高产出」），不构成贡献",
+        "M 与 X 高度共线导致功效低，却把不显著解读成「没有机制」"
+      ],
+      "not_for": [
+        "基准效应本身还没确认（没有可以被中介的效应）",
+        "M 到 Y 的因果关系不直观、需要正式识别",
+        "把机制分析当成论文的核心创新——江艇的原话是因果推断的首要目标是更干净的因果识别，机制分析要服务于这个目标"
+      ],
+      "hainan_note": "公共管理研究里常见的机制变量：财政投入、监管频次、政务服务办理时长、公众参与度、信息公开数量。选机制变量时优先挑那些「从 X 到 M」的制度链条写得清楚的，而不是从数据里试出来的。",
+      "key_empirical_finding": "《中国工业经济》近两年发表的 151 篇约简主义因果推断论文中，56.3% 做了中介效应分析、88.1% 做了调节效应分析——两者都已成标准化操作，正因如此误用也最普遍。",
+      "software": "Stata: 与基准模型相同的回归设定，只换被解释变量为 M；R: fixest；Python: linearmodels",
+      "evidence_url": "https://sem.bjtu.edu.cn:443/uploads/ueditor/file/20221006/1665023363757030.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "moderation-interaction",
+      "name": "调节效应 / 交互项模型",
+      "aliases": ["调节效应", "交互项", "异质性机制"],
+      "question_types": ["mechanism", "association"],
+      "unit_levels": ["individual", "household", "firm", "city-county", "district", "province"],
+      "data_requirements": "基准效应已确认，且有理论预期的调节变量。",
+      "min_sample": "交互项会消耗自由度，样本量需比基准模型更大。调节变量的取值要有足够变异。",
+      "key_assumptions": [
+        "因果关系的强度确实会随调节变量取值而变化（这是理论预期，不是数据里找出来的）",
+        "调节变量本身的位置：若调节变量在处理之后，用它做交互会引入对处理效应的偏误"
+      ],
+      "common_failures": [
+        "把调节变量当作「另一种中介」，混淆作用渠道与作用机制",
+        "交互项显著但主效应解释错了方向（低值和高值处的斜率要分别解释）",
+        "用连续变量做交互却不做中心化，导致主效应系数难以解释",
+        "在数据里试各种变量当调节变量，只报告显著的那个",
+        "调节变量是政策后变量（bad control）"
+      ],
+      "not_for": [
+        "基准效应还没确认",
+        "调节变量与处理变量高度共线",
+        "纯粹为了增加「机制分析」的篇幅"
+      ],
+      "hainan_note": "海南常见的调节变量：经济圈分组（海口经济圈 / 三亚经济圈 / 儋洋经济圈 / 滨海城市带 / 中部生态保育区）、城镇化率、是否为自贸港重点园区所在市县。这些分组来自统计公报注释，有官方依据，比自己按 GDP 分组更站得住。",
+      "software": "Stata: reg y x m x_m controls, vce(cluster id)；R: fixest::feols(y ~ x * m + controls | id + year)；Python: linearmodels",
+      "evidence_url": "https://sem.bjtu.edu.cn:443/uploads/ueditor/file/20221006/1665023363757030.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "heterogeneity-subgroup",
+      "name": "异质性分析（分组回归 + 组间系数差异检验）",
+      "aliases": ["异质性检验", "分组回归", "组间系数差异检验", "Chow 检验", "似不相关回归", "SUR"],
+      "question_types": ["mechanism", "association"],
+      "unit_levels": ["individual", "household", "firm", "city-county", "district", "province"],
+      "data_requirements": "有理论或现实依据的分组维度，且每组样本量足够。",
+      "min_sample": "每组都要有足够观测，分组后样本减半是常态。组太小时组内估计本身就不稳。",
+      "key_assumptions": [
+        "分组维度由理论预期或现实差异决定，不是从结果反推的",
+        "分组后每组仍满足基准模型的识别假设"
+      ],
+      "common_failures": [
+        "一个组显著、另一个组不显著，就直接说「存在异质性」——这是常见错误。不显著不等于系数相等，必须做组间系数差异检验",
+        "分组后每组样本太小，组内估计本身噪声极大",
+        "分组维度是看了结果之后才选的",
+        "异质性分析表格省略（部分期刊明确要求不可省略）",
+        "把分组结果当成因果结论，忽略了组间其他差异"
+      ],
+      "not_for": [
+        "分组维度没有理论依据",
+        "分组后某组样本量过小",
+        "只为了凑「进一步分析」的篇幅"
+      ],
+      "hainan_note": "海南做异质性分析天然有官方分组可用（5 个经济圈）。但要注意：海口经济圈 5 个市县、三亚经济圈 4 个、儋洋经济圈 1 个（儋州）、中部生态保育区 4 个——分组后每组个体数极少，组内估计不稳，务必报告组间系数差异检验而不是只看显著性。",
+      "software": "Stata: reg ..., vce(cluster id) 后用 suest、bdiff、bootstrap 检验；R: fixest + clubSandwich；Python: linearmodels + 自写 bootstrap",
+      "evidence_url": "https://xb.gdufe.edu.cn/news/gonggao/e29bfac1-a226-4c6d-8a25-8a17f0c1ca40.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "policy-text-quant",
+      "name": "政策文本量化（内容分析）",
+      "aliases": ["内容分析", "文本量化", "政策工具强度", "词频分析", "文本相似度"],
+      "question_types": ["text-analysis", "description", "evaluation"],
+      "unit_levels": ["document"],
+      "data_requirements": "有明确边界、可完整获取的政策文件集合，以及一套可靠的编码框架。",
+      "min_sample": "文本数量没有硬下限，但编码框架的类目数越多，需要的文本量越大。类目间一致性检验（Krippendorff's alpha、Cohen's kappa）是必做项。",
+      "key_assumptions": [
+        "编码框架有理论依据（政策工具类型、效力层级、目标维度等），不是从数据里归纳出来的",
+        "编码者之间的一致性达标",
+        "文本集合有明确纳入排除标准"
+      ],
+      "common_failures": [
+        "只做词频统计，不做人工编码验证——词频高不等于政策强度大",
+        "不报告编码者间一致性，单人编码无法排除主观性",
+        "纳入排除标准模糊，文本集合随检索式变化",
+        "把效力状态已废止的文件算进去（海南法规政策文件库里失效和废止文件也在库中）",
+        "词典法用的词典没有说明来源与构建过程"
+      ],
+      "not_for": [
+        "无法完整获取文本集合",
+        "政策文件数量太少（几个文件做量化意义不大）",
+        "只想要一个「政策强度」数字但不愿说明怎么算的"
+      ],
+      "hainan_note": "海南自贸港法规政策文件库有 6000+ 份带效力状态的文件，是做文本量化的现成语料。必须先按效力状态筛选，否则会把已废止政策算进去。另外政策文件的发布时间与实际施行时间常不一致，做时间序列时要用施行日期。",
+      "software": "Python: jieba、scikit-learn、gensim、pyltp；R: quanteda、tidytext；Stata: 不适合，建议用 Python/R",
+      "evidence_url": "https://xb.gdufe.edu.cn/news/gonggao/e29bfac1-a226-4c6d-8a25-8a17f0c1ca40.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "entropy-weight-index",
+      "name": "熵值法 / 综合评价指数构建",
+      "aliases": ["熵值法", "熵权法", "综合评价", "指数构建", "TOPSIS"],
+      "question_types": ["evaluation", "description"],
+      "unit_levels": ["city-county", "district", "province", "firm"],
+      "data_requirements": "多个可比的原始指标，且各指标在不同个体间有变异。",
+      "min_sample": "个体数太少时权重完全由个别个体的数据决定，跨年份算出的权重不稳定。",
+      "key_assumptions": [
+        "各指标方向一致或已做正向化处理",
+        "指标之间可以线性加权（有理论依据）",
+        "权重的客观性：熵值法的「客观」只意味着由数据变异决定，不意味着比主观赋权更正确"
+      ],
+      "common_failures": [
+        "把熵值法说成「客观赋权」，掩盖了指标选择本身就是主观的",
+        "跨年份分别算权重，导致不同年份的指数不可比（要么统一用基期权重，要么明确说明是逐年重算）",
+        "指标有负值或量纲差异极大却直接算",
+        "某指标在所有个体上几乎无变异，熵值法会赋给它接近零的权重——这不是发现，是数据问题",
+        "用算出来的指数做回归却不说明指数是怎么构建的"
+      ],
+      "not_for": [
+        "指标之间关系复杂、不能线性加权",
+        "个体数太少（如 19 个市县、指标却有 20 个）",
+        "需要与其他研究横向比较得分——权重不同则分数不可比"
+      ],
+      "hainan_note": "海南有现成的官方指标体系可用：自贸港营商环境评价指标体系（市县 61 项 / 园区 37 项 / 省级全部）。但三层指标集不同，不能跨层比得分。自己重新算一套指数之前，先确认官方体系能不能直接用——用官方体系比自己造一套更有说服力。",
+      "software": "Stata: 自写循环；R: entropyWeight、TOPSIS；Python: 自写 numpy/pandas",
+      "evidence_url": "https://xb.gdufe.edu.cn/news/gonggao/e29bfac1-a226-4c6d-8a25-8a17f0c1ca40.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "spatial-econometrics",
+      "name": "空间计量（空间自相关与空间杜宾模型）",
+      "aliases": ["空间计量", "空间杜宾模型", "SDM", "空间自相关", "Moran's I"],
+      "question_types": ["association", "causal-policy"],
+      "unit_levels": ["city-county", "district", "province"],
+      "data_requirements": "个体有明确的地理空间位置，能构建空间权重矩阵，且个体数足够。",
+      "min_sample": "空间计量对个体数要求高。19 个市县做空间计量属于勉强可用，权重矩阵的设定会极大影响结果。",
+      "key_assumptions": [
+        "空间权重矩阵的设定合理（邻接、距离、经济距离）——这是研究设计的一部分，不是技术细节",
+        "空间溢出是真实存在的机制，不是拟合残差的副产品"
+      ],
+      "common_failures": [
+        "权重矩阵试了邻接、距离、经济距离好几种，只报显著的那个",
+        "不做 Moran's I 检验就直接上空间计量模型",
+        "把空间权重矩阵的选择当成稳健性检验的附属品，实际上它决定了结论",
+        "把海南岛当作连续空间，但海南与大陆之间隔琼州海峡，邻接矩阵的设定要说明",
+        "个体数太少时，SAR/SDM/SE 三个模型互相比较没有意义"
+      ],
+      "not_for": [
+        "个体没有明确空间关系",
+        "个体数太少（如只有 8-10 个）",
+        "只是想加一个「更高级」的模型"
+      ],
+      "hainan_note": "19 个市县里，三沙是孤岛（不在任何经济圈分组内），海口与三亚不接壤，琼海、万宁等沿海市县呈带状分布。构建邻接矩阵时必须说明这些特例的处理方式。儋州含洋浦经济开发区，洋浦是自贸港重点园区，产业结构与儋州本地差异很大——空间单元是儋州整体还是分开，要先决定。",
+      "software": "Stata: spreg、spatreg、spatwmat；R: spatialreg、spdep、sf；Python: spreg、geopandas、libpysal",
+      "evidence_url": "https://xb.gdufe.edu.cn/news/gonggao/e29bfac1-a226-4c6d-8a25-8a17f0c1ca40.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "survey-sem",
+      "name": "问卷调查 + 结构方程模型",
+      "aliases": ["问卷", "SEM", "结构方程", "PLS-SEM", "验证性因子分析", "CFA"],
+      "question_types": ["association", "mechanism"],
+      "unit_levels": ["individual", "household", "firm"],
+      "data_requirements": "自己发问卷回收的原始数据，含量表题项。",
+      "min_sample": "SEM 对样本量要求高，经验上至少 200 个有效样本，复杂模型需要更多。量表题项数与样本量的比值通常建议不低于 1:10。",
+      "key_assumptions": [
+        "量表通过了信效度检验（Cronbach's alpha、组合信度、收敛效度、区分效度）",
+        "样本能代表目标总体——便利抽样（微信群、同学朋友）无法满足这条",
+        "模型设定有理论依据，不是用修正指数改到拟合达标为止"
+      ],
+      "common_failures": [
+        "便利抽样却把结论推广到全体公众",
+        "不报信效度，只报路径系数和显著性",
+        "用修正指数反复调整模型直到拟合指标达标（数据驱动修改，理论依据缺失）",
+        "把问卷的横截面相关关系解释成因果",
+        "有效回收率过低却不做无应答偏差检验",
+        "量表直接翻译自国外文献但没做本土化检验"
+      ],
+      "not_for": [
+        "没有量表、只有几个自编单题",
+        "样本量太小",
+        "想用问卷证明因果关系（横截面问卷无法识别因果）"
+      ],
+      "hainan_note": "问卷是公共管理研究里个体层面数据的主要来源（公开渠道没有个体层面数据）。但问卷的成本和周期要算进开题的技术路线：预调研、正式发放、回收清洗通常要两三个月。学术型硕士做问卷需要伦理审查的，问卷里涉及个人信息时先确认学校要求。",
+      "software": "Stata: sem、gsem；R: lavaan、seminr（PLS）；Python: semopy；Amos / Mplus 也可以",
+      "evidence_url": "https://www.keyanxiezuo.com/daily/details/984",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "case-process-tracing",
+      "name": "案例研究与过程追踪",
+      "aliases": ["案例研究", "过程追踪", "process tracing", "定性比较分析", "QCA"],
+      "question_types": ["qualitative", "mechanism"],
+      "unit_levels": ["province", "city-county", "district", "firm", "document"],
+      "data_requirements": "案例的完整过程材料：政策文本、官方报告、访谈记录、媒体报道、时间线。",
+      "min_sample": "单案例研究需要案例本身有足够的过程细节可挖；多案例比较需要每个案例都有可比材料。",
+      "key_assumptions": [
+        "案例选择有理论依据（典型案例、极端案例、最可能/最不可能案例），不是挑好讲的",
+        "过程追踪的证据链能区分竞争性解释",
+        "研究者对材料来源的可靠性有判断"
+      ],
+      "common_failures": [
+        "案例选择理由写成「因为数据可得」，不是理论依据",
+        "只堆材料不分析，变成政策文件汇编",
+        "结论超出案例能支撑的范围",
+        "过程追踪时没有明确列出竞争性解释，无法说明为什么排除其他解释",
+        "把访谈材料当事实引用，不说明访谈对象与时间",
+        "定性研究不做三角验证（同一事实用多个独立来源印证）"
+      ],
+      "not_for": [
+        "需要估计政策效应的量级",
+        "需要推广到更大总体",
+        "材料无法支撑过程重建"
+      ],
+      "hainan_note": "海南大学有校内独有的实践渠道：海南省规范性文件备案审查研究中心 2024 年 7 月设在海南大学，一年提交审查研究报告 60 余份。这是公共管理方向学生接触实践数据与访谈的天然入口，但可用性取决于导师与学院安排，不能在开题时假设一定拿得到。",
+      "software": "不依赖统计软件。QCA 可用 fsQCA、Tosmana、Stata 的 fuzzy 包",
+      "evidence_url": "https://www.keyanxiezuo.com/daily/details/984",
+      "verified": "2026-12-26"
+    }
+  ],
+  "reporting_requirements": {
+    "source": "《广东财经大学学报》实证类论文写作规范（2026-08-03 公布）",
+    "source_url": "https://xb.gdufe.edu.cn/news/gonggao/e29bfac1-a226-4c6d-8a25-8a17f0c1ca40.htm",
+    "note": "这是单家期刊的要求，但反映了国内经管类期刊的普遍期望。投稿前务必读目标期刊当期的投稿须知。",
+    "items": [
+      {
+        "item": "准实验设计的有效性检验",
+        "requirement": "研究方法为 DID 等准实验设计时，须在实证结果部分报告平行趋势检验、安慰剂检验等有效性检验结果"
+      },
+      {
+        "item": "内生性处理",
+        "requirement": "须识别潜在内生性问题并采用适当方法处理（工具变量法、双重差分、倾向得分匹配、断点回归等）。初稿须列示完整检验结果表格，正文详述方法原理与检验结论；正式出版时辅助性表格可从简或留存备索"
+      },
+      {
+        "item": "稳健性检验",
+        "requirement": "须通过更换变量测度、调整样本范围、变换模型设定等多种方式进行，初稿须完整报告各项检验结果"
+      },
+      {
+        "item": "异质性分析",
+        "requirement": "应根据理论预期或现实差异，从区域、行业、企业特征等维度考察。异质性分析表格不可省略，正文须对结果充分解读"
+      },
+      {
+        "item": "机制分析",
+        "requirement": "须有理论依据并采用规范计量方法验证，避免简单化的「两步法」误用"
+      },
+      {
+        "item": "研究假设",
+        "requirement": "以 3-5 个为宜，表述清晰、具体、可检验。须基于理论内涵、已有实证结论或经验事实推导，避免仅凭主观判断建立假设"
+      },
+      {
+        "item": "变量定义",
+        "requirement": "须逐一说明被解释变量、核心解释变量、中介（或机制）变量、调节变量及控制变量的测度方式与依据。所有变量均应在描述性统计表中完整报告"
+      },
+      {
+        "item": "数据来源",
+        "requirement": "简明准确说明来源、时间跨度、筛选标准及处理过程。若涉及问卷调查或实验数据，须说明样本获取方式与有效样本量。数据来源描述应足以保证研究的可重复性"
+      },
+      {
+        "item": "参考文献",
+        "requirement": "总数控制在 35 篇以内，主要引用近 5 年的高质量文献。未公开发表的资料一般不宜引用。著录格式参照 GB/T 7714-2025"
+      },
+      {
+        "item": "政策建议",
+        "requirement": "篇幅不少于 800 字，须与结论形成对应关系，避免脱离研究发现的泛泛之谈"
+      },
+      {
+        "item": "摘要",
+        "requirement": "400 字以内，含研究目的、研究方法（数据/模型/分析框架）、主要结果、结论"
+      }
+    ],
+    "verified": "2026-12-26"
+  }
+}

@@ -26,7 +26,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 
 SERVER_NAME = "hainan-pa-data"
-SERVER_VERSION = "0.2.0"
+SERVER_VERSION = "0.3.0"
 
 # 客户端请求的协议版本如果在这里，就原样回给它；否则回我们的默认版本。
 SUPPORTED_PROTOCOLS = ["2026-07-28", "2025-06-18", "2025-03-26", "2024-11-05"]
@@ -80,6 +80,22 @@ def all_topics() -> list:
 
 def all_pitfalls() -> list:
     return data("pitfalls.json").get("pitfalls", [])
+
+
+def methods_doc() -> dict:
+    return data("methods.json")
+
+
+def all_methods() -> list:
+    return methods_doc().get("methods", [])
+
+
+def all_question_types() -> list:
+    return methods_doc().get("question_types", [])
+
+
+def diagnostics_doc() -> dict:
+    return data("diagnostics.json")
 
 
 # --------------------------------------------------------------------------
@@ -454,6 +470,180 @@ def tool_assess_feasibility(args: dict) -> dict:
     })
 
 
+# ---- 方法库与不显著排查 ----
+
+def _valid_question_types() -> set:
+    return {q["id"] for q in all_question_types()}
+
+
+def _check_question_type(qt: str | None) -> str | None:
+    """校验 question_type，返回错误信息或 None。"""
+    if qt in (None, "", "all"):
+        return None
+    if qt not in _valid_question_types():
+        return (
+            f"未知问题类型 '{qt}'。可用类型："
+            + "、".join(f"{q['id']}（{q['name']}）" for q in all_question_types())
+        )
+    return None
+
+
+def _slim_method(m: dict) -> dict:
+    """列表视图：给够判断所需的，完整条目走 get_method。"""
+    keep = [
+        "id", "name", "aliases", "question_types",
+        "unit_levels", "min_sample", "hainan_note",
+    ]
+    out = {k: m[k] for k in keep if k in m}
+    out["failure_count"] = len(m.get("common_failures", []))
+    return out
+
+
+def tool_recommend_method(args: dict) -> dict:
+    """
+    按研究问题类型、分析单位、是否分批实施推荐方法。
+    重点不是「哪个方法高级」，而是前提假设和常见失败原因。
+    """
+    qt = args.get("question_type")
+    err = _check_question_type(qt)
+    if err:
+        return _err(err)
+
+    unit = args.get("unit_of_analysis") or ""
+    if unit and unit not in UNIT_LABELS:
+        return _err(
+            "unit_of_analysis 只能是："
+            + "、".join(f"{k}（{v}）" for k, v in UNIT_LABELS.items())
+        )
+
+    staggered = bool(args.get("staggered_treatment"))
+    keyword = args.get("keyword", "")
+
+    hits = []
+    for m in all_methods():
+        if qt and qt != "all" and qt not in m.get("question_types", []):
+            continue
+        levels = m.get("unit_levels", [])
+        if unit and levels and unit not in levels:
+            continue
+        score = _keyword_score(m, keyword)
+        if score < MATCH_THRESHOLD:
+            continue
+        entry = _slim_method(m)
+        entry["match_score"] = round(score, 2)
+        hits.append(entry)
+
+    hits.sort(key=lambda x: -x["match_score"])
+
+    warnings = []
+    if staggered:
+        warnings.append(
+            "政策分批实施时，双向固定效应（TWFE）不能作为唯一结论。"
+            "TWFE 是若干 2×2 比较的加权平均，其中包含「已处理组当对照组」的禁止比较，"
+            "处理效应异质时可能给出误导性的量级甚至符号相反的估计。"
+            "应把 did-staggered（CS / SA / BJS）作为主结果，或至少作为稳健性检验。"
+        )
+    if unit in MICRO_UNITS:
+        warnings.append(
+            f"你的分析单位是「{UNIT_LABELS[unit]}」。本目录的数据源里没有任何微观数据，"
+            "个体/家庭/企业层面的数据要靠自己发问卷或正式申请，"
+            "相应地方法也要走 survey-sem 或自己设计的路径。"
+        )
+    if not hits:
+        warnings.append(
+            "没有匹配的方法。放宽 question_type 或 unit_of_analysis，"
+            "或用 get_method 直接查某个方法的完整条目。"
+        )
+
+    return _ok({
+        "query": {
+            "question_type": qt or "all",
+            "unit_of_analysis": unit or "未指定",
+            "staggered_treatment": staggered,
+            "keyword": keyword,
+        },
+        "match_count": len(hits),
+        "methods": hits,
+        "warnings": warnings,
+        "reporting_requirements": methods_doc().get("reporting_requirements"),
+        "principle": methods_doc()["meta"].get("principle"),
+        "next_steps": [
+            "对候选方法调 get_method，看完整的前提假设、常见失败原因和不适用情形",
+            "把 key_assumptions 逐条对照你的研究设计，写进开题报告的方法部分",
+            "common_failures 是审稿人最爱问的地方，提前想好怎么答",
+            "方法选定后，用 assess_feasibility 核数据能不能支撑这个设计",
+        ],
+    })
+
+
+def tool_get_method(args: dict) -> dict:
+    mid = args.get("method_id", "")
+    for m in all_methods():
+        if m["id"] == mid:
+            return _ok(m)
+    return _err(
+        f"没有 id 为 '{mid}' 的方法。可用 id："
+        + "、".join(m["id"] for m in all_methods())
+    )
+
+
+def tool_diagnose_insignificance(args: dict) -> dict:
+    """
+    结果不显著怎么查、怎么写。返回六步排查清单、禁止动作、
+    三种证据状态的写法、合规表述模板与功效要点。
+    """
+    method_ref = (args.get("method") or "").strip()
+    staggered = bool(args.get("staggered_treatment"))
+    keyword = (args.get("keyword") or "").strip()
+
+    doc = diagnostics_doc()
+    steps = doc.get("six_steps", [])
+    if keyword:
+        matched = [s for s in steps if _matches_keywords(s, keyword)]
+        if matched:
+            steps = matched
+
+    matched_method = None
+    if method_ref:
+        ref_low = method_ref.lower()
+        for m in all_methods():
+            aliases = [a.lower() for a in m.get("aliases", [])]
+            if m["id"] == method_ref or ref_low in aliases:
+                matched_method = {
+                    "id": m["id"],
+                    "name": m["name"],
+                    "key_assumptions": m.get("key_assumptions", []),
+                    "common_failures": m.get("common_failures", []),
+                    "not_for": m.get("not_for", []),
+                }
+                break
+
+    result = {
+        "principle": doc["meta"]["principle"],
+        "query": {
+            "method": method_ref or "未指定",
+            "staggered_treatment": staggered,
+            "keyword": keyword or "未指定",
+        },
+        "matched_method": matched_method,
+        "six_steps": steps,
+        "three_states": doc.get("three_states", []),
+        "forbidden_actions": doc.get("forbidden_actions", []),
+        "compliant_phrases": doc.get("compliant_phrases", []),
+        "power_notes": doc.get("power_notes"),
+        "value_of_null": doc.get("value_of_null"),
+        "reviewer_view": doc.get("reviewer_view"),
+    }
+    if staggered:
+        result["staggered_did_special"] = doc.get("staggered_did_special")
+    result["note"] = (
+        "排查顺序不要跳步：先把第一步的基础错误排除干净，再谈功效和设计问题。"
+        "forbidden_actions 里的动作不只是不体面——"
+        "涉及伪造、篡改或选择性隐瞒会触及科研失信。"
+    )
+    return _ok(result)
+
+
 TOOLS = [
     {
         "name": "list_topics",
@@ -566,6 +756,74 @@ TOOLS = [
             "required": ["measures"],
         },
     },
+    {
+        "name": "recommend_method",
+        "description": "按研究问题类型、分析单位、是否分批实施推荐实证方法。每个方法给出样本量下限和海南特定提醒。返回前提假设数量与常见失败原因数量，完整条目用 get_method 查。政策分批实施时会给 TWFE 的警告。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "question_type": {
+                    "type": "string",
+                    "enum": [
+                        "causal-policy", "association", "description",
+                        "evaluation", "text-analysis", "mechanism", "qualitative",
+                    ],
+                    "description": "研究问题类型：causal-policy 政策效应评估 / association 影响因素 / description 描述现状 / evaluation 指数构建 / text-analysis 文本量化 / mechanism 作用机制 / qualitative 定性案例。不传表示全部。",
+                },
+                "unit_of_analysis": {
+                    "type": "string",
+                    "enum": [
+                        "individual", "household", "firm",
+                        "city-county", "district", "province", "document", "mixed",
+                    ],
+                    "description": "分析单位。个体/家庭/企业层面会额外提示数据要自己发问卷。",
+                },
+                "staggered_treatment": {
+                    "type": "boolean",
+                    "description": "政策是否分批、分地区先后实施。为 true 时会警告双向固定效应不能作为唯一结论。",
+                },
+                "keyword": {
+                    "type": "string",
+                    "description": "可选关键词补充，空格分隔按 AND 匹配。",
+                },
+            },
+        },
+    },
+    {
+        "name": "get_method",
+        "description": "按 id 取某个方法的完整条目：适用问题、需要的数据条件、样本量下限、前提假设、常见失败原因、不适用情形、海南特定提醒、软件命令、原始出处与核验日期。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "method_id": {
+                    "type": "string",
+                    "description": "方法 id，例如 panel-fe、did-staggered、mechanism-two-step、survey-sem。",
+                }
+            },
+            "required": ["method_id"],
+        },
+    },
+    {
+        "name": "diagnose_insignificance",
+        "description": "结果不显著怎么查、怎么写。返回六步排查清单（先排除基础错误，再谈功效与设计）、三种证据状态的写法、禁止动作（涉及科研失信）、合规表述模板、统计功效要点与审稿人视角。传 staggered_treatment=true 会附交叠 DID 的特别提醒。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "method": {
+                    "type": "string",
+                    "description": "正在用的方法 id 或常见叫法（如 did-staggered、TWFE、PSM-DID）。匹配上会附该方法自己的常见失败原因。",
+                },
+                "staggered_treatment": {
+                    "type": "boolean",
+                    "description": "政策是否分批实施。为 true 时附交叠 DID 的特别提醒（TWFE 换 CS/SA 后标准误变宽导致不显著，是更诚实的推断而非算错）。",
+                },
+                "keyword": {
+                    "type": "string",
+                    "description": "可选关键词，只保留相关的排查步骤，空格分隔按 AND 匹配。",
+                },
+            },
+        },
+    },
 ]
 
 HANDLERS = {
@@ -578,6 +836,9 @@ HANDLERS = {
     "get_opening_report_rules": tool_get_opening_report_rules,
     "list_journals": tool_list_journals,
     "assess_feasibility": tool_assess_feasibility,
+    "recommend_method": tool_recommend_method,
+    "get_method": tool_get_method,
+    "diagnose_insignificance": tool_diagnose_insignificance,
 }
 
 
@@ -769,6 +1030,7 @@ class MCPRequestHandler(BaseHTTPRequestHandler):
                 "tool_count": len(TOOLS),
                 "source_count": len(all_sources()),
                 "pitfall_count": len(all_pitfalls()),
+                "method_count": len(all_methods()),
             })
             return
         if path.rstrip("/") == MCP_PATH:
@@ -986,7 +1248,8 @@ def selftest() -> int:
         ok = ok and cond
 
     print("数据文件")
-    for name in ("sources.json", "pitfalls.json", "requirements.json", "journals.json"):
+    for name in ("sources.json", "pitfalls.json", "requirements.json",
+                 "journals.json", "methods.json", "diagnostics.json"):
         try:
             data(name)
             check(f"加载 {name}", True)
@@ -1039,6 +1302,31 @@ def selftest() -> int:
     check("能下到市县的数据源 ≥ 5 个",
           sum(1 for s in srcs if "city-county" in s.get("unit_levels", [])) >= 5)
 
+    print("方法库")
+    ms = all_methods()
+    mids = [m["id"] for m in ms]
+    check(f"方法 {len(ms)} 个", len(ms) > 0)
+    check("方法 id 无重复", len(mids) == len(set(mids)))
+    check("每个方法都有 evidence_url", all(m.get("evidence_url") for m in ms))
+    check("每个方法都有 verified", all(m.get("verified") for m in ms))
+    check("每个方法都有 key_assumptions", all(m.get("key_assumptions") for m in ms))
+    check("每个方法都有 common_failures", all(m.get("common_failures") for m in ms))
+    check("每个方法都有 not_for", all(m.get("not_for") for m in ms))
+    qtypes = _valid_question_types()
+    check(f"问题类型 {len(qtypes)} 个", len(qtypes) > 0)
+    bad_q = [m["id"] for m in ms if set(m.get("question_types", [])) - qtypes]
+    check("方法的 question_types 都指向已定义类型", not bad_q)
+    bad_ml = [m["id"] for m in ms if set(m.get("unit_levels", [])) - valid_levels]
+    check("方法的 unit_levels 取值都合法", not bad_ml)
+    diag = diagnostics_doc()
+    check("不显著排查有六步", len(diag.get("six_steps", [])) == 6)
+    check("六步序号连续", [s["step"] for s in diag.get("six_steps", [])] == [1, 2, 3, 4, 5, 6])
+    check("六步每步都有 evidence_url",
+          all(s.get("evidence_url") for s in diag.get("six_steps", [])))
+    check("有禁止动作清单", len(diag.get("forbidden_actions", [])) > 0)
+    check("有合规表述模板", len(diag.get("compliant_phrases", [])) > 0)
+    check("有三种证据状态", len(diag.get("three_states", [])) == 3)
+
     print("工具")
     for t in TOOLS:
         check(f"已注册 {t['name']}", t["name"] in HANDLERS)
@@ -1077,6 +1365,37 @@ def selftest() -> int:
           '"supporting_sources": []' not in r["content"][0]["text"])
     r = tool_assess_feasibility({"measures": ""})
     check("空 measures 返回 isError", r.get("isError") is True)
+
+    r = tool_recommend_method({"question_type": "causal-policy", "unit_of_analysis": "city-county"})
+    rm = json.loads(r["content"][0]["text"])
+    check("recommend_method(因果+市县) 有结果", rm["match_count"] > 0)
+    check("recommend_method 结果全含 city-county",
+          all("city-county" in m["unit_levels"] for m in rm["methods"]))
+    check("recommend_method 带出报告要求", bool(rm.get("reporting_requirements")))
+    r = tool_recommend_method({"question_type": "causal-policy", "staggered_treatment": True})
+    check("分批实施触发 TWFE 警告", "双向固定效应" in r["content"][0]["text"])
+    r = tool_recommend_method({"unit_of_analysis": "individual"})
+    check("个体层面方法推荐给警告", "没有任何微观数据" in r["content"][0]["text"])
+    r = tool_recommend_method({"question_type": "nonsense"})
+    check("非法 question_type 返回 isError", r.get("isError") is True)
+    r = tool_recommend_method({"unit_of_analysis": "nonsense"})
+    check("非法 unit_of_analysis 返回 isError", r.get("isError") is True)
+    r = tool_get_method({"method_id": "did-staggered"})
+    gm = json.loads(r["content"][0]["text"])
+    check("get_method(did-staggered) 有完整条目", len(gm.get("common_failures", [])) > 0)
+    check("get_method 带出关键实证发现", bool(gm.get("key_empirical_finding")))
+    r = tool_get_method({"method_id": "nope"})
+    check("未知 method_id 返回 isError", r.get("isError") is True)
+    r = tool_diagnose_insignificance({"method": "TWFE", "staggered_treatment": True})
+    dg = json.loads(r["content"][0]["text"])
+    check("diagnose_insignificance 返回六步", len(dg["six_steps"]) == 6)
+    check("diagnose_insignificance 匹配上方法", dg.get("matched_method") is not None)
+    check("分批实施附交叠 DID 特别提醒", "staggered_did_special" in dg)
+    check("带出禁止动作", len(dg["forbidden_actions"]) > 0)
+    r = tool_diagnose_insignificance({})
+    dg2 = json.loads(r["content"][0]["text"])
+    check("不传参数也能返回六步", len(dg2["six_steps"]) == 6)
+    check("不传参数不附交叠 DID 提醒", "staggered_did_special" not in dg2)
 
     print("传输")
     d = dispatch({"jsonrpc": "2.0", "id": 1, "method": "initialize",
