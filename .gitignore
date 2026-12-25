@@ -7,3 +7,10 @@ venv/
 Thumbs.db
 desktop.ini
 *.log
+
+# Cloudflare Worker / Node
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+package-lock.json

@@ -1,0 +1,26 @@
+{
+  // hainan-pa-data — Cloudflare Worker 配置
+  //
+  // 放在仓库根而不是 worker/ 下：Cloudflare 的 Git 集成默认在仓库根执行
+  // `npx wrangler deploy`，根目录有配置它才能直接找到入口。
+  // 如果你更想手动控制，把这份文件移到 worker/ 并改用
+  // `cd worker && npx wrangler deploy`。
+  //
+  // 入口指向 worker/src/index.js。数据是从 ../../data/*.json 直接 import 的，
+  // esbuild 打包时会把 JSON 一起打进去，不需要额外复制一份。
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hainan-pa-data",
+  "main": "worker/src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true
+  }
+
+  // 需要限制来源时取消下面这段注释，把域名填进去。
+  // 不设就是任何网页都能从浏览器侧调用这个只读接口。
+  // 注意：本服务没有内置鉴权，只读、只返回公开信息。
+  //
+  // "vars": {
+  //   "ALLOWED_ORIGINS": "https://claude.ai,https://chatgpt.com"
+  // }
+}

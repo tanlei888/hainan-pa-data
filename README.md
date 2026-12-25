@@ -4,8 +4,8 @@
 
 面向海南大学 120400 公共管理学（学术型硕士）的四个方向：行政管理、社会保障、土地资源管理、应急管理。
 
-**零第三方依赖**——只用 Python 标准库，不需要 `pip install` 任何东西。
-**两种传输**——本地 stdio，或远程 Streamable HTTP（后者不用装 Python）。
+**零第三方依赖**——本地版只用 Python 标准库，不需要 `pip install` 任何东西；远程版是 Cloudflare Worker，同样零依赖。
+**三种用法**——本地 stdio、自己起 HTTP 服务、或部署到 Cloudflare Worker（免费、免运维，客户端什么都不用装）。
 
 ## 为什么做这个
 
@@ -103,6 +103,41 @@ mcp.example.com {
     reverse_proxy 127.0.0.1:8080
 }
 ```
+
+## 安装：Cloudflare Worker（免费托管，推荐）
+
+远程版用这个。数据是静态 JSON，Worker 无状态，所以**不需要服务器、不需要机器一直开机、也不需要自备域名**——部署完自动拿到一个 `https://hainan-pa-data.<你的账号子域名>.workers.dev/mcp`。
+
+**方式一：连 GitHub 自动部署**
+
+1. 登录 Cloudflare → Workers & Pages → Create → Import a repository，选这个仓库
+2. 项目名填 `hainan-pa-data`，**构建命令留空**
+3. 点 Deploy
+
+之后每次 `git push` 自动重新构建部署，不用手动操作。免费版每月 3,000 build minutes、同时 1 个构建、单个上限 20 分钟。
+
+**方式二：本地命令行**
+
+```bash
+npx wrangler login
+npx wrangler deploy
+```
+
+**客户端配置**
+
+| 客户端 | 怎么填 |
+|---|---|
+| Claude 网页版 / 手机 App | 设置 → 连接器 → 添加自定义连接器，填 `https://.../mcp`。Free 套餐只能加 1 个自定义连接器 |
+| ChatGPT 网页版 | 设置 → 连接器 → 新建自定义连接器 |
+| Codex / Claude Code / Cursor / VS Code | 这些本地客户端直接用 stdio 版更省事，见上文 |
+
+**三个坑**
+
+- **`workers.dev` 上有 Browser Integrity Check，关不掉。** 发默认库 User-Agent 的自动客户端（文档点名 Python `urllib` 的默认 UA）会在请求进到 Worker 之前收到 error 1010，Worker 日志里也看不到。让客户端发描述性的 User-Agent。
+- **Cloudflare 保留改 `workers.dev` 子域名的权利**（条款原文是 "for any or no reason"），会尽量提前一周通知。要长期稳定的地址就绑自定义域名，域名的 nameserver 需托管在 Cloudflare。
+- **没有内置鉴权。** 接口只读、只返回公开信息，但任何人都能调。要限制来源就取消 `wrangler.jsonc` 里 `ALLOWED_ORIGINS` 那段的注释。
+
+**Worker 版和 Python 版是两份实现，数据共用。** 筛选、排序、匹配、打分和报错文案都在各自的代码里，改了一边忘另一边就会漂移——`worker/parity.mjs` 就是为这个准备的。
 
 ## 工具
 
@@ -215,8 +250,14 @@ mcp.example.com {
 
 ```
 hainan-pa-data/
-├── server.py          # MCP server 本体（stdio + Streamable HTTP，零依赖）
-├── data/              # 六个 JSON 数据文件
+├── server.py          # 本地版 MCP server（stdio + Streamable HTTP，零依赖）
+├── data/              # 六个 JSON 数据文件（两个实现共用）
+├── worker/
+│   ├── src/index.js   # Cloudflare Worker 版入口（零依赖）
+│   ├── test.mjs       # Worker 版自检，100 项
+│   └── parity.mjs     # Worker 与 Python 版的一致性对照
+├── wrangler.jsonc     # Cloudflare 部署配置
+├── package.json       # 只为 npm 脚本，零依赖
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -225,10 +266,21 @@ hainan-pa-data/
 ## 自检
 
 ```bash
+# 本地版（Python）
 python server.py --selftest
+
+# 远程版（Cloudflare Worker，不需要装 wrangler）
+node worker/test.mjs
+
+# 两个实现的输出是否一致（需要 Python）
+node worker/parity.mjs
 ```
 
-88 项检查：JSON 能加载、结构完整、id 无重复、字段齐全、`related_topics` 指向已定义方向、`unit_levels` 取值合法、市县名单 19 个且无重复、经济圈成员都在名单内、方法库的前提问答类型都指向已定义类型、六步排查序号连续、12 个工具已注册、关键行为符合预期（未知工具报错、个体层面触发警告、中文长词能匹配、市县筛选正确、分批实施触发 TWFE 警告、不传参数也能返回六步），以及 **HTTP 端到端**（起临时端口真发 initialize / tools/list / tools/call / 批量请求 / 只含通知的 202）。
+**本地版 88 项**：JSON 能加载、结构完整、id 无重复、字段齐全、`related_topics` 指向已定义方向、`unit_levels` 取值合法、市县名单 19 个且无重复、经济圈成员都在名单内、方法库的前提问答类型都指向已定义类型、六步排查序号连续、12 个工具已注册、关键行为符合预期（未知工具报错、个体层面触发警告、中文长词能匹配、市县筛选正确、分批实施触发 TWFE 警告、不传参数也能返回六步），以及 **HTTP 端到端**（起临时端口真发 initialize / tools/list / tools/call / 批量请求 / 只含通知的 202）。
+
+**Worker 版 100 项**：同样覆盖上面这些，另外加了 `fetch` 处理器的端到端（healthz、Origin 白名单、405 / 204 / 404 / 400）和 CPU 预算实测——本机最慢的工具是 `assess_feasibility` 约 0.16 ms，离免费版每请求 10 ms 的预算有两个数量级的余量（Workers 的 CPU 通常比桌面慢，但仍很宽裕）。打包后 242 KB / gzip 57 KB。
+
+**一致性对照 42 个用例**：对同一组输入分别调两边的 12 个工具，逐字比较输出，含各类报错文案。
 
 ## 怎么加一个数据源
 
