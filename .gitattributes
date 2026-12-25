@@ -1,0 +1,19 @@
+# 统一按 LF 存，避免 Windows 上混入 CRLF
+* text=auto eol=lf
+
+# 数据文件必须是 LF，且不做行尾转换（JSON 对行尾不敏感，但保持一致便于比对）
+*.json  text eol=lf
+*.py    text eol=lf
+*.md    text eol=lf
+*.toml  text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+
+# 二进制文件不做任何转换
+*.pdf   binary
+*.xlsx  binary
+*.xls   binary
+*.docx  binary
+*.zip   binary
+*.png   binary
+*.jpg   binary

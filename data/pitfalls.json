@@ -10,7 +10,9 @@
       "id": "12345-two-sets-of-rates",
       "title": "12345 热线满意率/解决率有两套官方数字",
       "severity": "high",
-      "topics": ["business-env"],
+      "topics": [
+        "business-env"
+      ],
       "detail": "同一个 2025 年度，官方渠道给出两套数字：2026-07-03 稿件为实际参评满意率 98.37%、解决率 97.96%；2026-10-26 稿件为实际参评满意率 98.41%、实际解决率 99.06%。",
       "wrong_way": "直接抄新闻稿里的百分比当作年度数据。",
       "right_way": "回到省 12345 管理中心或统计报表的原始年度数据；如只能引用公开稿件，必须注明稿件日期，并说明两版差异。",
@@ -21,7 +23,9 @@
       "id": "satisfaction-denominator",
       "title": "「满意率」的分母是参评量，不是全部受理量",
       "severity": "high",
-      "topics": ["business-env"],
+      "topics": [
+        "business-env"
+      ],
       "detail": "官方表述是「实际参评满意率」，即分母为实际参与评价的件数，而非全部受理件数。参评率本身也是一个需要交代的变量。",
       "wrong_way": "把 98.41% 说成「98.41% 的诉求得到满意解决」。",
       "right_way": "在变量说明里写清分母口径，并尽量同时报告参评率。",
@@ -32,7 +36,11 @@
       "id": "bulletin-is-provisional",
       "title": "统计公报是初步数，定稿以统计年鉴为准",
       "severity": "high",
-      "topics": ["social-security", "emergency", "business-env"],
+      "topics": [
+        "social-security",
+        "emergency",
+        "business-env"
+      ],
       "detail": "2025 年统计公报注释明确：部分数据为初步统计数、部分为预计数，最终核实数以中国统计出版社出版的《海南统计年鉴—2026》公布的数据为准。",
       "wrong_way": "用公报数字做跨年时间序列。",
       "right_way": "时间序列一律用年鉴定稿数据；公报只用于描述最新年度，并注明为初步数。",
@@ -43,7 +51,10 @@
       "id": "yearbook-symbols",
       "title": "年鉴里的「空格」「#」「N/A」不是缺失值那么简单",
       "severity": "medium",
-      "topics": ["social-security", "land"],
+      "topics": [
+        "social-security",
+        "land"
+      ],
       "detail": "《海南统计年鉴》符号约定：「空格」表示该项统计指标数据不足本表最小单位数、数据不详或无该项数据；「#」表示其中的主要项；依据《统计法》第二十五条，调查对象小于等于 3 的指标数据用「N/A」表示。",
       "wrong_way": "读进软件时把空格和 N/A 统一当 0 或统一当缺失。",
       "right_way": "分别编码：0（真实为零）、缺失（不详/无该项）、受限（≤3 不公布）。N/A 属受限披露，不能当缺失插补。",
@@ -54,7 +65,11 @@
       "id": "danzhou-includes-yangpu",
       "title": "儋州市数据包含洋浦经济开发区",
       "severity": "medium",
-      "topics": ["social-security", "land", "business-env"],
+      "topics": [
+        "social-security",
+        "land",
+        "business-env"
+      ],
       "detail": "2025 年鉴说明：儋州市的数据包含洋浦经济开发区的数据。洋浦是自贸港重点园区，产业结构和人口结构与儋州本地差异很大。",
       "wrong_way": "把儋州当作与其他市县同质的观测单元。",
       "right_way": "做市县比较时做稳健性检验：剔除儋州后结论是否成立；或单独讨论洋浦的园区属性。",
@@ -65,7 +80,9 @@
       "id": "policy-library-two-counts",
       "title": "政策文件库的两个总量口径不能混用",
       "severity": "medium",
-      "topics": ["policy-text"],
+      "topics": [
+        "policy-text"
+      ],
       "detail": "政策文件列表页显示 6175 条（412 页，页面更新时间 2026-12-11）；省政府报道口径为截至 2025-03-20 收录四级规范性文件 6250 件（地方性法规 443、政府规章 169、行政规范性文件 5480、「一委两院」68、市县人大 90）。两者统计范围与时点都不同。",
       "wrong_way": "在论文里写「政策文件库共 6250 条」或把两个数相加。",
       "right_way": "写清「截至某日、按某口径」。做样本框时自己重新计数，不要引用别人的总数。",
@@ -76,7 +93,9 @@
       "id": "policy-library-not-standard-text",
       "title": "政策文件库的电子文本不等于标准文本",
       "severity": "medium",
-      "topics": ["policy-text"],
+      "topics": [
+        "policy-text"
+      ],
       "detail": "文件库说明页明确：提供的电子文本与法律规定的标准文本不一致的，使用时请引用标准文本。",
       "wrong_way": "直接引用电子文本作为法条依据。",
       "right_way": "规范性引用回到《海南省人民政府公报》或法定公布渠道的标准文本；电子文本仅用于文本量化分析。",
@@ -87,7 +106,9 @@
       "id": "policy-validity-filter",
       "title": "文件库里混着失效和废止文件",
       "severity": "high",
-      "topics": ["policy-text"],
+      "topics": [
+        "policy-text"
+      ],
       "detail": "文件库按效力状态分为有效、尚未生效、失效、废止、修改。失效与废止文件仍在库中。",
       "wrong_way": "全库抓取后直接做政策强度或政策工具统计。",
       "right_way": "先按效力状态筛选。研究「现行政策供给」只留有效；研究「政策演进」才需要失效文件，并标注失效时点。",
@@ -98,7 +119,9 @@
       "id": "open-platform-count-mismatch",
       "title": "数据开放平台首页与开放指数页的数据集数不一致",
       "severity": "low",
-      "topics": ["business-env"],
+      "topics": [
+        "business-env"
+      ],
       "detail": "首页显示 441 个数据集（2026-12-24），开放指数页显示开放数据集 437 个（2026-12-26）。",
       "wrong_way": "随手引用其中一个数字。",
       "right_way": "引用时注明页面与日期；描述规模用「约 440 个数据集」这类表述更安全。",
@@ -109,7 +132,10 @@
       "id": "data-open-time-limit-two-rules",
       "title": "数据开放答复时限有两个版本",
       "severity": "low",
-      "topics": ["policy-text", "business-env"],
+      "topics": [
+        "policy-text",
+        "business-env"
+      ],
       "detail": "2019 年《海南省大数据开发应用条例》第二十六条：政务部门应当自受理申请之日起五个工作日内开放。2025 年《海南省促进公共数据资源开发利用办法》第二十条：无条件开放类即时开放；有条件开放类二个工作日内答复，特殊原因延长最长不超过五个工作日。",
       "wrong_way": "混用两个文件的时限，或以为「有条件开放」一定拿得到。",
       "right_way": "引用 2025 年办法（更新），并说明 2019 年条例的旧时限；申请时按新办法的时限预期。",
@@ -120,7 +146,9 @@
       "id": "emergency-small-sample",
       "title": "生产安全事故数据是小样本，硬跑回归没有意义",
       "severity": "high",
-      "topics": ["emergency"],
+      "topics": [
+        "emergency"
+      ],
       "detail": "2025 年全省生产安全事故 122 起、死亡 124 人，较大事故起数和死亡人数同比分别下降 66.7%、71.4%。",
       "wrong_way": "用年度事故起数对几个宏观变量做回归，然后报告不显著。",
       "right_way": "改用描述性统计、间断时间序列（以政策时点为干预）、或案例研究；把「连续 4 年双下降」当作趋势描述而非因果证据。",
@@ -131,7 +159,9 @@
       "id": "zero-firewall-narrative",
       "title": "「零发生」「连续 N 年未发生」有叙事成分",
       "severity": "medium",
-      "topics": ["emergency"],
+      "topics": [
+        "emergency"
+      ],
       "detail": "2025 年「建省以来首次全年森林火灾零发生」「连续 14 年未发生重特大事故」这类表述出现在年度工作会议通报中。",
       "wrong_way": "把通报表述直接当作统计结论做趋势外推。",
       "right_way": "回溯原始统计口径（起数、受害面积、过火面积），确认「零发生」的统计定义。",
@@ -142,7 +172,13 @@
       "id": "dont-buy-secondhand-data",
       "title": "不要买二手数据包——这是学术不端风险，不只是质量问题",
       "severity": "high",
-      "topics": ["policy-text", "business-env", "social-security", "land", "emergency"],
+      "topics": [
+        "policy-text",
+        "business-env",
+        "social-security",
+        "land",
+        "emergency"
+      ],
       "detail": "买卖实验研究数据被明确列为科研失信行为。2026 年国家自然科学基金委第 2 批通报中有因数据买卖被取消 3–5 年申请资格的案例；2026 年 4 月卫健委通报的论文工厂案件处罚包括 10 年内禁止承担财政资金项目。",
       "wrong_way": "在电商或论坛买「某省某年微观数据包」，来源不明、无原始出处。",
       "right_way": "只用可追溯到发布机构的公开数据；确需微观数据就走正式申请或自行问卷，并在论文中写明数据来源与授权。",
@@ -153,7 +189,10 @@
       "id": "dont-buy-yearbook",
       "title": "不要买网上的统计年鉴压缩包",
       "severity": "low",
-      "topics": ["social-security", "land"],
+      "topics": [
+        "social-security",
+        "land"
+      ],
       "detail": "论坛上有把《海南统计年鉴 2025》PDF 拆成 7 个压缩包出售的帖子，而省政府官网 2014–2025 年全部免费下载。",
       "wrong_way": "付费买二手年鉴（还可能拿到旧版）。",
       "right_way": "从 hainan.gov.cn 的统计年鉴栏目直接下载，认准发布年份。",
@@ -164,11 +203,132 @@
       "id": "data-lag",
       "title": "数据滞后是被抽检点名的问题",
       "severity": "medium",
-      "topics": ["policy-text", "business-env", "social-security", "land", "emergency"],
+      "topics": [
+        "policy-text",
+        "business-env",
+        "social-security",
+        "land",
+        "emergency"
+      ],
       "detail": "数据滞后是博士论文抽检中被指出的问题类型之一。用三年前的二手数据讨论当下政策，容易被判为选题陈旧。",
       "wrong_way": "用 2019 年的数据写 2026 年的政策问题。",
       "right_way": "优先用最新年度数据（海南多数公开数据已更新到 2025 年），并在论文里说明数据截止时点。",
       "evidence_url": "http://libwx.cau.edu.cn/oldweb/gxyxkfz/gqyd/18/1.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "legacy-issues-two-completion-rates",
+      "title": "涉企历史遗留问题有两个完成率",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "同一批 950 件存量问题：2026-02-28 发布会口径为「截至 2026 年 2 月底办结率超 79%」；2026-09-21 口径为「已销号 834 件、完成率 87.79%」。两个时点、两个数字。",
+      "wrong_way": "把 87.79% 说成「海南解决了 87.79% 的历史遗留问题」而不给时点。",
+      "right_way": "写清「截至某月某日」和「销号」还是「办结」。做趋势时用同一来源的连续时点，不要跨来源拼。",
+      "evidence_url": "https://www.sina.cn/news/detail/5345979001475440.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "biz-env-complaint-platform-two-numbers",
+      "title": "营商环境问题受理平台的累计量有两个版本",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "2025-01 口径：平台共收到企业投诉问题 8600 多个、已解决 7900 多个、办结率 92.55%。2026-03 口径：累计 9200 多件、办结率 92%。前者是投诉问题数、后者是件数，量纲不同。",
+      "wrong_way": "把两个数字相减算「新增量」，或直接引用而不注明口径。",
+      "right_way": "确认单位是「投诉问题」还是「件」，并注明统计截止时点。",
+      "evidence_url": "https://finance.sina.com.cn/roll/2026-03-01/doc-inhpnmvs6208111.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "yearbook-errata",
+      "title": "统计年鉴会发布勘误，用市县级数据前必须查",
+      "severity": "high",
+      "topics": [
+        "social-security",
+        "land",
+        "emergency"
+      ],
+      "detail": "《海南统计年鉴2025》资源和环境篇「各市县空气质量指标(2024年)」表已于 2026-12-07 发布勘误；《海南统计年鉴2022》资源和环境篇土地状况表也发过勘误（2023-10-11）。",
+      "wrong_way": "下载年鉴后直接用表里的数字，不看勘误公告。",
+      "right_way": "用任何市县级表格前，先到 stats.hainan.gov.cn 的统计数据栏目查当年勘误公告；论文里注明所用版本与是否已核对勘误。",
+      "evidence_url": "https://stats.hainan.gov.cn/tjj/tjsu/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "city-platform-vs-provincial-12345",
+      "title": "市县 12345 分平台与省级汇总口径不同",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "海口智慧联动平台 2024 年实际参评满意率 96.50%（平台自身口径）；全省 2025 年为 98.37%/98.41%（省级口径）。年份、口径、覆盖范围都不同。",
+      "wrong_way": "拿市县分平台数字与省级数字做横向比较，或拼成一条时间序列。",
+      "right_way": "横向比较只在同一层级内做（19 个市县之间），并逐项核对指标定义；跨层级只能作为背景描述。",
+      "evidence_url": "http://hi.people.com.cn/n2/2025/0211/c231190-41132832.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "haikou-gdp-two-calibers",
+      "title": "海口地区生产总值有「含农垦」和「不含农垦」两套口径",
+      "severity": "high",
+      "topics": [
+        "business-env",
+        "social-security",
+        "land"
+      ],
+      "detail": "《海口统计年鉴2025》第 2 篇同时提供「地区生产总值及指数（不含农垦）」「分行业增加值（不含农垦）」和「地区生产总值及指数（含农垦）」「分行业增加值（含农垦）」，以及按三次产业分各区生产总值（含农垦）等多种组合。",
+      "wrong_way": "拼时间序列时混用两套口径，或用含农垦的分区表去对不含农垦的全市数。",
+      "right_way": "选定一套口径并全程一致；分区表口径若与全市表不同，要在变量说明里写清。",
+      "evidence_url": "http://www.tjnjw.com/diqufb/hainan/haikou-tongjinianjian-2025.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "sanya-yearbook-revises-prior-years",
+      "title": "三亚统计年鉴会修订往年数据",
+      "severity": "medium",
+      "topics": [
+        "business-env",
+        "social-security"
+      ],
+      "detail": "《三亚统计年鉴2025》说明：「本年鉴数据为最终确定数，个别数据与往年数据不符的，以本年鉴数据为准。」",
+      "wrong_way": "从不同年份的年鉴版本各取一年数字拼成面板。",
+      "right_way": "同一指标尽量取自最新版本的历年表；跨版本取值时核对是否有修订，并在论文中说明。",
+      "evidence_url": "https://www.tjnjdata.com/Yearbook/sanya-tongji-nianjian-2025.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "sansha-missing-data",
+      "title": "三沙市数据大量缺失，做 19 市县面板要先决定怎么处理",
+      "severity": "medium",
+      "topics": [
+        "social-security",
+        "business-env",
+        "land",
+        "emergency"
+      ],
+      "detail": "三沙市不在任何经济圈分组内，常住人口极小，多数年度经济社会指标缺失或标注为 N/A。",
+      "wrong_way": "直接用 19 个市县跑回归，把三沙的缺失值当 0 或随意插补。",
+      "right_way": "先做 18 市县（剔除三沙）的基准回归，再做含三沙的稳健性检验；缺失按「数据不详」编码，不当 0。",
+      "evidence_url": "https://stats.hainan.gov.cn/tjj/ywdt/xwfb/202605/t20260509_4071972.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "fiscal-data-no-unified-portal",
+      "title": "市县财政预决算没有统一入口，采集成本要算进可行性",
+      "severity": "medium",
+      "topics": [
+        "social-security",
+        "business-env",
+        "emergency",
+        "land"
+      ],
+      "detail": "19 个市县的预决算各自发布在各自的政府网站，网站结构不同，公开的是 PDF/Excel 而非结构化数据。",
+      "wrong_way": "开题时假设「财政数据网上有，拿来就能用」，没算采集与提取工作量。",
+      "right_way": "开题前先试采 2–3 个市县评估工作量；如果核心变量依赖它，把采集方案写进开题报告的技术路线。",
+      "evidence_url": "https://wenchang.hainan.gov.cn/wcsczj/0701/right.shtml",
       "verified": "2026-12-26"
     }
   ]
