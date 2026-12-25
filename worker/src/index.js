@@ -24,7 +24,7 @@ import methodsDoc from "../../data/methods.json" with { type: "json" };
 import diagnosticsDoc from "../../data/diagnostics.json" with { type: "json" };
 
 const SERVER_NAME = "hainan-pa-data";
-const SERVER_VERSION = "0.3.0";
+const SERVER_VERSION = "0.4.0";
 
 const SUPPORTED_PROTOCOLS = ["2026-07-28", "2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL = "2025-06-18";
@@ -32,8 +32,15 @@ const DEFAULT_PROTOCOL = "2025-06-18";
 const MCP_PATH = "/mcp";
 const HEALTH_PATH = "/healthz";
 
-// 分析单位取值。目录里没有任何微观数据源——这是 assess_feasibility 的核心结论之一。
+// 分析单位取值。海南本地源里没有微观数据源——全国性调查里有，但多数不覆盖海南。
 const MICRO_UNITS = new Set(["individual", "household", "firm"]);
+
+const SCOPES = ["hainan", "national", "international"];
+const SCOPE_LABELS = {
+  hainan: "海南省内",
+  national: "中国国家级",
+  international: "国际",
+};
 
 const UNIT_LABELS = {
   individual: "个体（个人）",
@@ -42,9 +49,19 @@ const UNIT_LABELS = {
   "city-county": "市县（19 个市、县、自治县）",
   district: "市辖区 / 乡镇 / 园区（比市县更细）",
   province: "省级",
+  country: "国家 / 经济体（国际比较用）",
+  grid: "栅格像元（遥感）",
   document: "文件 / 政策文本",
   mixed: "混合（需逐个数据集确认）",
 };
+
+// 微观数据源现状：海南本地一个都没有，全国性调查有但多数不覆盖海南。
+const MICRO_WARNING =
+  "海南本地的公开数据里没有这个层面的微观数据源，命中的都是全国性或国际调查。" +
+  "它们有两个硬约束：一是多数不覆盖海南（CFPS、CHARLS、CLDS 明确排除海南），" +
+  "二是公开数据只到省级、不给省级以下地址，做不了市县面板。" +
+  "选题前先跑 list_pitfalls 看 national-surveys-hainan-coverage 和 " +
+  "micro-survey-no-subprovincial-address。";
 
 // ---------------------------------------------------------------------------
 // 数据（模块顶层，一次性）
@@ -127,7 +144,7 @@ function checkTopic(topic) {
 }
 
 const SLIM_KEYS = [
-  "id", "name", "provider", "url", "access", "cost",
+  "id", "scope", "name", "provider", "url", "access", "cost",
   "granularity", "unit_levels", "time_span", "good_for", "verified",
 ];/** 列表视图：去掉长字段，保留判断所需的。 */
 function slimSource(s) {
@@ -211,10 +228,19 @@ function toolFindDataSources(args) {
     );
   }
 
+  const scope = args.scope || "";
+  if (scope && !SCOPES.includes(scope)) {
+    return err(
+      "scope 只能是：" +
+        Object.entries(SCOPE_LABELS).map(([k, v]) => `${k}（${v}）`).join("、"),
+    );
+  }
+
   const keyword = args.keyword ?? "";
   const hits = [];
   SOURCES.forEach((s, i) => {
     if (topic && topic !== "all" && !(s.related_topics ?? []).includes(topic)) return;
+    if (scope && s.scope !== scope) return;
     const levels = s.unit_levels ?? [];
     if (unit && levels.length && !levels.includes(unit)) return;
     const score = keywordScore(SOURCE_TEXTS[i], keyword);
@@ -229,6 +255,7 @@ function toolFindDataSources(args) {
       topic: topic || "all",
       keyword,
       unit_of_analysis: unit || "未指定",
+      scope: scope || "未指定",
     },
     match_count: hits.length,
     sources: hits,
@@ -236,13 +263,10 @@ function toolFindDataSources(args) {
   if (hits.length === 0) {
     result.hint =
       "没有匹配项。换个关键词，或用 list_topics 看有哪些方向。" +
-      "注意：本目录只收免费公开数据源，买来的二手数据包不在其中。";
+      "注意：本目录只收官方或权威机构发布的可核验数据源，买来的二手数据包不在其中。";
   }
   if (MICRO_UNITS.has(unit)) {
-    result.warning =
-      `你按「${UNIT_LABELS[unit]}」筛过，但本目录里没有任何微观数据源，` +
-      "所以这里必然是空的。个体/家庭/企业层面的数据只能自己发问卷，" +
-      "或通过正式渠道向数据持有部门申请。";
+    result.warning = `你按「${UNIT_LABELS[unit]}」筛过。${MICRO_WARNING}`;
   }
   return ok(result);
 }
@@ -400,8 +424,8 @@ function toolAssessFeasibility(args) {
   }
   if (MICRO_UNITS.has(unit)) {
     warnings.push(
-      `你要的分析单位是「${UNIT_LABELS[unit]}」，但本目录中没有任何微观数据源。` +
-        "个体/家庭/企业层面的数据只有两条路：自己发问卷（成本高、周期长），" +
+      `你要的分析单位是「${UNIT_LABELS[unit]}」。${MICRO_WARNING}` +
+        "真正在海南做个体或企业层面的数据只有两条路：自己发问卷（成本高、周期长），" +
         "或通过正式渠道向数据持有部门申请（周期不可控）。" +
         "如果这是核心变量，建议现在就重新考虑选题或改用宏观层面设计。",
     );
@@ -484,9 +508,10 @@ function toolRecommendMethod(args) {
   }
   if (MICRO_UNITS.has(unit)) {
     warnings.push(
-      `你的分析单位是「${UNIT_LABELS[unit]}」。本目录的数据源里没有任何微观数据，` +
-        "个体/家庭/企业层面的数据要靠自己发问卷或正式申请，" +
-        "相应地方法也要走 survey-sem 或自己设计的路径。",
+      `你的分析单位是「${UNIT_LABELS[unit]}」。全国性调查能提供这个层面的数据，` +
+        "但多数不覆盖海南，公开数据也只到省级。" +
+        "如果变量来自 CGSS、CSS、CHFS 这类调查，方法上要按调查设计走 survey-sem 并使用抽样权重；" +
+        "如果是自己发问卷或正式申请来的数据，路径要自己设计。",
     );
   }
   if (hits.length === 0) {
@@ -595,24 +620,30 @@ const TOOLS = [
   {
     name: "find_data_sources",
     description:
-      "按方向、关键词、分析单位查海南的免费公开数据源。返回粒度、时间跨度、获取方式、注意事项数量。买来的二手数据包不在目录内。加 unit_of_analysis=city-county 可以只留下真能下到 19 个市县的源。",
+      "按方向、关键词、分析单位、数据范围查数据源。返回粒度、时间跨度、获取方式、注意事项数量。买来的二手数据包不在目录内。加 unit_of_analysis=city-county 可以只留下真能下到 19 个市县的源；加 scope=hainan 可以只留海南本地源（默认含国家级与国际源）。",
     inputSchema: {
       type: "object",
       properties: {
         topic: {
           type: "string",
           description:
-            "方向 id：policy-text / business-env / social-security / emergency / land。不传或传 all 表示全部。",
+            "方向 id：policy-text / business-env / social-security / emergency / land / literature。不传或传 all 表示全部。",
         },
         keyword: { type: "string", description: "关键词，空格分隔时按 AND 匹配。" },
         unit_of_analysis: {
           type: "string",
           enum: [
             "individual", "household", "firm",
-            "city-county", "district", "province", "document", "mixed",
+            "city-county", "district", "province", "country", "grid", "document", "mixed",
           ],
           description:
-            "只返回能下到这个分析单位的源。city-county 是 19 个市县，district 是市辖区/乡镇/园区。",
+            "只返回能下到这个分析单位的源。city-county 是 19 个市县，district 是市辖区/乡镇/园区，country 是国家/经济体，grid 是遥感栅格像元。",
+        },
+        scope: {
+          type: "string",
+          enum: ["hainan", "national", "international"],
+          description:
+            "按数据范围筛：hainan 海南省内、national 中国国家级、international 国际。不传表示全部。",
         },
       },
     },
@@ -641,7 +672,7 @@ const TOOLS = [
   {
     name: "list_pitfalls",
     description:
-      "列出口径坑与数据陷阱：同一指标两套官方数字、初版与定稿数据混用、统计符号误读、样本过小、买数据的学术不端风险等。每条给出错误做法、正确做法和原始出处。",
+      "列出口径坑与数据陷阱：同一指标两套官方数字、初版与定稿数据混用、统计符号误读、样本过小、二手数据包不可核验等。每条给出错误做法、正确做法和原始出处。",
     inputSchema: {
       type: "object",
       properties: {
@@ -698,7 +729,7 @@ const TOOLS = [
           type: "string",
           enum: [
             "individual", "household", "firm",
-            "city-county", "district", "province", "document", "mixed",
+            "city-county", "district", "province", "country", "grid", "document", "mixed",
           ],
           description: "期望的分析单位。",
         },
@@ -726,9 +757,9 @@ const TOOLS = [
           type: "string",
           enum: [
             "individual", "household", "firm",
-            "city-county", "district", "province", "document", "mixed",
+            "city-county", "district", "province", "country", "grid", "document", "mixed",
           ],
-          description: "分析单位。个体/家庭/企业层面会额外提示数据要自己发问卷。",
+          description: "分析单位。个体/家庭/企业层面会额外提示海南覆盖与省级以下地址的限制。",
         },
         staggered_treatment: {
           type: "boolean",

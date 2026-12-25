@@ -43,9 +43,9 @@ function isError(result) {
 // ---------------------------------------------------------------------------
 console.log("模块导入");
 check("JSON import 语法被 Node 解析", Array.isArray(SOURCES) && SOURCES.length > 0);
-check(`数据源 ${SOURCES.length} 个`, SOURCES.length === 16);
-check(`口径坑 ${PITFALLS.length} 条`, PITFALLS.length === 23);
-check(`方向 ${TOPICS.length} 个`, TOPICS.length === 5);
+check(`数据源 ${SOURCES.length} 个`, SOURCES.length === 37);
+check(`口径坑 ${PITFALLS.length} 条`, PITFALLS.length === 35);
+check(`方向 ${TOPICS.length} 个`, TOPICS.length === 6);
 check(`方法 ${METHODS.length} 个`, METHODS.length === 16);
 check(`问题类型 ${QUESTION_TYPES.length} 个`, QUESTION_TYPES.length === 7);
 check("六步排查序号连续", DIAG_STEPS.map((s) => s.step).join(",") === "1,2,3,4,5,6");
@@ -60,6 +60,18 @@ check("default 导出有 fetch", typeof worker.fetch === "function");
 console.log("数据完整性");
 check("每个数据源都有 evidence_url", SOURCES.every((s) => s.evidence_url));
 check("每个数据源都有 verified", SOURCES.every((s) => s.verified));
+const SCOPE_SET = new Set(["hainan", "national", "international"]);
+const MICRO = new Set(["individual", "household", "firm"]);
+check("每个数据源都有合法 scope", SOURCES.every((s) => SCOPE_SET.has(s.scope)));
+check("三种 scope 都有源", new Set(SOURCES.map((s) => s.scope)).size === 3);
+check(
+  "海南本地源不含微观单位",
+  !SOURCES.some((s) => s.scope === "hainan" && (s.unit_levels ?? []).some((u) => MICRO.has(u))),
+);
+check(
+  "国家级源里有微观单位",
+  SOURCES.some((s) => s.scope === "national" && (s.unit_levels ?? []).some((u) => MICRO.has(u))),
+);
 check("每个口径坑都有 right_way", PITFALLS.every((p) => p.right_way));
 check("每个方法都有 evidence_url", METHODS.every((m) => m.evidence_url));
 check("每个方法都有 key_assumptions", METHODS.every((m) => (m.key_assumptions ?? []).length > 0));
@@ -106,7 +118,7 @@ check("未知方法返回 -32601", d.error.code === -32601);
 // ---------------------------------------------------------------------------
 console.log("工具行为");
 let r = parse(HANDLERS.list_topics({}));
-check("list_topics 返回 5 个方向", r.topics.length === 5);
+check("list_topics 返回 6 个方向", r.topics.length === 6);
 check("每个方向都有数据源", r.topics.every((t) => t.source_count > 0));
 
 r = parse(HANDLERS.find_data_sources({ topic: "policy-text" }));
@@ -126,8 +138,32 @@ check(
   r.sources.every((s, i, a) => i === 0 || a[i - 1].match_score >= s.match_score),
 );
 
+r = parse(HANDLERS.find_data_sources({ scope: "hainan" }));
+check("按 scope=hainan 筛选有结果", r.match_count > 0);
+check("scope=hainan 结果全是海南源", r.sources.every((s) => s.scope === "hainan"));
+
+r = parse(HANDLERS.find_data_sources({ scope: "international" }));
+check("按 scope=international 筛选有结果", r.match_count > 0);
+check(
+  "scope=international 结果全是国际源",
+  r.sources.every((s) => s.scope === "international"),
+);
+
+r = parse(HANDLERS.find_data_sources({ scope: "national", unit_of_analysis: "individual" }));
+check("国家级个体层面源有结果", r.match_count > 0);
+
+check("非法 scope 返回 isError", isError(HANDLERS.find_data_sources({ scope: "nonsense" })));
+
+for (const u of ["country", "grid"]) {
+  r = parse(HANDLERS.find_data_sources({ unit_of_analysis: u }));
+  check(`按 ${u} 筛选有结果`, r.match_count > 0);
+}
+
 r = parse(HANDLERS.find_data_sources({ unit_of_analysis: "individual" }));
-check("个体层面筛选给出警告", typeof r.warning === "string" && r.warning.includes("没有任何微观数据源"));
+check(
+  "个体层面筛选给出警告",
+  typeof r.warning === "string" && r.warning.includes("海南本地的公开数据里没有这个层面的微观数据源"),
+);
 
 check(
   "非法 unit_of_analysis 返回 isError",
@@ -159,8 +195,8 @@ check("list_journals 有期刊", r.journals.length > 0);
 
 r = parse(HANDLERS.assess_feasibility({ measures: "政策工具强度", unit_of_analysis: "individual" }));
 check(
-  "个体层面触发「拿不到」警告",
-  r.warnings.some((w) => w.includes("没有任何微观数据源")),
+  "个体层面触发「海南本地没有微观源」警告",
+  r.warnings.some((w) => w.includes("海南本地的公开数据里没有这个层面的微观数据源")),
 );
 
 r = parse(HANDLERS.assess_feasibility({ measures: "市县政务服务效能", unit_of_analysis: "city-county" }));
@@ -180,7 +216,7 @@ r = parse(HANDLERS.recommend_method({ question_type: "causal-policy", staggered_
 check("分批实施触发 TWFE 警告", r.warnings.some((w) => w.includes("双向固定效应")));
 
 r = parse(HANDLERS.recommend_method({ unit_of_analysis: "individual" }));
-check("个体层面方法推荐给警告", r.warnings.some((w) => w.includes("没有任何微观数据")));
+check("个体层面方法推荐给警告", r.warnings.some((w) => w.includes("全国性调查能提供这个层面的数据")));
 
 check(
   "非法 question_type 返回 isError",
@@ -234,9 +270,10 @@ let health = await res.json();
 check("healthz status 为 ok", health.status === "ok");
 check("healthz 标注 runtime", health.runtime === "cloudflare-workers");
 check("healthz tool_count 为 12", health.tool_count === 12);
-check("healthz source_count 为 16", health.source_count === 16);
-check("healthz pitfall_count 为 23", health.pitfall_count === 23);
+check("healthz source_count 为 37", health.source_count === 37);
+check("healthz pitfall_count 为 35", health.pitfall_count === 35);
 check("healthz method_count 为 16", health.method_count === 16);
+check("healthz version 为 0.4.0", health.version === "0.4.0");
 
 res = await post({
   jsonrpc: "2.0", id: 1, method: "initialize",

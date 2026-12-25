@@ -170,7 +170,7 @@
     },
     {
       "id": "dont-buy-secondhand-data",
-      "title": "不要买二手数据包——这是学术不端风险，不只是质量问题",
+      "title": "不要买二手数据包——来源不可核验，引用时无法追溯",
       "severity": "high",
       "topics": [
         "policy-text",
@@ -329,6 +329,172 @@
       "wrong_way": "开题时假设「财政数据网上有，拿来就能用」，没算采集与提取工作量。",
       "right_way": "开题前先试采 2–3 个市县评估工作量；如果核心变量依赖它，把采集方案写进开题报告的技术路线。",
       "evidence_url": "https://wenchang.hainan.gov.cn/wcsczj/0701/right.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "national-surveys-hainan-coverage",
+      "title": "全国性微观调查大多不覆盖海南，选题前必须先核省份名单",
+      "severity": "high",
+      "topics": [
+        "social-security",
+        "business-env"
+      ],
+      "detail": "国内几大微观调查的抽样省份不同，海南常常被排除。已核到的覆盖情况：CSS 覆盖 31 个省级行政区（含海南）；CGSS 2023 年电话调查覆盖 31 个省份（含海南）；CHFS 2011 基线覆盖 25 个省市区、未含海南，2013 年起覆盖 29 个省市区（含海南）；CFPS 基线覆盖 25 个省，明确不含海南（也不含新疆、西藏、青海、内蒙古、宁夏）；CHARLS 覆盖 28 个省，不含海南（也不含西藏、宁夏）；CLDS 2016 年调查明确「除港澳台、西藏、海南外」；CHNS 官方 Study Population 页面列 15 个省份，不含海南。",
+      "wrong_way": "看到「全国性大型调查」就假定海南在样本里，开题写完才发现该省没有样本。",
+      "right_way": "选题前先回官网或该调查的抽样说明核省份名单。CFPS、CHARLS、CLDS 不能用于海南；CGSS、CSS 可用；CHFS 只能用 2013 年及以后各轮。CHNS 与「中国健康与营养队列（CHNCS）」的关系未核到，2026 年《中华流行病学杂志》有一篇基于 CHNCS 的论文列出 17 个省份含海南，用之前必须先问项目组。",
+      "evidence_url": "http://www.shehui.pku.edu.cn/upload/editor/file/20240219/20240219142011_2848.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "micro-survey-no-subprovincial-address",
+      "title": "微观调查不给省级以下地址，做不了市县面板",
+      "severity": "high",
+      "topics": [
+        "social-security",
+        "business-env",
+        "land"
+      ],
+      "detail": "公开微观数据普遍删除省级以下地理标识。CFPS 明确：公开数据已删除姓名、省级以下具体地址、工作单位等识别信息，并规定不得探索地市、区县、乡镇、村居的具体名称与国标码，发表论文不得出现省级以下地址信息（含地图数据点），违规取消数据使用权限。CSS 的义务条款同样要求不对个人信息与地址信息进行探索。CGSS 公开数据只到省级。IPUMS 为保密不提供精细地理标识。",
+      "wrong_way": "打算用 CFPS 或 CGSS 做海南 19 个市县的面板回归。",
+      "right_way": "微观调查只用于个体或家户层面的机制分析，区域层面变量另从统计年鉴、12345 公开数据、夜间灯光栅格等来源取。若确实需要区县层级链接，CFPS 的限制类数据里有「区县宏观经济变量数据库」（含区县顺序码和 2010 年区县层级部分经济变量，可与公开数据链接，暂时免费，审核约三周），但仍不含具体区县名。",
+      "evidence_url": "https://www.isss.pku.edu.cn/cfps/sjzx/xzsj/index.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "survey-sampling-design-not-comparable",
+      "title": "六大微观调查的抽样设计不同，不能直接横向比较",
+      "severity": "medium",
+      "topics": [
+        "social-security",
+        "business-env"
+      ],
+      "detail": "同样叫「全国性调查」，抽样设计差别很大。SSU（村/居委会）数量：CFPS 640 个、CGSS 480 个、CHFS 2011 年 320 个（2015 年扩到 1396 个）、CHNS 330 个、CLDS 404 个、CSS 604 个。末端抽样框多数用地图地址抽样框，但 CGSS 按门牌号排序做系统抽样、CLDS 排除空址和商用地址、CSS 用简单随机或等距抽样。每 SSU 设计户数也不同：CFPS 25 户（实际 28 至 42 户）、CGSS 25 户、CLDS 19 户（实际 35 户）。CHNS 每省按收入抽 2 个城市和 4 个县，每社区抽 20 户且户内所有成员都访。",
+      "wrong_way": "把 CGSS 和 CFPS 的同一变量（如「社会保障满意度」）拿来直接比均值，说「A 调查显示的满意度高于 B 调查」。",
+      "right_way": "先读各调查的抽样说明，确认目标人群、抽样框、权重、访问方式是否可比。跨调查比较必须在方法部分交代抽样设计差异，最好只在同一调查内部做比较。北京大学社会学系有一篇专门比较这几个调查样本结构与方法论陷阱的分析可作参考。",
+      "evidence_url": "http://www.shehui.pku.edu.cn/media/files/20260331/0ef91974-2cb5-11f1-85dd-005056a47f61.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "nighttime-lights-sensor-break",
+      "title": "夜间灯光 DMSP 与 VIIRS 是两套传感器，跨 2012/2013 会断裂",
+      "severity": "high",
+      "topics": [
+        "business-env",
+        "land",
+        "emergency"
+      ],
+      "detail": "DMSP-OLS 覆盖 1992 至 2013 年，VIIRS DNB 覆盖 2012 年至今，两者来自不同传感器。DMSP-OLS 无星上定标，存在饱和、溢出与跨卫星不一致；官方明确正式趋势分析应做校正或使用校正产品。中科院地理资源所的《中国夜间灯光年度数据集》（DOI 10.12078/2022090902）明确说明两套数据未做一致化处理，使用时要注意数值差别。",
+      "wrong_way": "把 DMSP 1992 至 2013 和 VIIRS 2012 至 2024 直接拼成一条 1992 至 2024 的灯光强度序列做趋势回归。",
+      "right_way": "要么只用其中一段做趋势，要么用做过一致化处理的产品。已核到一个可用的一致化数据集：施开放的中国「类 DMSP-OLS」1km 数据集（1992 至 2024，DOI 10.12041/geodata.54416522887785.ver2.db），用「伪不变像素」方法校准 DMSP-OLS 并把 VIIRS 转换为类 DMSP-OLS，得到连续 33 年序列。用它要说明「类 DMSP-OLS」是转换结果而非 VIIRS 原生辐亮度。",
+      "evidence_url": "https://nnu.geodata.cn/data/datadetails.html?dataguid=54416522887785&docId=13",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "nighttime-lights-zero-not-no-light",
+      "title": "夜间灯光月度合成里的 0 不等于没有灯光",
+      "severity": "medium",
+      "topics": [
+        "business-env",
+        "land"
+      ],
+      "detail": "EOG 官方说明：月度合成中很多地区无法获得良好数据覆盖，原因可能是云覆盖（热带地区尤其明显）或极地夏季的太阳照射。因此必须使用无云观测数文件，不能假定平均辐亮度图中的 0 表示没观测到灯光。另外月度合成未滤除极光、火点、船只等瞬时光源，年度合成才有额外图层移除瞬时光源与背景值；月度系列还有 vcm（排除杂散光影响）和 vcmsl（含杂散光校正，高纬度覆盖更好但质量下降）两套配置。",
+      "wrong_way": "直接用月度合成图里的 0 值当「该地当月没有灯光」，据此算月度均值或做断点分析。",
+      "right_way": "月度分析必须同时用无云观测数文件做掩膜或加权；做趋势分析优先用年度合成（有额外图层移除瞬时光源与背景值）。选 vcm 还是 vcmsl 要在方法部分写明。",
+      "evidence_url": "https://payneinstitute.mines.edu/eog/nighttime-lights/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "emdat-inclusion-threshold",
+      "title": "EM-DAT 有收录门槛，小灾不在库里",
+      "severity": "high",
+      "topics": [
+        "emergency"
+      ],
+      "detail": "EM-DAT 的纳入门槛是至少满足其一：10 人死亡、100 人受影响、宣布紧急状态、呼吁国际援助。这意味着大量造成损失但未达门槛的中小灾害不在库中。",
+      "wrong_way": "用 EM-DAT 的事件数做「海南台风灾害频次变化趋势」，或者把 EM-DAT 事件数与海南省应急管理厅通报的事故起数直接相减。",
+      "right_way": "用 EM-DAT 做的是「达到门槛的灾害」的分析，方法部分必须写明纳入门槛。事件数的时间趋势要谨慎解释（见另一条：历史事件数上升主要反映报告改善）。做海南省内灾害分析要逐条核记录是否带省级信息，因为地理精度以国家为主。",
+      "evidence_url": "https://doc.emdat.be/docs/data-accessibility/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "disaster-count-is-reporting-bias",
+      "title": "灾害事件数的历史上升主要是报告改善，不是灾害变多",
+      "severity": "high",
+      "topics": [
+        "emergency"
+      ],
+      "detail": "Our World in Data 在展示 EM-DAT 灾害事件数图表时明确提示：历史事件数的上升主要反映报告改善，不能用来判断事件总数的实际变化。EM-DAT 的数据源包含联合国机构、NGO、再保险公司、研究机构、新闻社，早期年份的记录完整度远低于近年。",
+      "wrong_way": "拿 1900 至 2025 年的灾害事件数做趋势检验，结论写「自然灾害发生频率显著上升」。",
+      "right_way": "用死亡人数、直接经济损失这类后果指标做趋势，比用事件数更稳；或者把分析时段限定在记录完整度较高的近几十年，并在方法部分交代数据源结构变化。引用 OWID 二次加工的图表时要回到 EM-DAT 原始说明。",
+      "evidence_url": "https://ourworldindata.org/grapher/number-of-natural-disaster-events",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wgi-perception-not-performance",
+      "title": "WGI 治理指标是感知数据，不是政府绩效",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "世界银行官方 Usage Advisory 明确：WGI 基于住户调查、企业调查与专家评估收集的感知数据，分数应视为估计值而非对政府绩效的确定评级；分数会随底层数据源或数据可得性变化而波动；公众感知可能滞后于实际政策改革；WGI 仅供研究、政策分析与政府自省，不应作为信用评级、投资风险或其他关键财务决策的确定依据。另外 2025 年发布含方法学修订，历史估计已回溯重算到 1996 年。",
+      "wrong_way": "论文里写「WGI 数据显示该国政府效能下降，说明改革失效」。",
+      "right_way": "措辞用「感知到的治理质量」而不是「治理绩效」；必须注明用的是哪一版（WGI 2026 Update 的覆盖期是 1996 至 2025）；跨版本数值不可比；要结论稳健就交代 35 个底层数据源中哪些在变。",
+      "evidence_url": "http://govindicators.org",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "ipums-china-ends-2000",
+      "title": "IPUMS 的中国样本只到 2000 年",
+      "severity": "medium",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "IPUMS International 收录 104 个国家、405 次普查、145 项调查，但中国样本只有 1982、1990、2000 三次普查，没有 2010 和 2020。其中 1982 年子集为第三次全国人口普查，Ref ID CHN_1982_PHC_v01_M_v7.6_A_IPUMS，10039191 条人记录、53 个变量。",
+      "wrong_way": "打算用 IPUMS 分析 2010 年或 2020 年中国人口结构。",
+      "right_way": "IPUMS 只适合做 2000 年及以前的中国人口分析，或做跨国长期比较。近十几年的中国人口微观数据要另找来源。另外 IPUMS 为保密不提供精细地理标识，做不了省以下分析。",
+      "evidence_url": "https://international.ipums.org/international/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "owid-is-secondary-source",
+      "title": "Our World in Data 是二次加工，论文引用要回到原始数据源",
+      "severity": "medium",
+      "topics": [
+        "emergency",
+        "business-env"
+      ],
+      "detail": "OWID 把 V-Dem、EM-DAT 等原始数据二次加工成统一图表并提供 API。它有两条容易踩的口径：区域平均值分「国家平均」与「人口加权平均」两种，结论可能不同；2024 年起人口估计改用联合国预测值。",
+      "wrong_way": "论文数据来源写「Our World in Data」，或直接用 OWID 的区域平均值而不说明是哪一种加权方式。",
+      "right_way": "OWID 用于快速查数和探索，正式引用回到原始数据源（V-Dem 的 DOI、EM-DAT 的 Archive 版）。用区域平均值必须写明是国家平均还是人口加权平均。取数建议设描述性 User-Agent，官方示例用 Our World In Data data fetch/1.0。",
+      "evidence_url": "https://ourworldindata.org/grapher/deliberative-democracy-index-vdem?tab=chart&country=IDN",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "intl-sources-are-country-level",
+      "title": "国际数据源多为国家层面，粒度和海南研究不匹配",
+      "severity": "medium",
+      "topics": [
+        "business-env",
+        "emergency",
+        "policy-text"
+      ],
+      "detail": "本目录收录的国际源里，WGI、V-Dem、OWID 是国家/经济体级年度数据；IPUMS 为保密不提供精细地理标识；EM-DAT 地理精度以国家为主；CAP 主站没有中国项目。World Bank Enterprise Surveys 是例外：它有企业级微观数据，且指标在次国家层面发布带子组、标准误与样本量，中国 2024 年调查已发布。",
+      "wrong_way": "打算用 V-Dem 或 WGI 做海南 19 个市县的制度环境面板。",
+      "right_way": "国家层面国际源只用于跨国比较或作为国别背景描述，不能当作海南省内变量。要在海南省内做企业或区域层面分析，优先看 World Bank Enterprise Surveys 的次国家级指标和夜间灯光栅格数据。",
+      "evidence_url": "https://www.enterprisesurveys.org/en/data",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "vdem-share-alike-license",
+      "title": "V-Dem 是 share-alike 许可，衍生数据集也要同样开放",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "V-Dem 的许可允许自由使用、改编、分享（含商业用途），须署名，但要求衍生产品按相同许可条款分发（share-alike）。",
+      "wrong_way": "基于 V-Dem 指标构造了一个新数据集，随论文作为补充材料发布时标了更严格的许可。",
+      "right_way": "发布基于 V-Dem 的衍生数据集前确认自己的许可安排是否与 share-alike 兼容。只想用几个指标做回归而不发布衍生数据集，一般不受影响，但要在致谢与数据来源里按官方格式引用：Coppedge et al. 2026, V-Dem [Country-Year/Country-Date] Dataset v16, https://doi.org/10.23696/vdemds26。",
+      "evidence_url": "https://v-dem.net/data/the-v-dem-dataset/",
       "verified": "2026-12-26"
     }
   ]

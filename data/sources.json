@@ -3,8 +3,14 @@
     "title": "海南公共管理实证研究数据源目录",
     "updated": "2026-12-26",
     "scope": "面向海南大学 120400 公共管理学（学术型硕士）四个方向：行政管理、社会保障、土地资源管理、应急管理",
-    "disclaimer": "本目录只收录免费、公开、可核验的数据源。条数、页数等数字会随官方更新而变化，引用前必须回到原始页面核验；每条带 verified 字段的是本次核验日期。不收录任何需要付费购买或来源不明的二手数据包。",
-    "principle": "海南的公共数据多数是「没去申请」而不是「没有」。优先走官方平台申请，不要买二手数据。"
+    "disclaimer": "本目录只收录官方或权威机构发布、来源可核验的数据源，优先免费。少数官方付费项（《中国县域统计年鉴》《中国城市统计年鉴》纸质版、CHNS 社区层面数据、EM-DAT 商业订阅）单独在 cost 字段标注，不推荐优先使用。不收录任何来源不明的二手数据包，也不收录把免费年鉴拆包转卖的第三方站。条数、页数等数字会随官方更新而变化，引用前必须回到原始页面核验；每条带 verified 字段的是本次核验日期。",
+    "principle": "海南的公共数据多数是「没去申请」而不是「没有」。优先走官方平台申请，不要买二手数据。",
+    "scope_values": {
+      "hainan": "海南省内数据（省级、市县级、部门公开数据）",
+      "national": "中国国家级数据（全国性调查、国家级统计、中央政策文本）",
+      "international": "国际数据（跨国调查、治理指数、遥感产品、国际组织数据库）"
+    },
+    "scope_note": "用 find_data_sources 的 scope 参数按范围筛选。国家级与国际源里的全国性微观调查多数不覆盖海南，先看 national-surveys-hainan-coverage 这条口径坑再选题。"
   },
   "topics": [
     {
@@ -31,11 +37,17 @@
       "id": "land",
       "name": "土地资源管理",
       "desc": "土地供应、城镇开发边界、耕地保护。以政策文本和自然资源厅规范性文件为主。"
+    },
+    {
+      "id": "literature",
+      "name": "文献检索与综述",
+      "desc": "开题「文献关」要过的第一道坎。这里只收免费、可核验的中文社科文献渠道；CNKI、万方等主力库走学校图书馆权限，不在本目录。"
     }
   ],
   "sources": [
     {
       "id": "hnftp-policy-library",
+      "scope": "hainan",
       "name": "海南自由贸易港法规政策文件库",
       "provider": "海南省人大常委会法工委 / 海南自贸港",
       "url": "https://wjk.hnftp.gov.cn/",
@@ -85,6 +97,7 @@
     },
     {
       "id": "hainan-open-data",
+      "scope": "hainan",
       "name": "海南省政府数据统一开放平台",
       "provider": "海南省大数据发展中心 / 海南省营商环境建设厅",
       "url": "https://data.hainan.gov.cn/",
@@ -132,6 +145,7 @@
     },
     {
       "id": "hainan-yearbook",
+      "scope": "hainan",
       "name": "海南统计年鉴（2014–2025）",
       "provider": "海南省统计局 / 国家统计局海南调查总队",
       "url": "https://www.hainan.gov.cn/hainan/tjnj/list3.shtml",
@@ -174,6 +188,7 @@
     },
     {
       "id": "hainan-12345",
+      "scope": "hainan",
       "name": "海南 12345 政务服务便民热线公开数据",
       "provider": "海南省 12345 管理中心 / 海南省营商环境建设厅",
       "url": "https://12345.hainan.gov.cn/",
@@ -221,6 +236,7 @@
     },
     {
       "id": "hainan-stat-bulletin",
+      "scope": "hainan",
       "name": "海南省国民经济和社会发展统计公报",
       "provider": "海南省统计局",
       "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/",
@@ -260,6 +276,7 @@
     },
     {
       "id": "hainan-emergency-data",
+      "scope": "hainan",
       "name": "海南省应急管理公开数据",
       "provider": "海南省应急管理厅",
       "url": "http://yjglt.hainan.gov.cn/",
@@ -302,6 +319,7 @@
     },
     {
       "id": "hainan-public-data-measures",
+      "scope": "hainan",
       "name": "《海南省促进公共数据资源开发利用办法》",
       "provider": "海南省人民政府",
       "url": "https://www.hainan.gov.cn/hainan/zchbhnwj/202512/639b435a1a6d4b8a82425f9373089aaf.shtml",
@@ -341,6 +359,7 @@
     },
     {
       "id": "hainan-normative-file-review-center",
+      "scope": "hainan",
       "name": "海南省规范性文件备案审查研究中心（设在海南大学）",
       "provider": "海南省人大常委会法工委 / 海南大学",
       "url": "https://www.hainan.gov.cn/hainan/0101/202509/04b37bfb312c4f62be87036aa253cfe0.shtml",
@@ -376,6 +395,7 @@
     },
     {
       "id": "hainan-city-county-population",
+      "scope": "hainan",
       "name": "海南省分市县常住人口主要数据",
       "provider": "海南省统计局",
       "url": "https://stats.hainan.gov.cn/tjj/ywdt/xwfb/",
@@ -419,6 +439,7 @@
     },
     {
       "id": "sanya-stat-bureau",
+      "scope": "hainan",
       "name": "三亚市统计局数据开放与统计年鉴",
       "provider": "三亚市统计局",
       "url": "https://tjj.sanya.gov.cn/tjjsite/data/shuju.shtml",
@@ -465,6 +486,7 @@
     },
     {
       "id": "haikou-stat-data",
+      "scope": "hainan",
       "name": "海口市统计数据（政府数据页、月报与年鉴）",
       "provider": "海口市人民政府 / 海口市统计局",
       "url": "https://www.haikou.gov.cn/sj/",
@@ -514,6 +536,7 @@
     },
     {
       "id": "hainan-stat-census",
+      "scope": "hainan",
       "name": "海南省统计局普查与专项数据（经济普查、人口普查）",
       "provider": "海南省统计局",
       "url": "https://stats.hainan.gov.cn/tjj/tjsu/",
@@ -559,6 +582,7 @@
     },
     {
       "id": "city-county-fiscal",
+      "scope": "hainan",
       "name": "各市县财政预决算公开（19 个市县财政局）",
       "provider": "各市县财政局 / 各市县人民政府",
       "url": "https://www.hainan.gov.cn/",
@@ -607,6 +631,7 @@
     },
     {
       "id": "city-county-12345",
+      "scope": "hainan",
       "name": "各市县 12345 热线分平台运行数据（政府信息公开年报）",
       "provider": "各市县营商环境建设局 / 政务服务中心",
       "url": "https://12345.hainan.gov.cn/",
@@ -652,6 +677,7 @@
     },
     {
       "id": "hainan-biz-env-indicators",
+      "scope": "hainan",
       "name": "海南自由贸易港营商环境评价指标体系",
       "provider": "海南省营商环境建设厅",
       "url": "https://db.hainan.gov.cn/",
@@ -699,6 +725,7 @@
     },
     {
       "id": "hainan-biz-env-monitoring",
+      "scope": "hainan",
       "name": "海南自贸港营商环境监测报告与第三方评估",
       "provider": "海南省营商环境建设厅 / 全国工商联 / 工信部 / 中央广播电视总台",
       "url": "https://db.hainan.gov.cn/",
@@ -740,6 +767,990 @@
         "business-env"
       ],
       "evidence_url": "https://zffwzx.haikou.gov.cn/xxgk/zjjh/202603/t1516137.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "cgss",
+      "scope": "national",
+      "name": "中国综合社会调查（CGSS）",
+      "provider": "中国人民大学中国调查与数据中心（NSRC）",
+      "url": "http://cgss.ruc.edu.cn/",
+      "entry_url": "https://www.cnsda.org/",
+      "access": "在中国学术调查数据资料库（CNSDA）实名注册后免费下载；须同意数据使用协议",
+      "cost": "免费",
+      "granularity": "个体级微观数据；公开数据只到省级，不含省级以下地址",
+      "unit_levels": [
+        "individual",
+        "household",
+        "province"
+      ],
+      "time_span": "2003 年起；核心模块自 2010 年沿用，可纵向比较的年度为 2010、2011、2012、2013、2015、2017、2018、2021、2023",
+      "scale": {
+        "2023": "第 13 次实地调查。入户面访覆盖 16 个省份 199 个社区、497 名访问员、有效问卷 5583 份；同期电话调查覆盖 31 个省份、133 名访问员、有效问卷 5743 份；合计 11326 份有效问卷、439 个变量",
+        "2021": "有效样本 8148 份",
+        "baseline": "基线 11783 户、11783 人（家庭内用 Kish 表在 18 岁及以上人口中随机抽 1 人），基线应答率 74.32%",
+        "sampling": "PSU 为县市区，SSU 为居委会/村委会共 480 个，末端为家庭户，用地图地址抽样框按门牌号排序做系统抽样",
+        "merged": "2003、2013、2023 三期合并数据及 Codebook 于 2026-12-01 发布在中国人民大学社会科学数据资源平台（CSSD）",
+        "warning": "面访与电话调查的抽样框、覆盖省份、访问方式都不同，不能把两部分直接当成一个「全国样本」混用。"
+      },
+      "fields": [
+        "核心模块：社会人口属性、住房、健康、迁移、生活方式、社会态度、阶层认同、劳动力市场、社会保障、家庭",
+        "特色模块（2023）：「十年回顾」专题，系统追踪 2003 年与 2013 年社会评价与认同等关键指标的历史演变",
+        "特色模块（2023）：东亚社会调查（EASS）社会网络研究专题，可做跨国比较"
+      ],
+      "good_for": [
+        "社会保障获得感、政府满意度、阶层认同、社会态度等主观变量的个体层面分析",
+        "海南可用：2023 年电话调查覆盖 31 个省份，含海南；但必须先核海南当年的实际样本量",
+        "9 个年度核心模块可做 2010 年以来的纵向趋势比较"
+      ],
+      "caveats": [
+        "公开数据只到省级，没有市县级标识，做不了海南 19 个市县的面板",
+        "使用协议限制：仅限研究人员、教师、学生、政府工作人员，且限非商业非政治目的；不得给第三方、不得公布原始数据",
+        "发现疑似错误有报告义务；成果须注明出处并把电子版回寄项目组",
+        "数据为 Stata 格式，中文变量名与值标签"
+      ],
+      "related_topics": [
+        "social-security",
+        "business-env"
+      ],
+      "evidence_url": "http://nsrc.ruc.edu.cn/xwdt/394403ac948c4916a48e80c3df55c6d6.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "cfps",
+      "scope": "national",
+      "name": "中国家庭追踪调查（CFPS）",
+      "provider": "北京大学中国社会科学调查中心（ISSS）",
+      "url": "https://www.isss.pku.edu.cn/cfps/",
+      "entry_url": "https://cfpsdata.pku.edu.cn/#/home",
+      "access": "注册申请公开数据，审核周期 3 个工作日（遇假期可能延长）；限制类数据另走申请，约三周",
+      "cost": "免费（限制类数据服务暂时免费）",
+      "granularity": "个体、家庭、社区三层；公开数据已删除姓名、省级以下具体地址、工作单位等识别信息",
+      "unit_levels": [
+        "individual",
+        "household",
+        "province"
+      ],
+      "time_span": "2010 年完成全国基线，此后每两年追踪一轮；已实施 2012、2014、2016、2018、2020、2022、2024 七轮追踪，共八轮全国调查",
+      "scale": {
+        "baseline_2010": "覆盖 25 个省（区、市）14960 户家庭",
+        "2022": "第七次全国调查，698 名访员，2022 年 5 月至年底执行，约七成访问集中在 7 至 9 月；家庭层面截面应答率 58%、跨轮应答率 78%；生成近 5.8 万份户内下级问卷，下级问卷完访率 73.3%，个人自答问卷完访率 65.5%",
+        "2024": "第八次全国调查，2024-07-10 至 2024-12-11 共 155 天，644 名访谈员；完访家庭 14155 户、完成问卷 63009 份；家庭层面跨轮应答率 80%，下级问卷完访率 83%",
+        "cross_year": "跨年个人核心变量库（2010 至 2022）覆盖 79304 位个人，其中 66778 位基因成员、8873 位至少一次为核心成员、3653 位非核心成员",
+        "released": "已发布 2022 年家庭经济库、家庭关系库、个人库、少儿家长代答库四个公开数据集，以及问卷与技术报告",
+        "warning": "2020 与 2022 两轮受疫情影响以电访为优先，访问形式与此前轮次不同，跨轮比较时不能忽略模式变化。"
+      },
+      "fields": [
+        "问卷类型：家庭问卷、个人自答问卷（10 岁及以上）、少儿家长代答问卷（16 岁以下）、社区问卷",
+        "问卷内容大体覆盖美国收入动态追踪调查 PSID、健康与退休调查 HRS、美国青年追踪调查 NYLS 的主要内容",
+        "个体、家庭、社区三个层次；核心模块尽量跨轮维持同一设计"
+      ],
+      "good_for": [
+        "家庭与个体的长期追踪分析（面板结构明确，基因成员为永久追踪对象）",
+        "社会保障、家庭经济、迁移、教育、健康等主题的个体层面机制分析",
+        "跨国比较：问卷设计对标 PSID / HRS / NYLS"
+      ],
+      "caveats": [
+        "基线样本覆盖全国 25 个省，明确不含海南（也不含新疆、西藏、青海、内蒙古、宁夏），做海南研究不能用",
+        "硬约束：不得探索地市、区县、乡镇、村居的具体名称与国标码；发表论文不得出现省级以下地址信息（含地图数据点）；违规取消数据使用权限",
+        "两个平台账号不互通：CFPS 官方数据平台与北京大学开放研究数据平台要分别注册",
+        "CFPS 官方数据平台与「旧版 CFPS 数据平台」不是同一个，旧版账户可直接登录新版",
+        "官网设有「AI 使用管理规定」栏目，用 AI 处理 CFPS 数据前先读一遍",
+        "家庭以是否存在经济联系界定，不要求成员居住在同一地址"
+      ],
+      "related_topics": [
+        "social-security",
+        "business-env"
+      ],
+      "evidence_url": "http://www.shehui.pku.edu.cn/upload/editor/file/20240219/20240219142011_2848.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "charls",
+      "scope": "national",
+      "name": "中国健康与养老追踪调查（CHARLS）",
+      "provider": "北京大学中国社会科学调查中心（ISSS）",
+      "url": "https://charls.pku.edu.cn/",
+      "entry_url": "https://charls.charlsdata.com/pages/data/111/zh-cn.html",
+      "access": "官网注册、签署数据使用协议并提供个人信息核查，3 个工作日内回复；免费向学术界公布",
+      "cost": "免费",
+      "granularity": "个体与家户级微观数据；样本覆盖 150 个县区、450 个村居",
+      "unit_levels": [
+        "individual",
+        "household",
+        "province"
+      ],
+      "time_span": "已发布 2008 预调查、2011 基线、2012 预调查、2013、2014 生命历程、2015、2018、2020",
+      "scale": {
+        "baseline": "2011 年 5 月至 2012 年 3 月在全国 28 个省、市施行；150 个县区、450 个村居（PSU），其中 52.67% 为农村、47.33% 为城市；10257 户、17708 人",
+        "sampling": "四阶段抽样。第一阶段除西藏外全国所有县区按地区、城乡、人均 GDP 排序后按人口规模成比例（PPS）抽 150 个县区；每个县级单位抽 3 个 PSU；因 6 个县区行政边界变化，最终县区数为 156 个",
+        "baseline_response": "抽取 23422 户，其中 4341 户无人居住、19081 户有家庭、12740 户有适龄成员，最终 10257 户应答，约 80.5%；农村适龄率 73.80%，城市 59.04%",
+        "wave4": "2018 年第四轮，总个体数增至 19817 人",
+        "harmonized": "Harmonized CHARLS 已更新到 Version D，整合 2011、2013、2015、2018 与 2014 生命历程，可直接在官网下载",
+        "impact": "2024 年累计用户 126016 人，发表 7168 篇（期刊论文 5980、学位论文 873）",
+        "warning": "样本代表的是 45 岁及以上住户人群，机构中的老年人不在抽样范围内；基线受访者后续进入机构会被随访。"
+      },
+      "fields": [
+        "人口学背景、家庭结构与财产转移、健康状况与功能、医疗服务及保险、工作、退休与养老金、收入、支出与资产、住房特征",
+        "问卷设计参考美国 HRS、英国 ELSA、欧洲 SHARE，可做跨国比较"
+      ],
+      "good_for": [
+        "老龄化、养老保障、医疗服务利用、退休与养老金等主题",
+        "与 HRS / ELSA / SHARE 做跨国比较研究",
+        "Harmonized CHARLS 免去自己整合多轮的麻烦"
+      ],
+      "caveats": [
+        "样本覆盖 28 个省，明确不含海南（也不含西藏、宁夏），做海南研究不能用",
+        "只代表 45 岁及以上人群，不能用于全人口推断",
+        "数据为 Stata 格式",
+        "使用 CHARLS-GIS 绘图/列表软件基于 Google Earth 底图构建抽样框，村居层面信息不对外开放"
+      ],
+      "related_topics": [
+        "social-security"
+      ],
+      "evidence_url": "https://www.zgggws.com/en/article/pdf/preview/10.11847/zgggws1126186.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "css",
+      "scope": "national",
+      "name": "中国社会状况综合调查（CSS）",
+      "provider": "中国社会科学院社会学研究所",
+      "url": "http://css.cssn.cn/",
+      "entry_url": "http://csqr.cass.cn/index.jsp",
+      "access": "2006 至 2017 年各期：填数据使用协议书扫描后发 CSS_data@126.com；2019 年起在「中国社会质量基础数据库平台」注册、实名认证、审核后下载",
+      "cost": "免费；每期调查结束两年内向全社会开放",
+      "granularity": "个体与家户级微观数据；覆盖 31 个省级行政区、156 个区市县、624 个村居委会",
+      "unit_levels": [
+        "individual",
+        "household",
+        "province"
+      ],
+      "time_span": "2005 年发起，双年度纵贯调查；已开展 2006、2008、2011、2013、2015、2017、2019、2021，2023 问卷已挂出，2025 年度调查已执行",
+      "scale": {
+        "design": "概率抽样入户访问；调查区域覆盖全国 31 个省/自治区/直辖市、156 个区市县、624 个村/居委会，每次访问 7000 至 10000 余个家庭；结果可推论全国 18 至 69 周岁住户人口",
+        "2021": "第八期，主题「社会质量与现代化」；覆盖全国 30 个省/市/自治区 592 个村居，合格问卷 10136 份，2022-12-31 发布",
+        "2025": "31 个省/市/自治区、156 个县（区）、624 个村（居）社区；624 份村/居问卷、12480 份居民问卷；6 月至 11 月执行，由社会学研究所联合三十余家高校和科研机构开展，逾千名督导和访员",
+        "sampling": "SSU 为村/居委会共 604 个，用地图地址抽样框，末端为简单随机抽样或等距抽样",
+        "warning": "2021 年公告写「30 个省、592 个村居」，官网设计口径写「31 个省、624 个村居」，两处口径不同，引用时必须写明取自哪一处、哪一期。"
+      },
+      "fields": [
+        "家庭、就业、经济状况、生活状况、社会保障、社会价值观与社会评价、社会参与和政治参与、志愿服务",
+        "基础模块填答很细，涉及家庭关系、家庭收支、就业职业状况"
+      ],
+      "good_for": [
+        "海南可用：覆盖 31 个省级行政区，是少数几个海南在样本内的全国性微观调查",
+        "社会参与和政治参与、志愿服务、社会保障等公共管理相关主题",
+        "双年度纵贯结构，可做 2006 年以来的趋势比较"
+      ],
+      "caveats": [
+        "2019 年起改在「中国社会质量基础数据库平台」下载，与早期邮件申请方式不同，旧期数据仍走邮件",
+        "义务：不得窜改数据；发现疑似错误须报告；成果须标明出处并邮件通知提供方；尊重个人隐私，不对个人信息与地址信息进行探索",
+        "数据为 SPSS 与 STATA 格式",
+        "2021 年与 2025 年的省份数、村居数口径不一致，引用规模数字时必须注明期次",
+        "联系邮箱 CSS_data@126.com，电话 010-85196460"
+      ],
+      "related_topics": [
+        "social-security",
+        "business-env"
+      ],
+      "evidence_url": "http://css.cssn.cn/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "clds",
+      "scope": "national",
+      "name": "中国劳动力动态调查（CLDS）",
+      "provider": "中山大学社会科学调查中心（蔡禾教授主持）",
+      "url": "http://css.sysu.edu.cn",
+      "entry_url": "http://css.sysu.edu.cn/data/list",
+      "access": "2011、2012、2014 年数据已对社会开放；2016 年起先对中山大学师生开放；咨询邮箱 cssdata@mail.sysu.edu.cn，电话 020-84111213",
+      "cost": "免费",
+      "granularity": "个体、家户、村居三级；对象为 15 至 64 岁劳动年龄人口",
+      "unit_levels": [
+        "individual",
+        "household",
+        "province"
+      ],
+      "time_span": "2011 广东省试调查、2012 全国基线、2014 追踪、2016 追踪、2018 追踪",
+      "scale": {
+        "2016": "29 个省市、401 个村居、14226 份家庭问卷、21086 份个体问卷",
+        "2018": "28 个省、400 多个社区、1.4 万多家户、1.8 万多劳动力",
+        "design": "全国第一个以劳动力为主题的跨学科全国性跟踪调查；样本随机分成 4 份，每份连续跟踪 4 轮（6 年）后退出，同时用新轮换样本补充",
+        "sampling": "SSU 为村/居委会共 404 个；末端用地图地址抽样框（排除空址和商用地址），设计每社区 19 户，考虑 10% 追踪损耗与多变量多层模型需要，实际每社区调查 35 户",
+        "warning": "轮换样本设计意味着同一社区的样本不是永久追踪，做面板时必须先确认哪些轮次是同一批样本。"
+      },
+      "fields": [
+        "劳动力就业、流动、职业、收入、劳动关系",
+        "社区层面变量（用于多层次模型）"
+      ],
+      "good_for": [
+        "就业、劳动力流动、农民工问题等主题",
+        "社区层面变量齐全，适合多层次模型",
+        "轮换样本设计本身可作为方法论研究对象"
+      ],
+      "caveats": [
+        "2016 年调查明确「除港澳台、西藏、海南外」，不覆盖海南，做海南研究不能用",
+        "2016 年起先只对中山大学师生开放，校外研究者需联系项目组",
+        "数据为 SPSS 与 STATA 格式",
+        "只覆盖 15 至 64 岁劳动年龄人口"
+      ],
+      "related_topics": [
+        "social-security",
+        "business-env"
+      ],
+      "evidence_url": "http://css.sysu.edu.cn/data/list",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "chns",
+      "scope": "national",
+      "name": "中国健康与营养调查（CHNS）",
+      "provider": "美国北卡罗来纳大学人口研究中心 + 中国疾病预防控制中心营养与健康所",
+      "url": "https://chns.cpc.unc.edu/",
+      "entry_url": "https://www.cpc.unc.edu/projects/china/data/datasets/data_downloads",
+      "access": "家庭与个体层面数据填网页注册表后免费下载；社区层面数据不能从网站下载，需提交数据使用协议、项目主任批准、当地 IRB 批准，并缴 330 美元处理费",
+      "cost": "家庭与个体层面免费；社区层面 330 美元处理费",
+      "granularity": "个体、家庭、社区三层；地理坐标从不原样分发",
+      "unit_levels": [
+        "individual",
+        "household",
+        "province"
+      ],
+      "time_span": "1989 年首轮；波次为 1989、1991、1993、1997、2000、2004、2006、2009、2011、2015、2018",
+      "scale": {
+        "provinces": "官方 Study Population 页面列 15 个省份：北京、重庆、广西、贵州、黑龙江、河南、湖北、湖南、江苏、辽宁、陕西、山东、上海、云南、浙江",
+        "expansion": "原始 8 省为江苏、湖北、湖南、广西、贵州、辽宁、山东、河南；2011 年加入北京、上海、重庆；2015 年加入山西、云南、浙江",
+        "sampling": "多阶段分层整群随机抽样。每省按收入抽 2 个城市和 4 个县，每个城市或县随机抽 4 个社区，每个社区随机抽 20 户，户内所有成员均为调查对象",
+        "biomarkers": "2009 年及以后有生物样本，清理完成后一年发布",
+        "warning": "2026 年《中华流行病学杂志》一篇基于「中国健康与营养队列（CHNCS）」的论文列出 17 个省份，含海南与河北。CHNCS 与 CHNS 的关系未核到，做海南研究前必须回官网或直接问项目组确认当前省份名单。"
+      },
+      "fields": [
+        "社区环境、家庭资产与收入、人口学信息、生活方式、膳食信息",
+        "2009、2015、2018 三轮增加血样采集与检测",
+        "体格测量（身高、体重，1993 年起纳入腰围）"
+      ],
+      "good_for": [
+        "1989 年以来的超长面板，健康、营养、社会经济变迁的长期趋势",
+        "有生物样本与体格测量，可做健康领域的客观指标分析",
+        "问卷由中美合作设计，适合做国际比较"
+      ],
+      "caveats": [
+        "官方省份名单不含海南；是否可用取决于 CHNCS 与 CHNS 的关系，必须先核",
+        "社区层面数据要付费 330 美元，且需 IRB 批准与项目主任批准",
+        "空间关联要付费请项目组做：按行政区划码表格关联 330 美元、空间关联 450 美元；项目组保留对外部数据做混淆处理以降低推断性披露的权利",
+        "文件格式是 SAS，和其他调查常用的 Stata / SPSS 不同",
+        "2009 年及以后波次含生物样本，发布比问卷数据晚一年以上"
+      ],
+      "related_topics": [
+        "social-security"
+      ],
+      "evidence_url": "https://www.cpc.unc.edu/projects/china/about/design/study",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "chfs",
+      "scope": "national",
+      "name": "中国家庭金融调查（CHFS）",
+      "provider": "西南财经大学中国家庭金融调查与研究中心",
+      "url": "https://chfs.swufe.edu.cn/",
+      "entry_url": "https://chfser.swufe.edu.cn/datahub",
+      "access": "实名注册申请，审核通过后免费下载；注册用户已突破 10.5 万人",
+      "cost": "免费",
+      "granularity": "家庭与个人级微观数据；含地理标识变量",
+      "unit_levels": [
+        "individual",
+        "household",
+        "province"
+      ],
+      "time_span": "2011 年启动，每两年一轮；已完成 2011、2013、2015、2017、2019、2021、2023、2025 共八轮。2011 至 2023 七轮数据已开放，2025 年暂未开放",
+      "scale": {
+        "2011": "基线，25 个省、80 个区县、320 个村（居）委会、8438 户，全国代表性",
+        "2013": "29 个省、267 个区县、1048 个村（居）委会、28141 户，全国与省级代表性",
+        "2015": "29 个省、351 个区县、1396 个村（居）委会、37289 户，全国、省级与副省级城市代表性",
+        "2017": "29 个省、355 个区县、1428 个村（居）委会、40011 户，全国、省级与副省级城市代表性",
+        "2019": "29 个省、345 个区县、1360 个村（居）委会、34643 户，全国与省级代表性",
+        "2021": "29 个省、269 个区县、1028 个村（居）委会、22027 户，全国与部分省级代表性",
+        "2023": "29 个省、258 个区县、26804 户，全国与省级代表性",
+        "2025": "第八轮，29 个省、234 个县（区、县级市）、937 个村（居）委会、23000 余户；数据仅以试用版通过西财绿色通道开放",
+        "datasets": "每轮四个子数据集：hh 家庭问卷、ind 个人问卷、master_hh 家庭综合（家庭编码、抽样权重、地理标识、收入消费资产负债汇总）、master_ind 个人综合（家庭编码、个人编码、抽样权重、工资养老金分项）",
+        "standardization": "2026-12-03 公告：对 2011 至 2023 七轮完成系统性标准化更新，含规范变量命名与标签、补全地理信息编码、校正异常值、统一综合变量跨年口径、标准化缩尾与截尾、更新权重",
+        "warning": "2011 基线不含海南，2013 年起含海南。做海南研究只能用 2013 年及以后各轮。"
+      },
+      "fields": [
+        "个人基本信息与就业",
+        "金融资产与非金融资产（农业、工商业、住房、土地、家庭耐用品）",
+        "家庭负债、家庭收入与支出",
+        "社会保障与保险",
+        "问卷还涵盖人口统计学特征、金融知识、基层治理与主观态度"
+      ],
+      "good_for": [
+        "海南可用（2013 年起）：家庭资产、负债、住房、土地、社会保障与保险都在问卷里",
+        "基层治理与主观态度模块适合做治理感知类研究",
+        "master_hh 与 master_ind 已给抽样权重和汇总指标，不必自己算",
+        "2015、2017 两轮有副省级城市代表性"
+      ],
+      "caveats": [
+        "2011 基线覆盖 25 个省市区，未含港、澳、台、西藏、新疆、内蒙古、福建、海南和宁夏；2013 至 2019 覆盖 29 个省市区，未含港、澳、台、西藏和新疆",
+        "数据为 STATA 格式，配套提供调查问卷与数据使用说明",
+        "未经许可严禁转载、售卖或其他商业/非商业用途",
+        "中心对收入与资产数据做了截尾处理，据此算出的分布会遗漏顶端富豪群体",
+        "咨询一般 3 个工作日内回复；电话 028-87353736，邮箱 contactus@chfs.cn"
+      ],
+      "related_topics": [
+        "social-security",
+        "land",
+        "business-env"
+      ],
+      "evidence_url": "https://chfs.swufe.edu.cn/sjzx/sjsq.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "nbs-data",
+      "scope": "national",
+      "name": "国家数据（国家统计局数据发布库）",
+      "provider": "国家统计局",
+      "url": "https://data.stats.gov.cn/",
+      "entry_url": "https://data.stats.gov.cn/easyquery.htm",
+      "access": "需注册；支持 Excel、WPS、CSV、XML、PDF 下载",
+      "cost": "免费",
+      "granularity": "全国、分省、主要城市三级；「地区数据」栏目提供 31 个地区的月度、季度、年度各专业主要指标",
+      "unit_levels": [
+        "country",
+        "province",
+        "city-county"
+      ],
+      "time_span": "月度、季度、年度数据；「出版物」栏目提供 1999 年以来的《中国统计年鉴》、1978 年以来的《国民经济和社会发展统计公报》、2008 年以来的《国际统计年鉴》、2011 年以来的《金砖国家联合统计手册》",
+      "scale": {
+        "volume": "截至 2024 年 6 月末收录指标 7.6 万个、数据总量 1357 万笔",
+        "sections": "七类栏目：月度、季度、年度、普查数据、地区数据、部门数据、国际数据",
+        "update": "月度、季度数据发布后约 3 个工作日更新；年度数据分三次更新（公报与统计摘要出版后更新主要数据，年鉴出版 2 个月后加载年鉴光盘）",
+        "extras": "「地区数据」栏目有「数据地图」可视化；另有主要城市月度价格、主要城市年度数据、港澳台月度与年度数据",
+        "warning": "年度数据分三次更新，同一指标在不同时间点取到的值可能不同，引用时必须记录取数日期。"
+      },
+      "fields": [
+        "综合、人口、国民经济核算、就业和工资、价格、人民生活、财政、资源和环境、能源、固定资产投资、对外经济贸易、农业、工业、建筑业、房地产、批发零售和住宿餐饮业、旅游、运输和邮电、金融、科学技术、教育、卫生和社会服务、文化等各专业主要指标"
+      ],
+      "good_for": [
+        "省级面板的宏观控制变量（GDP、人口、财政、城镇化率等）",
+        "海南与全国、其他省份的横向比较",
+        "主要城市月度价格数据可做区域价格差异研究"
+      ],
+      "caveats": [
+        "「地区数据」只到省级和主要城市，拿不到海南 19 个市县",
+        "存在非官方 API（easyquery.htm），第三方封装有 MeShare 文档与 Apify 的 sinodata 封装；用非官方接口取数要自己核数，论文里最好还是引官方页面",
+        "需注册才能下载",
+        "港澳台数据单独成栏，口径与大陆地区数据不完全可比"
+      ],
+      "related_topics": [
+        "business-env",
+        "social-security",
+        "land",
+        "emergency"
+      ],
+      "evidence_url": "https://data.stats.gov.cn/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "china-county-yearbook",
+      "scope": "national",
+      "name": "《中国县域统计年鉴》与《中国城市统计年鉴》",
+      "provider": "国家统计局农村社会经济统计调查司 / 中国统计出版社",
+      "url": "https://www.stats.gov.cn/",
+      "entry_url": "https://www.stats.gov.cn/zt_18555/zthd/lhfw/2022/rdwt/202302/t20230214_1903572.html",
+      "access": "纸质出版物，官方无免费电子版；国家统计局答复的正规渠道是查阅当地统计部门出版的统计年鉴、国家统计局专业年鉴，或咨询当地统计机构",
+      "cost": "付费购买纸质版（官方定价）；网上流传的免费压缩包多为第三方站，属本目录已收录的「把免费年鉴拆成压缩包卖钱」同类问题",
+      "granularity": "县、旗、县级市和上报资料完整的市辖区（县市卷）；近 3 万个乡镇（乡镇卷）",
+      "unit_levels": [
+        "city-county",
+        "district"
+      ],
+      "time_span": "《2025（县市卷）》收录 2024 年数据，行政区划截止 2024-12-31；《2025（乡镇卷）》收录 2024 年全国近 3 万个乡镇数据",
+      "scale": {
+        "county_volume": "《2025（县市卷）》收录全国 2000 多个县域单位的基本情况、综合经济、农业、工业、教育、卫生、社会保障等；资料范围为除港澳台外的县、旗、县级市和上报资料完整的市辖区",
+        "township_volume": "《2025（乡镇卷）》收录全国近 3 万个乡镇的行政区域面积、人口和工业等基本情况",
+        "structure": "主要内容包括两部分：县（市）社会经济主要指标、按地方一般公共预算收入分组的县（市）资料，篇末附主要指标解释",
+        "warning": "空栏有三种含义：该项数据较小不够规定单位、该项指标当年没有统计任务、未掌握确切数据。三种不能都当成缺失值处理。"
+      },
+      "fields": [
+        "基本情况、综合经济、农业、工业、教育、卫生、社会保障",
+        "按地方一般公共预算收入分组的县（市）资料",
+        "乡镇卷：行政区域面积、人口、工业"
+      ],
+      "good_for": [
+        "全国县域面板研究（2000 多个县域单位）",
+        "海南 19 个市县中属于县域单位的部分可从这里取数，补充省级年鉴没有的指标",
+        "做海南与其他省份县域的横向比较"
+      ],
+      "caveats": [
+        "官方无免费电子版，是本目录里少见的官方付费出版物",
+        "「上报资料完整的市辖区」意味着市辖区口径不完整，不能假定全国所有市辖区都有数据",
+        "空栏的三种含义必须逐项判断，不能一律当缺失值",
+        "行政区划变动会影响县域单位的可比性，跨年面板要自己处理区划调整",
+        "不要从第三方年鉴下载站买「电子版」，那些多为把免费年鉴拆包转卖"
+      ],
+      "related_topics": [
+        "business-env",
+        "social-security",
+        "land"
+      ],
+      "evidence_url": "https://www.stats.gov.cn/zt_18555/zthd/lhfw/2022/rdwt/202302/t20230214_1903572.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "sc-policy-library",
+      "scope": "national",
+      "name": "国务院政策文件库（中国政府网）",
+      "provider": "国务院办公厅 / 中国政府网",
+      "url": "https://www.gov.cn/zhengce/zhengceku/gwywj/index.htm",
+      "entry_url": "https://www.gov.cn/zhengce/zhengceku/bmwj/index.htm",
+      "access": "免费公开，无需注册；正文支持关键词检索",
+      "cost": "免费",
+      "granularity": "单份文件级；国务院文件可按文件类别、年份或时间段、公文种类筛选，部门文件可按部门、时间筛选",
+      "unit_levels": [
+        "document"
+      ],
+      "time_span": "收录中央有关文件、国务院文件、部门文件及权威解读",
+      "scale": {
+        "volume": "2020 年官方报道口径为「10000 多条国家级文件」",
+        "features": "22 项主题、10 项特色订阅",
+        "enterprise": "另有「惠企助企政策集纳查询」https://www.gov.cn/zhengce/qiye/ ，分 12 个主题：创业扶持、减税降费、财政支持、融资服务、科技创新、产业发展、转型升级、乡村振兴、人才政策、监督管理、外资外贸、其他",
+        "warning": "「10000 多条」是 2020 年的报道口径，不是当前实际条数，引用规模前必须回页面重新数。"
+      },
+      "fields": [
+        "文件标题、文号、发文机关、成文日期",
+        "文件类别（中央有关文件 / 国务院文件 / 国务院部门文件）",
+        "公文种类、主题分类",
+        "权威解读"
+      ],
+      "good_for": [
+        "中央层面政策文本量化的语料来源",
+        "做海南政策与中央政策的对照分析（自贸港政策的上位法依据）",
+        "「惠企助企政策集纳查询」适合营商环境方向的政策梳理"
+      ],
+      "caveats": [
+        "只有国家级文件，没有海南省级与市县文件",
+        "「10000 多条」是 2020 年口径，别当现数用",
+        "检索是站内关键词检索，不支持批量导出，做大样本量化要自己写抓取脚本"
+      ],
+      "related_topics": [
+        "policy-text",
+        "business-env"
+      ],
+      "evidence_url": "https://www.gov.cn/zhengce/zhengceku/gwywj/index.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "sc-gazette",
+      "scope": "national",
+      "name": "《中华人民共和国国务院公报》",
+      "provider": "国务院办公厅（编辑出版）",
+      "url": "https://www.gov.cn/gongbao/",
+      "entry_url": "https://www.gov.cn/zhengce/2014-04-23/content_2664787.htm",
+      "access": "登录中国政府网政策栏目下的国务院公报专栏，免费浏览或下载",
+      "cost": "电子版免费；纸质版每本 2.5 元、全年 36 期定价 90 元，邮局订阅代号 2-2，年度合订本 180 元（含邮资）",
+      "granularity": "单份文件级，逐期发布",
+      "unit_levels": [
+        "document"
+      ],
+      "time_span": "1955 年经国务院常务会议决定创办；官网历史公报栏目列 1954 至 1999 年逐年（1967 至 1979 年缺），现行按旬出版",
+      "scale": {
+        "legal_status": "《中华人民共和国立法法》规定：在国务院公报上刊登的行政法规和规章文本为标准文本；在国务院公报上刊登的各类公文与正式文件具有同等效力",
+        "frequency": "定期旬刊，每月逢十出版，全年 36 期",
+        "content": "刊载国务院公布的行政法规和决定、命令等文件；国务院批准的有关机构调整、行政区划变动和人事任免的决定；国务院各部门公布的重要规章和文件；国务院领导同志批准登载的其他重要文件",
+        "research_use": "已有国内学者据《国务院公报》1980 至 2019 年全部文本做过政策议程编码研究（秦晓蕾、黄晶 2023，Policy Studies 45(1):21-41，DOI 10.1080/01442872.2023.2183944）",
+        "warning": "官网历史公报栏目缺 1967 至 1979 年，做 1980 年以前的长时序要注意这个断口。"
+      },
+      "fields": [
+        "行政法规、国务院决定与命令",
+        "机构调整、行政区划变动、人事任免决定",
+        "国务院各部门规章与文件",
+        "国务院领导同志批准登载的其他重要文件"
+      ],
+      "good_for": [
+        "中央政策文本量化最干净的语料：期次连续、文本规范、有法定标准文本地位",
+        "做 1980 年以来的中央政策议程变迁",
+        "与海南自贸港政策做时序对照，识别中央授权与地方落实的时间差"
+      ],
+      "caveats": [
+        "旬刊 36 期/年，做长时序要自己按期抓取并清洗，工作量不小",
+        "不是所有国务院文件都登公报，登了才有",
+        "1967 至 1979 年在官网历史栏目缺失",
+        "行政区划变动和人事任免决定也在里面，做政策文本量化时要先剔除，否则会污染议题分布"
+      ],
+      "related_topics": [
+        "policy-text"
+      ],
+      "evidence_url": "https://www.gov.cn/zhengce/2014-04-23/content_2664787.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "ncpssd",
+      "scope": "national",
+      "name": "国家哲学社会科学文献中心",
+      "provider": "中国社会科学院",
+      "url": "https://www.ncpssd.cn/",
+      "entry_url": "https://ncpssd.org/",
+      "access": "免费注册后可检索、在线阅读；仅中文期刊论文提供全文下载，外文期刊与古籍仅在线阅读",
+      "cost": "免费",
+      "granularity": "单篇文献级",
+      "unit_levels": [
+        "document"
+      ],
+      "time_span": "2016-12-30 上线；回溯到创刊号的期刊 1350 种",
+      "scale": {
+        "total": "资源超过 2500 万条",
+        "chinese_journals": "中文社科期刊与集刊 2400 多种、文章 1380 多万篇；收录核心期刊 850 多种，中国社科院主管主办期刊 90 多种，国家社科基金资助期刊 172 种，回溯到创刊号的期刊 1350 种",
+        "foreign_journals": "外文期刊 14800 多种、文章 1000 多万篇",
+        "ancient_books": "古籍近 2 万册",
+        "users_2021": "个人注册用户超 380 万、国内机构用户近 8 万家、国外机构用户超 1000 家，用户分布 183 个国家和地区",
+        "warning": "这是文献库不是数据库，不能用来跑模型；它的价值在开题的「文献关」和论文的引证核对。"
+      },
+      "fields": [
+        "中文期刊、外文期刊、古籍",
+        "含《管理世界》《经济研究》《中国经济学人》《求是》及各高校学报"
+      ],
+      "good_for": [
+        "开题报告的文献综述：免费读中文社科核心期刊全文，不受学校 CNKI 权限限制",
+        "核对自己论文里的引证是否准确（免费在线阅读）",
+        "《海南大学学报（人文社会科学版）》等高校学报在此可查"
+      ],
+      "caveats": [
+        "外文期刊与古籍只能在线阅读，不能下载",
+        "不是全部 CSSCI 期刊都在里面，做系统综述仍需配合学校图书馆的 CNKI 与万方",
+        "这是文献检索渠道，不能替代数据源",
+        "电话 010-85195335，邮箱 ncpssd@cass.org.cn"
+      ],
+      "related_topics": [
+        "literature",
+        "policy-text"
+      ],
+      "evidence_url": "https://www.ncpssd.cn/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "china-ntl-harmonized",
+      "scope": "national",
+      "name": "中国「类 DMSP-OLS」1km 夜间灯光长时序数据集（1992 至 2024）",
+      "provider": "施开放（安徽师范大学 / 西南大学），国家地球系统科学数据中心长江三角洲分中心",
+      "url": "https://nnu.geodata.cn/data/datadetails.html?dataguid=54416522887785&docId=13",
+      "entry_url": "https://nnu.geodata.cn/data/datadetails.html?dataguid=54416522887785&docId=13",
+      "access": "国家科技基础条件平台共享，需在平台注册下载",
+      "cost": "免费",
+      "granularity": "栅格像元级，1km",
+      "unit_levels": [
+        "grid",
+        "city-county",
+        "province"
+      ],
+      "time_span": "1992 至 2024 年连续 33 年",
+      "scale": {
+        "method": "用「伪不变像素」方法对 DMSP-OLS 数据做校准；考虑 DMSP-OLS 与 SNPP-VIIRS 时间分辨率一致性，在合成年度 SNPP-VIIRS 数据前先修复 SNPP-VIIRS 原始月度数据中的缺失值；再结合校准 DMSP-OLS（1992 至 2013）与由 SNPP-VIIRS 转换的类 DMSP-OLS（2013 至 2024）得到改进的类 DMSP-OLS 数据集",
+        "specs": "GeoTIFF 格式，1km 空间分辨率，覆盖中国大陆，243.38 MB，6834 次数据访问",
+        "doi": "10.12041/geodata.54416522887785.ver2.db",
+        "updated": "最新更新时间 2026-11-04",
+        "warning": "这个数据集的价值就在于它把 DMSP 与 VIIRS 两段做成了一条可比序列，避免了原始数据跨 2012/2013 断裂。但「类 DMSP-OLS」是转换结果，不是 VIIRS 原生辐亮度，做物理量解释时要说明这一点。"
+      },
+      "fields": [
+        "年度类 DMSP-OLS 夜间灯光亮度值（GeoTIFF，1km）"
+      ],
+      "good_for": [
+        "需要 1992 年以来连续时间序列的海南区域经济与城市扩张研究",
+        "按市县行政边界裁剪汇总，构造海南 19 个市县的灯光强度面板",
+        "做海南与全国其他地区的长期比较",
+        "自贸港政策前后对比（2018 年前后）的空间效应分析"
+      ],
+      "caveats": [
+        "「类 DMSP-OLS」是由 VIIRS 转换而来，不是原生 DMSP 观测值",
+        "1km 分辨率对海南 19 个市县够用，但对乡镇级分析偏粗",
+        "需在国家地球系统科学数据中心注册，引用要按平台规范注明",
+        "另有中科院地理资源所的《中国夜间灯光年度数据集》（徐新良，DOI 10.12078/2022090902，1992 年起逐年，DMSP 0.008 度 + VIIRS 0.004 度），但该数据集明确说明两套数据未做一致化处理，跨 2012/2013 会断裂。两者用途不同，别混用"
+      ],
+      "related_topics": [
+        "business-env",
+        "land"
+      ],
+      "evidence_url": "https://nnu.geodata.cn/data/datadetails.html?dataguid=54416522887785&docId=13",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wb-enterprise-surveys",
+      "scope": "international",
+      "name": "World Bank Enterprise Surveys（世行企业调查）",
+      "provider": "世界银行",
+      "url": "https://www.enterprisesurveys.org/",
+      "entry_url": "https://www.enterprisesurveys.org/en/data",
+      "access": "企业层面微观数据对注册用户免费，注册与下载均免费",
+      "cost": "免费",
+      "granularity": "企业级微观数据；指标同时在国家与次国家（subnational）层面发布，带子组、标准误与样本量",
+      "unit_levels": [
+        "firm",
+        "country",
+        "province"
+      ],
+      "time_span": "2006 至 2026 年，181 个经济体",
+      "scale": {
+        "overall": "561 个指标、近 30 万次访谈；每国约每 3 年调查一次",
+        "china_2024": "Ref ID CHN_2024_WBES_v01_M；访问时间 2024 年 1 月至 2025 年 2 月；实地由普华永道中国（北京）执行，中文访问，货币 rmb",
+        "china_universe": "所有正式（已注册）私营企业（至少 1% 私有持股）且至少 5 名雇员；制造业 ISIC Rev4 代码 10 至 33；服务业 ISIC Rev4 代码 41 至 43、45 至 47、49 至 53、55 至 56、58、61 至 62、69 至 75、79、95",
+        "china_topics": "Firm/establishment profile、Infrastructure and services、Sales and supplies、Commercial disputes、Management practices、Degree of competition、Innovation、Capacity、Land and permits、Green economy、Finance、Business-Government relations、Labor、Business environment、Performance",
+        "related_products": "Informal Sector ES 覆盖 40 多个城市、3.5 万多家未注册企业、90 多个指标；Micro Enterprise Surveys 覆盖 1 至 4 人企业、35 个经济体",
+        "panel": "面板数据存在于多数 ECA 经济体、部分非洲经济体、少数南亚与东亚经济体；2026 年 12 月发布 22 个正式部门面板数据集",
+        "warning": "中国 2024 年调查的总体只含正式注册的私营企业且至少 5 名雇员，不含个体户与未注册企业，不能代表全部市场主体。"
+      },
+      "fields": [
+        "融资可得性、腐败、基础设施、治安、竞争、经营绩效",
+        "土地与许可（Land and permits）、政商关系（Business-Government relations）、营商环境（Business environment）",
+        "创新、管理实践、劳动力、绿色经济"
+      ],
+      "good_for": [
+        "国内几乎没人用的企业层面营商环境数据：企业自己报告的许可、腐败、基础设施、治安问题",
+        "中国 2024 年调查已发布，可做中国企业营商环境感知的实证分析",
+        "可与海南省 12345 涉企诉求、市县营商环境评价做对照",
+        "有次国家级指标与标准误，可做地区间比较"
+      ],
+      "caveats": [
+        "中国调查约每 3 年一次，做不了高频面板",
+        "总体限定为正式注册私营企业且至少 5 名雇员",
+        "面板数据只存在于部分经济体，中国是否在面板名单内需逐项核",
+        "指标授权 CC BY 4.0；企业层面微观数据需注册",
+        "方法学见 https://www.enterprisesurveys.org/en/methodology ，FAQ 见 https://www.enterprisesurveys.org/en/about-us/frequently-asked-questions"
+      ],
+      "related_topics": [
+        "business-env",
+        "land"
+      ],
+      "evidence_url": "https://microdata.worldbank.org/index.php/catalog/6676/study-description",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wgi",
+      "scope": "international",
+      "name": "Worldwide Governance Indicators（全球治理指标）",
+      "provider": "世界银行",
+      "url": "http://govindicators.org",
+      "entry_url": "https://data360.worldbank.org/en/dataset/WB_WGI",
+      "access": "免费下载 Excel 与 Stata；另有底层数据源原始数据、样例计算与完整可复现包",
+      "cost": "免费",
+      "granularity": "国家/经济体级，年度",
+      "unit_levels": [
+        "country"
+      ],
+      "time_span": "1996 至 2025 年，216 个经济体；每年 9 月更新",
+      "scale": {
+        "dimensions": "六个维度：Voice and Accountability、Political Stability and Absence of Violence/Terrorism、Government Effectiveness、Regulatory Quality、Rule of Law、Control of Corruption",
+        "sources": "35 个跨国数据源，含住户调查、企业调查与专家评估",
+        "method": "用 Unobserved Components Model（UCM）聚合，修正测量误差并按精度加权；原始估计约 -2.5 至 2.5，再变换为 0 至 100 的绝对分数",
+        "revision": "2025 年发布含方法学修订，历史估计已回溯重算到 1996 年",
+        "license": "非商业来源的数值按 CC BY 4.0；五个商业来源（EIU、GCS、GWP、PRS、WMO）的输入值受第三方条款约束",
+        "warning": "官方 Usage Advisory 明确：WGI 是感知数据，应视为估计值而非对政府绩效的确定评级；分数会随数据源与可得性变动，公众感知会滞后于实际改革；不得用作信用评级、投资风险或其他关键财务决策的确定依据。"
+      },
+      "fields": [
+        "Voice and Accountability（言论与问责）",
+        "Political Stability and Absence of Violence/Terrorism（政治稳定与无暴力恐怖）",
+        "Government Effectiveness（政府效能）",
+        "Regulatory Quality（监管质量）",
+        "Rule of Law（法治）",
+        "Control of Corruption（腐败控制）"
+      ],
+      "good_for": [
+        "跨国治理比较研究的因变量或宏观控制变量",
+        "政府效能与监管质量两个维度与公共管理主题最贴近",
+        "有完整可复现包，可核对自己用的数值怎么算出来的"
+      ],
+      "caveats": [
+        "国家层面数据，做不了海南省内分析，只能做国际比较或作为国别背景",
+        "是感知数据不是绩效数据，不能说「某国政府效能在下降」而不交代数据源变动",
+        "2025 年方法修订后历史重算，跨版本数值不可比，必须注明用的是哪一版",
+        "五个商业来源的输入值不能自由再分发",
+        "引用格式：Worldwide Governance Indicators, 2026 Update, World Bank (www.govindicators.org), Accessed on 9/25/2026"
+      ],
+      "related_topics": [
+        "business-env"
+      ],
+      "evidence_url": "http://govindicators.org",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "ipums-international",
+      "scope": "international",
+      "name": "IPUMS International（国际普查微观数据整合库）",
+      "provider": "明尼苏达大学人口中心（IPUMS）",
+      "url": "https://international.ipums.org/international/",
+      "entry_url": "https://international.ipums.org/international/sda.shtml",
+      "access": "对注册研究者免费；可自选国家、年份、变量下载，附 codebook 与 SAS/Stata/SPSS/R 语法；另有在线分析系统（SDA）",
+      "cost": "免费",
+      "granularity": "人、户、住处、集体户四级微观数据；已协调化编码",
+      "unit_levels": [
+        "individual",
+        "household",
+        "country"
+      ],
+      "time_span": "104 个国家、405 次普查、145 项调查、超过 10 亿人；中国样本只有 1982、1990、2000",
+      "scale": {
+        "china_1982": "第三次全国人口普查 IPUMS 子集，Ref ID CHN_1982_PHC_v01_M_v7.6_A_IPUMS，DOI 10.18128/D020.V7.6，Version 7.6（2025-05-09），10039191 条人记录、53 个变量",
+        "harmonized_vars": "PERNUM、PERWT、MOMLOC、POPLOC、SPLOC、RELATE、AGE、SEX、MARST、CHBORN、ETHNICCN、LIT、EDATTAIN、EDUCCN 等",
+        "funding": "资助来自 NSF、NIA、NICHD",
+        "contact": "ipums@umn.edu",
+        "warning": "中国样本只到 2000 年，没有 2010 和 2020。做中国近十几年的人口分析用不上。"
+      },
+      "fields": [
+        "人口基本特征（年龄、性别、婚姻、族群）",
+        "教育（识字率、受教育程度、中国教育编码）",
+        "家庭与亲属关系（户内位置、母亲位置、父亲位置、配偶位置）",
+        "生育（CHBORN）",
+        "权重变量（PERWT）"
+      ],
+      "good_for": [
+        "跨国人口与家庭结构的长期比较研究",
+        "1982、1990、2000 三次中国人口普查的协调化微观数据",
+        "在线分析系统可不下数据直接跑描述统计"
+      ],
+      "caveats": [
+        "中国样本只有 1982、1990、2000，没有 2010 和 2020",
+        "仅限学术与教育用途，须遵守与伙伴统计局协议的保密规则",
+        "为保密起见不提供精细地理标识，做不了省以下分析",
+        "协调化变量是跨国家跨普查统一编码的结果，用之前要读 codebook 确认与原始普查口径的差异"
+      ],
+      "related_topics": [
+        "social-security"
+      ],
+      "evidence_url": "https://international.ipums.org/international/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "emdat",
+      "scope": "international",
+      "name": "EM-DAT（国际灾害数据库）",
+      "provider": "灾害流行病学研究中心（CRED），比利时 UCLouvain 卫生与社会研究所",
+      "url": "https://doc.emdat.be/",
+      "entry_url": "https://public.emdat.be",
+      "access": "非商业用途注册后免费下载；商业用途需年度付费订阅",
+      "cost": "非商业免费；商业用途付费订阅",
+      "granularity": "灾害事件级，逐事件记录",
+      "unit_levels": [
+        "country",
+        "province"
+      ],
+      "time_span": "1900 年至今；27000 多条灾害记录；活数据每周更新",
+      "scale": {
+        "inclusion": "纳入门槛至少满足其一：10 人死亡、100 人受影响、宣布紧急状态、呼吁国际援助",
+        "sources": "数据源含联合国机构、NGO、再保险公司、研究机构、新闻社",
+        "products": "三个产品：EM-DAT Public Data（活数据，每周更新）；EM-DAT Archive（UCLouvain Dataverse，CC BY-NC-ND 4.0，遵循 FAIR，官方推荐用于可复现研究）；EM-DAT HDX Country Profiles（按类型和国家的年度汇总，可通过 HDX API 公开获取）",
+        "users": "截至 2024-12-17 注册用户超 92000 人，82% 来自学术机构、高校与非营利研究机构",
+        "warning": "历史事件数的上升主要反映报告改善，不能用来判断灾害事件总数的实际变化。这是最容易用错的地方。"
+      },
+      "fields": [
+        "灾害类型、发生日期、地理位置",
+        "死亡人数、受伤人数、受影响人数、无家可归人数",
+        "直接经济损失",
+        "是否宣布紧急状态、是否呼吁国际援助"
+      ],
+      "good_for": [
+        "应急管理方向的国际标准数据源，灾害经济学与应急政策研究",
+        "与海南省应急管理厅的公开数据做对照，看地方口径与国际口径的差异",
+        "EM-DAT Archive 有固定版本和 DOI，适合可复现研究",
+        "HDX Country Profiles 可通过 API 批量取数"
+      ],
+      "caveats": [
+        "纳入门槛会把小灾排除在外，不能用事件数做趋势判断",
+        "活数据集未经许可不得再分发；要做可复现研究用 Archive 版",
+        "格式为 xlsx",
+        "地理精度以国家为主，做海南省内灾害分析要逐条核记录是否带省级信息",
+        "商业用途要付费订阅"
+      ],
+      "related_topics": [
+        "emergency"
+      ],
+      "evidence_url": "https://doc.emdat.be/docs/data-accessibility/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "vdem",
+      "scope": "international",
+      "name": "V-Dem（Varieties of Democracy，民主多样性数据库）",
+      "provider": "哥德堡大学 V-Dem 研究所",
+      "url": "https://v-dem.net/data/the-v-dem-dataset/",
+      "entry_url": "https://v-dem.net/data/the-v-dem-dataset/",
+      "access": "免费下载，无需注册；可用 DEMSCORE 预筛选下载，或装 vdemdata R 包",
+      "cost": "免费",
+      "granularity": "国家/经济体级，年度",
+      "unit_levels": [
+        "country"
+      ],
+      "time_span": "v16 于 2026 年 3 月发布；覆盖 1900 至 2025 年",
+      "scale": {
+        "full": "Country-Year Full+Others：531 个 V-Dem 指标、251 个指数，另加 62 个来自其他数据源的指标",
+        "core": "Country-Year Core：5 个高层民主指数、93 个子指数、179 个构成指标",
+        "date": "Country-Date：531 个指标、95 个指数",
+        "coder": "Coder-Level：273 个指标，含编码者信度分数",
+        "formats": "STATA、CSV、R、SPSS",
+        "license": "可自由使用、改编、分享，含商业用途，须署名，且衍生产品须按相同许可条款分发（share-alike）",
+        "warning": "share-alike 条款意味着你基于 V-Dem 做的衍生数据集也必须同样开放，发布前先确认自己的数据许可安排。"
+      },
+      "fields": [
+        "选举民主、自由民主、协商民主、平等民主等高层指数",
+        "93 个子指数（法治、腐败、媒体自由、结社自由等）",
+        "531 个底层指标",
+        "编码者信度分数（可用于稳健性检验）"
+      ],
+      "good_for": [
+        "跨国治理与制度比较研究",
+        "法治、腐败控制等子指数可作为制度环境的代理变量",
+        "有编码者信度分数，可做测量误差稳健性检验",
+        "DEMSCORE 可只下需要的指标与国家年份"
+      ],
+      "caveats": [
+        "国家层面数据，做不了海南省内分析",
+        "专家编码数据，带主观判断，引用时要交代指标定义",
+        "share-alike 许可对衍生数据有约束",
+        "引用格式：Coppedge et al. 2026, V-Dem [Country-Year/Country-Date] Dataset v16, https://doi.org/10.23696/vdemds26"
+      ],
+      "related_topics": [
+        "business-env"
+      ],
+      "evidence_url": "https://v-dem.net/data/the-v-dem-dataset/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "owid",
+      "scope": "international",
+      "name": "Our World in Data",
+      "provider": "Our World in Data",
+      "url": "https://ourworldindata.org/",
+      "entry_url": "https://ourworldindata.org/grapher/direct-democracy-index",
+      "access": "免费；每个图表页可下载 ZIP（含 CSV、JSON 元数据、README），也有数据 API",
+      "cost": "免费（CC BY）",
+      "granularity": "国家/经济体级为主，年度",
+      "unit_levels": [
+        "country"
+      ],
+      "time_span": "按指标不同，多数覆盖 1900 至 2025 年",
+      "scale": {
+        "api": "数据 URL 形如 https://ourworldindata.org/grapher/<slug>.csv?v=1&csvType=full&useColumnShortNames=false ；元数据 URL 把 .csv 换成 .metadata.json",
+        "tools": "Excel 用 IMPORTDATA，Python 用 pandas.read_csv，R 用 read.csv，Stata 用 import delimited",
+        "examples": "V-Dem 系列指标（直接民主指数、协商民主指数、自由公平选举指数、平等民主指数）与 EM-DAT 灾害事件数都在此二次加工",
+        "population": "2024 年起 OWID 的人口估计改用联合国预测值",
+        "warning": "OWID 是二次加工平台。正式引用应回到原始数据源（如 V-Dem、EM-DAT），不要把 OWID 当第一手来源。"
+      },
+      "fields": [
+        "按主题分类的数百个指标：民主、治理、健康、教育、经济、环境、能源、灾害等",
+        "每个图表附数据源说明、指标定义、注意事项"
+      ],
+      "good_for": [
+        "快速查某国某年的宏观指标，省去翻多个原始数据库的时间",
+        "图表页的「注意事项」常常就是该指标的口径坑",
+        "API 方便批量取数做描述统计"
+      ],
+      "caveats": [
+        "是二次加工，不是第一手来源；论文引用应回到原始数据源",
+        "区域平均值分「国家平均」与「人口加权平均」两种，结论可能不同，必须说明用的是哪种",
+        "2024 年起人口估计改用联合国预测值，跨版本数值可能变动",
+        "「灾害事件数」这类指标的历史增长主要反映报告改善，不能当实际变化",
+        "取数时建议设描述性 User-Agent（官方示例用 Our World In Data data fetch/1.0）"
+      ],
+      "related_topics": [
+        "emergency",
+        "business-env"
+      ],
+      "evidence_url": "https://ourworldindata.org/grapher/deliberative-democracy-index-vdem?tab=chart&country=IDN",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "eog-nighttime-lights",
+      "scope": "international",
+      "name": "夜间灯光遥感数据（VIIRS / DMSP-OLS）",
+      "provider": "科罗拉多矿业大学 Payne 公共政策研究所 Earth Observation Group（EOG）",
+      "url": "https://payneinstitute.mines.edu/eog/nighttime-lights/",
+      "entry_url": "https://payneinstitute.mines.edu/eog/nighttime-lights/",
+      "access": "免费公开下载；2019 年秋起从 NOAA 迁到学术机构",
+      "cost": "免费（DMSP 月度合成为付费服务，需联系 EOG）",
+      "granularity": "栅格像元级，15 角秒网格",
+      "unit_levels": [
+        "grid",
+        "country",
+        "province",
+        "city-county"
+      ],
+      "time_span": "DMSP-OLS 1992 至 2013 年年度合成；VIIRS DNB 2012 年至今，月度与年度合成",
+      "scale": {
+        "viirs": "version 1 系列，用 VIIRS Day/Night Band 夜间数据做平均辐亮度合成；已滤除杂散光、闪电、月光照明与云覆盖影响（云覆盖用 VIIRS Cloud Mask 产品 VCM），并剔除扫描带边缘（聚合区 29 至 32）；覆盖 75°N 至 65°S，15 角秒网格，geotiff 格式，6 个瓦片",
+        "dmsp": "DMSP 年度合成 1992 至 2013；月度合成为付费服务",
+        "monthly_caveat": "月度合成未滤除极光、火点、船只等瞬时光源；年度合成有额外图层分离并移除瞬时光源与背景值",
+        "zero_caveat": "月度合成中很多地区无法获得良好数据覆盖（云覆盖或极地夏季日照），必须使用无云观测数文件，不能假定平均辐亮度图中的 0 表示没观测到灯光",
+        "vcm_variants": "月度系列有两套配置：vcm 排除杂散光影响数据；vcmsl 包含经过杂散光校正的数据。vcmsl 在高纬度覆盖更好但质量下降",
+        "warning": "DMSP-OLS 无星上定标，存在饱和、溢出与跨卫星不一致；DMSP 与 VIIRS 是不同传感器，不能直接把两段序列拼成一条时间序列。"
+      },
+      "fields": [
+        "平均辐亮度（average radiance）",
+        "可用观测数（number of available observations）",
+        "无云观测数（cloud-free observations）",
+        "年度合成另有去除瞬时光源与背景值的图层"
+      ],
+      "good_for": [
+        "经济活动、城市扩张、区域发展的代理变量，粒度比统计年鉴细得多",
+        "可按海南 19 个市县行政边界裁剪汇总，构造比市县统计更细的面板",
+        "空间计量与空间自相关分析的常用变量",
+        "应急方向可用于评估台风、停电对夜间活动的影响"
+      ],
+      "caveats": [
+        "DMSP-OLS 无星上定标、存在饱和与跨卫星不一致，正式趋势分析应做校正或用校正产品",
+        "DMSP（1992 至 2013）与 VIIRS（2012 起）来自不同传感器，未做一致化处理，跨 2012/2013 会断裂",
+        "必须使用无云观测数文件，0 值不等于没有灯光",
+        "DMSP 月度合成是付费服务",
+        "其他入口：NASA Black Marble VNP46（日尺度、严格 QA，需 Earthdata 账号）；World Bank Light Every Night（DMSP-OLS 与 VIIRS-DNB 轨道级 COG 档案）；Google Earth Engine（适合快速裁剪与行政区统计）；Figshare / Zenodo 的协调化产品（版本固定、有 DOI，适合论文引用）"
+      ],
+      "related_topics": [
+        "business-env",
+        "land",
+        "emergency"
+      ],
+      "evidence_url": "https://payneinstitute.mines.edu/eog/nighttime-lights/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "cap",
+      "scope": "international",
+      "name": "Comparative Agendas Project（比较议程项目）",
+      "provider": "CAP 国际网络",
+      "url": "https://www.comparativeagendas.net/",
+      "entry_url": "https://www.comparativeagendas.net/",
+      "access": "数据库与 Master Codebook 公开免费下载",
+      "cost": "免费",
+      "granularity": "政策活动（法案、预算、听证、媒体报导等）逐条编码",
+      "unit_levels": [
+        "document",
+        "country"
+      ],
+      "time_span": "20 多个国家，各国覆盖年份不同",
+      "scale": {
+        "codebook": "Master Codebook 为跨项目协调而建；「prime directive」是已有编码不得合并，只能为真正新议题或进一步细分而新增编码",
+        "book": "专著《Comparative Policy Agendas: Theory, Tools, Data》（Baumgartner / Breunig / Grossman 编，OUP 2019）为 Open Access，可免费下载",
+        "china_status": "CAP 主站没有中国项目（官网地图中国未高亮）。国内已有学者按 CAP 框架做了中国数据集：秦晓蕾、黄晶（2023）Policy Studies 45(1):21-41，DOI 10.1080/01442872.2023.2183944，数据集来自 1980 至 2019 年《国务院公报》，2017 年 11 月组建编码团队、三年多人工编码；为保证可比性只在子议题层面修订 CAP 编码方案，新增「港澳台问题」「精神文明与思想道德教育」等子议题",
+        "china_findings": "该研究发现中国政策过程的间断比民主国家更剧烈、正向间断多于负向间断、议程多样性总体上升、议程扩张与集中交替出现",
+        "warning": "国内那套中国数据集的公开下载入口未核到，需向作者索取。直接照搬 CAP 原始编码方案套中国政策文本会因为议题结构不同而出问题。"
+      },
+      "fields": [
+        "政策议题编码（主议题与子议题两级）",
+        "政策活动类型（法案、预算、听证、媒体报导等）",
+        "议题归属的行动主体"
+      ],
+      "good_for": [
+        "政策文本量化的方法论框架：议题分类体系、编码规则、可比性处理",
+        "Master Codebook 可直接用作中国政策文本分类的起点，再按中国实际增补子议题",
+        "Open Access 专著系统讲了这套方法的理论、工具与数据",
+        "国内已有 1980 至 2019 年国务院公报编码数据集可作参照或联系作者合作"
+      ],
+      "caveats": [
+        "主站没有中国项目，中国数据要向国内作者索取",
+        "「已有编码不得合并」是硬规则，扩展编码方案时要遵守",
+        "各国覆盖年份与政策活动类型不同，跨国比较前必须确认可比范围",
+        "人工编码成本高：国内那套数据集用了三年多人工编码"
+      ],
+      "related_topics": [
+        "policy-text"
+      ],
+      "evidence_url": "https://www.comparativeagendas.net/",
       "verified": "2026-12-26"
     }
   ],

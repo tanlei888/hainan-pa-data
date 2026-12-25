@@ -26,14 +26,21 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 
 SERVER_NAME = "hainan-pa-data"
-SERVER_VERSION = "0.3.0"
+SERVER_VERSION = "0.4.0"
 
 # 客户端请求的协议版本如果在这里，就原样回给它；否则回我们的默认版本。
 SUPPORTED_PROTOCOLS = ["2026-07-28", "2025-06-18", "2025-03-26", "2024-11-05"]
 DEFAULT_PROTOCOL = "2025-06-18"
 
-# 分析单位取值。目录里没有任何微观数据源——这是 assess_feasibility 的核心结论之一。
+# 分析单位取值。海南本地源里没有微观数据源——全国性调查里有，但多数不覆盖海南。
 MICRO_UNITS = {"individual", "household", "firm"}
+
+SCOPES = ("hainan", "national", "international")
+SCOPE_LABELS = {
+    "hainan": "海南省内",
+    "national": "中国国家级",
+    "international": "国际",
+}
 
 UNIT_LABELS = {
     "individual": "个体（个人）",
@@ -42,9 +49,20 @@ UNIT_LABELS = {
     "city-county": "市县（19 个市、县、自治县）",
     "district": "市辖区 / 乡镇 / 园区（比市县更细）",
     "province": "省级",
+    "country": "国家 / 经济体（国际比较用）",
+    "grid": "栅格像元（遥感）",
     "document": "文件 / 政策文本",
     "mixed": "混合（需逐个数据集确认）",
 }
+
+# 微观数据源现状：海南本地一个都没有，全国性调查有但多数不覆盖海南。
+MICRO_WARNING = (
+    "海南本地的公开数据里没有这个层面的微观数据源，命中的都是全国性或国际调查。"
+    "它们有两个硬约束：一是多数不覆盖海南（CFPS、CHARLS、CLDS 明确排除海南），"
+    "二是公开数据只到省级、不给省级以下地址，做不了市县面板。"
+    "选题前先跑 list_pitfalls 看 national-surveys-hainan-coverage 和 "
+    "micro-survey-no-subprovincial-address。"
+)
 
 
 # --------------------------------------------------------------------------
@@ -169,7 +187,7 @@ def _check_topic(topic: str | None) -> str | None:
 def _slim_source(s: dict) -> dict:
     """列表视图：去掉长字段，保留判断所需的。"""
     keep = [
-        "id", "name", "provider", "url", "access", "cost",
+        "id", "scope", "name", "provider", "url", "access", "cost",
         "granularity", "unit_levels", "time_span", "good_for", "verified",
     ]
     out = {k: s[k] for k in keep if k in s}
@@ -226,10 +244,19 @@ def tool_find_data_sources(args: dict) -> dict:
             + "、".join(f"{k}（{v}）" for k, v in UNIT_LABELS.items())
         )
 
+    scope = args.get("scope") or ""
+    if scope and scope not in SCOPES:
+        return _err(
+            "scope 只能是："
+            + "、".join(f"{k}（{v}）" for k, v in SCOPE_LABELS.items())
+        )
+
     keyword = args.get("keyword", "")
     hits = []
     for s in all_sources():
         if topic and topic != "all" and topic not in s.get("related_topics", []):
+            continue
+        if scope and s.get("scope") != scope:
             continue
         levels = s.get("unit_levels", [])
         if unit and levels and unit not in levels:
@@ -248,6 +275,7 @@ def tool_find_data_sources(args: dict) -> dict:
             "topic": topic or "all",
             "keyword": keyword,
             "unit_of_analysis": unit or "未指定",
+            "scope": scope or "未指定",
         },
         "match_count": len(hits),
         "sources": hits,
@@ -255,14 +283,10 @@ def tool_find_data_sources(args: dict) -> dict:
     if not hits:
         result["hint"] = (
             "没有匹配项。换个关键词，或用 list_topics 看有哪些方向。"
-            "注意：本目录只收免费公开数据源，买来的二手数据包不在其中。"
+            "注意：本目录只收官方或权威机构发布的可核验数据源，买来的二手数据包不在其中。"
         )
     if unit in MICRO_UNITS:
-        result["warning"] = (
-            f"你按「{UNIT_LABELS[unit]}」筛过，但本目录里没有任何微观数据源，"
-            "所以这里必然是空的。个体/家庭/企业层面的数据只能自己发问卷，"
-            "或通过正式渠道向数据持有部门申请。"
-        )
+        result["warning"] = f"你按「{UNIT_LABELS[unit]}」筛过。{MICRO_WARNING}"
     return _ok(result)
 
 
@@ -428,8 +452,8 @@ def tool_assess_feasibility(args: dict) -> dict:
         )
     if unit in MICRO_UNITS:
         warnings.append(
-            f"你要的分析单位是「{UNIT_LABELS[unit]}」，但本目录中没有任何微观数据源。"
-            "个体/家庭/企业层面的数据只有两条路：自己发问卷（成本高、周期长），"
+            f"你要的分析单位是「{UNIT_LABELS[unit]}」。{MICRO_WARNING}"
+            "真正在海南做个体或企业层面的数据只有两条路：自己发问卷（成本高、周期长），"
             "或通过正式渠道向数据持有部门申请（周期不可控）。"
             "如果这是核心变量，建议现在就重新考虑选题或改用宏观层面设计。"
         )
@@ -545,9 +569,10 @@ def tool_recommend_method(args: dict) -> dict:
         )
     if unit in MICRO_UNITS:
         warnings.append(
-            f"你的分析单位是「{UNIT_LABELS[unit]}」。本目录的数据源里没有任何微观数据，"
-            "个体/家庭/企业层面的数据要靠自己发问卷或正式申请，"
-            "相应地方法也要走 survey-sem 或自己设计的路径。"
+            f"你的分析单位是「{UNIT_LABELS[unit]}」。全国性调查能提供这个层面的数据，"
+            "但多数不覆盖海南，公开数据也只到省级。"
+            "如果变量来自 CGSS、CSS、CHFS 这类调查，方法上要按调查设计走 survey-sem 并使用抽样权重；"
+            "如果是自己发问卷或正式申请来的数据，路径要自己设计。"
         )
     if not hits:
         warnings.append(
@@ -652,13 +677,13 @@ TOOLS = [
     },
     {
         "name": "find_data_sources",
-        "description": "按方向、关键词、分析单位查海南的免费公开数据源。返回粒度、时间跨度、获取方式、注意事项数量。买来的二手数据包不在目录内。加 unit_of_analysis=city-county 可以只留下真能下到 19 个市县的源。",
+        "description": "按方向、关键词、分析单位、数据范围查数据源。返回粒度、时间跨度、获取方式、注意事项数量。买来的二手数据包不在目录内。加 unit_of_analysis=city-county 可以只留下真能下到 19 个市县的源；加 scope=hainan 可以只留海南本地源（默认含国家级与国际源）。",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "topic": {
                     "type": "string",
-                    "description": "方向 id：policy-text / business-env / social-security / emergency / land。不传或传 all 表示全部。",
+                    "description": "方向 id：policy-text / business-env / social-security / emergency / land / literature。不传或传 all 表示全部。",
                 },
                 "keyword": {
                     "type": "string",
@@ -668,9 +693,14 @@ TOOLS = [
                     "type": "string",
                     "enum": [
                         "individual", "household", "firm",
-                        "city-county", "district", "province", "document", "mixed",
+                        "city-county", "district", "province", "country", "grid", "document", "mixed",
                     ],
-                    "description": "只返回能下到这个分析单位的源。city-county 是 19 个市县，district 是市辖区/乡镇/园区。",
+                    "description": "只返回能下到这个分析单位的源。city-county 是 19 个市县，district 是市辖区/乡镇/园区，country 是国家/经济体，grid 是遥感栅格像元。",
+                },
+                "scope": {
+                    "type": "string",
+                    "enum": ["hainan", "national", "international"],
+                    "description": "按数据范围筛：hainan 海南省内、national 中国国家级、international 国际。不传表示全部。",
                 },
             },
         },
@@ -696,7 +726,7 @@ TOOLS = [
     },
     {
         "name": "list_pitfalls",
-        "description": "列出口径坑与数据陷阱：同一指标两套官方数字、初版与定稿数据混用、统计符号误读、样本过小、买数据的学术不端风险等。每条给出错误做法、正确做法和原始出处。",
+        "description": "列出口径坑与数据陷阱：同一指标两套官方数字、初版与定稿数据混用、统计符号误读、样本过小、二手数据包不可核验等。每条给出错误做法、正确做法和原始出处。",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -748,7 +778,7 @@ TOOLS = [
                     "type": "string",
                     "enum": [
                         "individual", "household", "firm",
-                        "city-county", "district", "province", "document", "mixed",
+                        "city-county", "district", "province", "country", "grid", "document", "mixed",
                     ],
                     "description": "期望的分析单位。",
                 },
@@ -774,9 +804,9 @@ TOOLS = [
                     "type": "string",
                     "enum": [
                         "individual", "household", "firm",
-                        "city-county", "district", "province", "document", "mixed",
+                        "city-county", "district", "province", "country", "grid", "document", "mixed",
                     ],
-                    "description": "分析单位。个体/家庭/企业层面会额外提示数据要自己发问卷。",
+                    "description": "分析单位。个体/家庭/企业层面会额外提示海南覆盖与省级以下地址的限制。",
                 },
                 "staggered_treatment": {
                     "type": "boolean",
@@ -1289,6 +1319,18 @@ def selftest() -> int:
     ]
     check("unit_levels 取值都合法", not bad_levels)
 
+    check("每个数据源都有合法 scope",
+          all(s.get("scope") in SCOPES for s in srcs))
+    scope_seen = {s.get("scope") for s in srcs}
+    check("三种 scope 都有源", scope_seen == set(SCOPES))
+    check("海南本地源不含微观单位",
+          not [s["id"] for s in srcs
+               if s.get("scope") == "hainan"
+               and set(s.get("unit_levels", [])) & MICRO_UNITS])
+    check("国家级源里有微观单位",
+          any(set(s.get("unit_levels", [])) & MICRO_UNITS
+              for s in srcs if s.get("scope") == "national"))
+
     cities = sources_doc().get("cities") or {}
     check("cities 字段存在", bool(cities))
     check("19 个市县", len(cities.get("cities", [])) == 19)
@@ -1334,7 +1376,7 @@ def selftest() -> int:
 
     print("行为")
     topics_out = json.loads(tool_list_topics({})["content"][0]["text"])["topics"]
-    check("list_topics 返回 5 个方向", len(topics_out) == 5)
+    check("list_topics 返回 6 个方向", len(topics_out) == 6)
     check("每个方向都有数据源", all(t["source_count"] > 0 for t in topics_out))
     r = tool_find_data_sources({"topic": "policy-text"})
     check("find_data_sources(policy-text) 有结果", '"match_count"' in r["content"][0]["text"])
@@ -1345,6 +1387,25 @@ def selftest() -> int:
     check("按 city-county 筛选有结果", cc["match_count"] >= 5)
     check("city-county 结果全是市县级",
           all("city-county" in s["unit_levels"] for s in cc["sources"]))
+    r = tool_find_data_sources({"scope": "hainan"})
+    sh = json.loads(r["content"][0]["text"])
+    check("按 scope=hainan 筛选有结果", sh["match_count"] > 0)
+    check("scope=hainan 结果全是海南源",
+          all(s["scope"] == "hainan" for s in sh["sources"]))
+    r = tool_find_data_sources({"scope": "international"})
+    si = json.loads(r["content"][0]["text"])
+    check("按 scope=international 筛选有结果", si["match_count"] > 0)
+    check("scope=international 结果全是国际源",
+          all(s["scope"] == "international" for s in si["sources"]))
+    r = tool_find_data_sources({"scope": "national", "unit_of_analysis": "individual"})
+    sn = json.loads(r["content"][0]["text"])
+    check("国家级个体层面源有结果", sn["match_count"] > 0)
+    r = tool_find_data_sources({"scope": "nonsense"})
+    check("非法 scope 返回 isError", r.get("isError") is True)
+    for u in ("country", "grid"):
+        r = tool_find_data_sources({"unit_of_analysis": u})
+        check(f"按 {u} 筛选有结果",
+              json.loads(r["content"][0]["text"])["match_count"] > 0)
     r = tool_find_data_sources({"unit_of_analysis": "individual"})
     check("个体层面筛选给出警告", "warning" in r["content"][0]["text"])
     r = tool_find_data_sources({"unit_of_analysis": "nonsense"})
@@ -1359,7 +1420,8 @@ def selftest() -> int:
     check("list_cities 返回经济圈分组", len(c["regions"]) >= 4)
     r = tool_assess_feasibility({"measures": "政策工具强度", "unit_of_analysis": "individual"})
     text = r["content"][0]["text"]
-    check("个体层面触发「拿不到」警告", "没有任何微观数据源" in text)
+    check("个体层面触发「海南本地没有微观源」警告",
+          "海南本地的公开数据里没有这个层面的微观数据源" in text)
     r = tool_assess_feasibility({"measures": "市县政务服务效能", "unit_of_analysis": "city-county"})
     check("市县层面可行性判断有支撑源",
           '"supporting_sources": []' not in r["content"][0]["text"])
@@ -1375,7 +1437,7 @@ def selftest() -> int:
     r = tool_recommend_method({"question_type": "causal-policy", "staggered_treatment": True})
     check("分批实施触发 TWFE 警告", "双向固定效应" in r["content"][0]["text"])
     r = tool_recommend_method({"unit_of_analysis": "individual"})
-    check("个体层面方法推荐给警告", "没有任何微观数据" in r["content"][0]["text"])
+    check("个体层面方法推荐给警告", "全国性调查能提供这个层面的数据" in r["content"][0]["text"])
     r = tool_recommend_method({"question_type": "nonsense"})
     check("非法 question_type 返回 isError", r.get("isError") is True)
     r = tool_recommend_method({"unit_of_analysis": "nonsense"})
