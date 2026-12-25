@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "title": "公共管理方向 CSSCI 来源期刊（2025–2026 版）",
+    "updated": "2026-12-26",
+    "disclaimer": "以下整理自公开的 CSSCI（2025–2026）目录。目录每版调整，投稿前必须核对南京大学中国社会科学研究评价中心发布的最新目录与各刊投稿要求。"
+  },
+  "cssci_2025_2026": {
+    "total": 674,
+    "added": 36,
+    "removed": 22,
+    "evidence_url": "https://rwskc.zust.edu.cn/__local/3/CB/3F/ADA3D8675FEDE867F8F7B11E39E_8198B043_2A396.pdf",
+    "verified": "2026-12-26"
+  },
+  "journals": [
+    {
+      "name": "海南大学学报（人文社会科学版）",
+      "category": "高校学报",
+      "in_cssci": true,
+      "why_it_matters": "本校学报就是 CSSCI 来源期刊。对本校学生是路径 B/C 的现实选择，也常是路径 A 的起点。",
+      "evidence_url": "https://rwskc.zust.edu.cn/__local/3/CB/3F/ADA3D8675FEDE867F8F7B11E39E_8198B043_2A396.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "name": "公共行政评论",
+      "category": "政治学",
+      "in_cssci": true,
+      "evidence_url": "https://rwskc.zust.edu.cn/virtual_attach_file.vsb?afc=HLmNg8oz7ZUm9DoLlCZMzrVUzMVol-MZUlVkolWRU4VfUzG0gihFp2hmCIa0LYhRU1y4n1hfn774nR9DM4r2nlnVoRCsnmA2M8-PLll4olrFoR7bo7-aMRMFLN74ozCJv2nto4xDvDWknRWVgjfNQmOevj64qDL0qIbtpYyPLRU8g478oR7Jqdonx&e=.pdf&nid=1481&oid=2128524185&tid=1044",
+      "verified": "2026-12-26"
+    },
+    {
+      "name": "公共行政学报",
+      "category": "政治学",
+      "in_cssci": true,
+      "verified": "2026-12-26"
+    },
+    {
+      "name": "行政论坛",
+      "category": "政治学",
+      "in_cssci": true,
+      "verified": "2026-12-26"
+    },
+    {
+      "name": "甘肃行政学院学报",
+      "category": "政治学",
+      "in_cssci": true,
+      "verified": "2026-12-26"
+    },
+    {
+      "name": "上海行政学院学报",
+      "category": "政治学",
+      "in_cssci": true,
+      "verified": "2026-12-26"
+    },
+    {
+      "name": "中共中央党校（国家行政学院）学报",
+      "category": "政治学",
+      "in_cssci": true,
+      "verified": "2026-12-26"
+    },
+    {
+      "name": "中国行政管理",
+      "category": "管理学",
+      "in_cssci": true,
+      "note": "公共管理领域顶刊之一，审稿周期长、竞争激烈",
+      "evidence_url": "https://kyc.uibe.edu.cn/docs/2026-07/a2e3db4ea5ad475e84e46d0a574f4a26.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "name": "公共管理学报",
+      "category": "管理学",
+      "in_cssci": true,
+      "note": "公共管理领域顶刊之一",
+      "evidence_url": "https://kyc.uibe.edu.cn/docs/2026-07/a2e3db4ea5ad475e84e46d0a574f4a26.pdf",
+      "verified": "2026-12-26"
+    }
+  ],
+  "existing_open_source_skills": {
+    "repo": "brycewang-stanford/chinese-socialscience-journal-skills",
+    "detail": "103 个期刊 skill，一刊一个，覆盖 100 本经济/管理类 CSSCI 期刊外加《中国社会科学》《社会学研究》，内含选题匹配度、行文框架、GB/T 7714 引用体例与初审退稿启发式。",
+    "gap": "公共管理方向只覆盖《公共管理学报》和《中国行政管理》两本。《公共行政评论》《行政论坛》等政治学类公共管理刊没有对应 skill。",
+    "url": "https://skillmd.com/plugins/brycewang-stanford/chinese-socialscience-journal-skills",
+    "verified": "2026-12-26"
+  },
+  "journal_style_notes": {
+    "detail": "《经济与管理研究》《首都经济贸易大学学报》等刊的写作范式要求：内生性分析必须在稳健性检验之前；机制检验用江艇（2022）两步法，只分析 X→M；异质性分析若要组间比较必须提供组间系数差异检验（一个显著一个不显著则不许比较）；经济学范式表注 ***/**/* 对应 1%/5%/10%，管理学范式对应 P<0.001/P<0.01/P<0.1；经济学论文不用「中介」「调节」，改称「机制」「交互」。",
+    "why_it_matters": "这类要求是死的、可核对的，投稿前当检查表逐条过。",
+    "evidence_url": "https://rem.cueb.edu.cn/docs/2026-04/375ee1ea6d804a9fb393fa7bf4dbb805.pdf",
+    "verified": "2026-12-26"
+  }
+}
