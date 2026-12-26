@@ -23,7 +23,7 @@ import methodsDoc from "../../data/methods.json" with { type: "json" };
 import diagnosticsDoc from "../../data/diagnostics.json" with { type: "json" };
 
 const SERVER_NAME = "hainan-pa-data";
-const SERVER_VERSION = "0.19.0";
+const SERVER_VERSION = "0.20.0";
 
 const SUPPORTED_PROTOCOLS = ["2026-07-28", "2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL = "2025-06-18";
@@ -99,13 +99,41 @@ function bigrams(token) {
   return out;
 }
 
+/** 码点判断，范围与 CJK 正则完全一致，但比正则快一个数量级。 */
+function isCjkCode(x) {
+  return (x >= 0x4e00 && x <= 0x9fff) || (x >= 0x3400 && x <= 0x4dbf);
+}
+
+/**
+ * 文档侧二元组集合：原文里所有「相邻两位都是 CJK」的二字符子串。
+ *
+ * 对一个由两个 CJK 字符组成的 g，text.includes(g) 为真 ⟺ g 在这个集合里，
+ * 所以用它替代「逐个二元组做子串扫描」是等价的，不是近似。
+ * 317 篇文档合计只有约 9 万个唯一二元组，内存可以忽略。
+ * isolate 启动时算一次，之后每个请求直接查表。
+ */
+function docBigrams(text) {
+  const set = new Set();
+  for (let i = 0; i < text.length - 1; i++) {
+    if (isCjkCode(text.charCodeAt(i)) && isCjkCode(text.charCodeAt(i + 1))) {
+      set.add(text[i] + text[i + 1]);
+    }
+  }
+  return set;
+}
+
+const SOURCE_GRAMS = SOURCE_TEXTS.map(docBigrams);
+const PITFALL_GRAMS = PITFALL_TEXTS.map(docBigrams);
+const METHOD_GRAMS = METHOD_TEXTS.map(docBigrams);
+const DIAG_STEP_GRAMS = DIAG_STEP_TEXTS.map(docBigrams);
+
 /**
  * 单个词与文本的匹配度，0.0–1.0。整串命中直接满分。
  *
  * 二元组只跟词有关、与文档无关，而 assess_feasibility 一次要扫全部数据源加全部口径坑
- * （已到 293 篇）。不缓存的话同一个词的二元组会重算 293 次。这里按词缓存查询侧的结果，
+ * （已到 317 篇）。不缓存的话同一个词的二元组会重算 317 次。这里按词缓存查询侧的结果，
  * 打分逻辑与阈值一个字没改，只是省掉重复计算。缓存有上限，满了整体清空，
- * 避免长驻 isolate 无限增长。
+ * 避免长驻 isolate 无限增长。文档侧的二元组集合另见 docBigrams。
  */
 const TOKEN_CACHE = new Map();
 const TOKEN_CACHE_MAX = 512;
@@ -121,13 +149,15 @@ function prepareToken(token) {
   return entry;
 }
 
-function tokenScore(text, token) {
+function tokenScore(text, token, docGrams) {
   const { t, grams } = prepareToken(token);
   if (!t) return 1.0;
-  if (text.includes(t)) return 1.0;
-  if (grams.length === 0) return 0.0;
+  if (grams.length === 0) return text.includes(t) ? 1.0 : 0.0;
   let hit = 0;
-  for (const g of grams) if (text.includes(g)) hit++;
+  for (const g of grams) if (docGrams.has(g)) hit++;
+  // text.includes(t) 为真必然要求 t 的每个二元组都在文中，反过来不成立，
+  // 所以只在全命中时才做整串扫描——重排不改变任何结果，只是省掉绝大多数扫描。
+  if (hit === grams.length && text.includes(t)) return 1.0;
   return hit / grams.length;
 }
 
@@ -138,7 +168,7 @@ const MATCH_THRESHOLD = 0.5;
 const KEYWORD_CACHE = new Map();
 const KEYWORD_CACHE_MAX = 256;
 
-function keywordScore(text, keyword) {
+function keywordScore(text, keyword, docGrams) {
   let tokens = KEYWORD_CACHE.get(keyword);
   if (!tokens) {
     tokens = (keyword || "").split(/\s+/).filter((t) => t.trim());
@@ -148,7 +178,7 @@ function keywordScore(text, keyword) {
   if (tokens.length === 0) return 1.0;
   let min = 1.0;
   for (const t of tokens) {
-    const s = tokenScore(text, t);
+    const s = tokenScore(text, t, docGrams);
     if (s < min) min = s;
   }
   return min;
@@ -214,8 +244,8 @@ function slimMethod(m) {
 }
 
 /** 空格分隔按 AND 匹配是否过阈值。 */
-function matchesKeywords(text, keyword) {
-  return keywordScore(text, keyword) >= MATCH_THRESHOLD;
+function matchesKeywords(text, keyword, docGrams) {
+  return keywordScore(text, keyword, docGrams) >= MATCH_THRESHOLD;
 }
 
 function ok(payload) {
@@ -270,7 +300,7 @@ function toolFindDataSources(args) {
     if (scope && s.scope !== scope) return;
     const levels = s.unit_levels ?? [];
     if (unit && levels.length && !levels.includes(unit)) return;
-    const score = keywordScore(SOURCE_TEXTS[i], keyword);
+    const score = keywordScore(SOURCE_TEXTS[i], keyword, SOURCE_GRAMS[i]);
     if (score < MATCH_THRESHOLD) return;
     hits.push({ ...slimSource(s), match_score: r2(score) });
   });
@@ -348,7 +378,7 @@ function toolListPitfalls(args) {
   PITFALLS.forEach((p, i) => {
     if (topic && topic !== "all" && !(p.topics ?? []).includes(topic)) return;
     if (severity && p.severity !== severity) return;
-    if (keywordScore(PITFALL_TEXTS[i], keyword) < MATCH_THRESHOLD) return;
+    if (keywordScore(PITFALL_TEXTS[i], keyword, PITFALL_GRAMS[i]) < MATCH_THRESHOLD) return;
     hits.push(p);
   });
 
@@ -403,7 +433,7 @@ function toolAssessFeasibility(args) {
   const wrongGranularity = [];
   SOURCES.forEach((s, i) => {
     if (topic && topic !== "all" && !(s.related_topics ?? []).includes(topic)) return;
-    const score = keywordScore(SOURCE_TEXTS[i], measures);
+    const score = keywordScore(SOURCE_TEXTS[i], measures, SOURCE_GRAMS[i]);
     if (score < MATCH_THRESHOLD) return;
     const levels = s.unit_levels ?? [];
     const entry = {
@@ -445,7 +475,7 @@ function toolAssessFeasibility(args) {
   const relevantPitfalls = [];
   PITFALLS.forEach((p, i) => {
     if (topic && topic !== "all" && !(p.topics ?? []).includes(topic)) return;
-    if (keywordScore(PITFALL_TEXTS[i], measures) < MATCH_THRESHOLD) return;
+    if (keywordScore(PITFALL_TEXTS[i], measures, PITFALL_GRAMS[i]) < MATCH_THRESHOLD) return;
     relevantPitfalls.push({
       title: p.title,
       severity: p.severity,
@@ -501,7 +531,7 @@ function toolRecommendMethod(args) {
     if (qt && qt !== "all" && !(m.question_types ?? []).includes(qt)) return;
     const levels = m.unit_levels ?? [];
     if (unit && levels.length && !levels.includes(unit)) return;
-    const score = keywordScore(METHOD_TEXTS[i], keyword);
+    const score = keywordScore(METHOD_TEXTS[i], keyword, METHOD_GRAMS[i]);
     if (score < MATCH_THRESHOLD) return;
     hits.push({ ...slimMethod(m), match_score: r2(score) });
   });
@@ -571,7 +601,7 @@ function toolDiagnoseInsignificance(args) {
 
   let steps = DIAG_STEPS;
   if (keyword) {
-    const matched = DIAG_STEPS.filter((_s, i) => matchesKeywords(DIAG_STEP_TEXTS[i], keyword));
+    const matched = DIAG_STEPS.filter((_s, i) => matchesKeywords(DIAG_STEP_TEXTS[i], keyword, DIAG_STEP_GRAMS[i]));
     if (matched.length) steps = matched;
   }
 
@@ -1023,4 +1053,4 @@ export default {
 };
 
 // 导出给 test.mjs 用
-export { TOOLS, HANDLERS, dispatch, SOURCES, PITFALLS, TOPICS, METHODS, QUESTION_TYPES, DIAG_STEPS };
+export { TOOLS, HANDLERS, dispatch, SOURCES, PITFALLS, TOPICS, METHODS, QUESTION_TYPES, DIAG_STEPS, SERVER_VERSION };

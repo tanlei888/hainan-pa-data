@@ -2341,6 +2341,294 @@
       "right_way": "用哪本年鉴就按它自己的分组，并在文中写明分组口径。三分组（卫健委）里海南属东部 11 省市；四分组（统计年鉴）要按 25-14 表自己的列定义确认",
       "evidence_url": "https://www.stats.gov.cn/sj/ndsj/2026/indexch.htm",
       "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-water-2024-bulletin-not-posted",
+      "title": "《2024年海南省水资源公报》已印发并被市县引用，但没挂在水务厅官网栏目里",
+      "severity": "high",
+      "topics": [
+        "land"
+      ],
+      "detail": "水务厅「水资源公报」子栏目（`swt.hainan.gov.cn/sswt/1801/list2.shtml`）共 7 条，最新是《2023年海南省水资源公报》（2024-08-27 发布）。但《2024年海南省水资源公报》确实已印发——文昌市财政局 2025-12-24 发布的两份国有资产报告都引用了它的数字（文昌市 2024 年降雨量 2124.4 毫米、降水总量 52.79 亿立方米、水资源总量 26.62 亿立方米、地表水资源量 24.91 亿立方米、地下水资源量 7.332 亿立方米、不重复计算量 1.710 亿立方米）。而海南省人民政府网 2026-05-06 对「海南省各市县用水数据在哪能查到？」的官方答复仍写「省水务厅每年9月份印发上一年度《海南省水资源公报》……可在海南省水务厅官网查询」，与官网实际状态不符。",
+      "wrong_way": "按官网栏目列表认定「2024 年及以后没有水资源公报」；或者按省政府网的官方答复以为官网一定能查到",
+      "right_way": "先按官网栏目核到最新一期，再去市县财政局的国有资产报告、统计公报、十五五规划里找更新一期的引用；引用时写明数字取自哪一份文件的转述，并注明未核到原始公报",
+      "evidence_url": "https://www.hainan.gov.cn/hainan/c100560/202605/4afc4c7e67094e3693269811c30323cd.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-water-city-county-vs-basin-partitions",
+      "title": "水资源公报里行政分区与流域分区两套并存，量不能相加也不能互推",
+      "severity": "high",
+      "topics": [
+        "land"
+      ],
+      "detail": "《2023年海南省水资源公报》的表 1 至表 4 同时给出两套分区：行政分区是 19 个市县（海口、三亚、三沙、儋州、五指山、文昌、琼海、万宁、定安、屯昌、澄迈、临高、东方、乐东、琼中、保亭、陵水、白沙、昌江），水资源分区是 7 个流域（南渡江流域、昌化江流域、万泉河流域、海南岛东北部、海南岛南部、海南岛西北部、南海各岛诸河）。流域跨多个市县，三大流域都不与行政边界重合。",
+      "wrong_way": "把流域分区的水资源量加总去对市县分区的加总；或者想用流域量推算某个市县的水资源量",
+      "right_way": "做市县面板只用表 6 / 7 / 8 / 9 的行政分区；做流域分析用表 1 至表 4 的水资源分区。两套口径分开用，文中写明用的是哪一套",
+      "evidence_url": "https://swt.hainan.gov.cn/sswt/1801/202408/9fc4d0a37fe3434492a8ed2d0b9394de/files/73c726b3bd464e0c94dd7c9866f6eb4c.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-water-precipitation-is-thiessen-polygon",
+      "title": "公报的行政分区降水量用泰森多边形法算，不是气象站算术平均",
+      "severity": "high",
+      "topics": [
+        "land"
+      ],
+      "detail": "《2023年海南省水资源公报》表 1「各分区降水量」的原表注写明「分区降水量采用泰森多边形法计算」。泰森多边形法按雨量站控制面积加权，不是把市县境内气象站的观测值做算术平均，因此与气象部门按站点口径发布的降水量不是同一套数。",
+      "wrong_way": "把公报的市县降水量与气象部门的市县降水量当同一口径互相校验或混用",
+      "right_way": "用公报的降水量就按泰森多边形口径说明；需要站点口径时另取气象数据，并在文中写明两套口径不可混",
+      "evidence_url": "https://swt.hainan.gov.cn/sswt/1801/202408/9fc4d0a37fe3434492a8ed2d0b9394de/files/73c726b3bd464e0c94dd7c9866f6eb4c.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-water-multi-year-average-two-series",
+      "title": "同一份水资源公报里有两个「多年平均」，年份序列不同",
+      "severity": "high",
+      "topics": [
+        "land"
+      ],
+      "detail": "《2023年海南省水资源公报》术语解释部分写「水资源量分析采用 1956—2016 年水文系列多年平均值」；而第四章「水资源开发利用程度」写「按供水总量占多年平均水资源量（1956—2023年）的百分比」。同一份公报里两个多年平均的起止年份不同，2016 与 2023 差了 7 年。",
+      "wrong_way": "引用「多年平均水资源量」时不写年份序列；或者把开发利用率的分母当成 1956—2016 序列的量",
+      "right_way": "引用时必须写明用的是 1956—2016 还是 1956—2023 序列，并说明这个数出现在公报哪一章",
+      "evidence_url": "https://swt.hainan.gov.cn/sswt/1801/202408/9fc4d0a37fe3434492a8ed2d0b9394de/files/73c726b3bd464e0c94dd7c9866f6eb4c.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-water-seawater-not-in-supply",
+      "title": "海水利用量不计入海南的供水量与用水量，漏掉会严重低估取用水规模",
+      "severity": "high",
+      "topics": [
+        "land"
+      ],
+      "detail": "《2023年海南省水资源公报》术语解释明确「直接利用的海水另行统计，不计入供水量中」「用水量……不包括海水直接利用量」。2023 年全省海水利用量 40.64 亿立方米（主要用于火电厂冷却水，昌江、东方、澄迈较多），而全省用水总量是 45.58 亿立方米——海水利用量接近用水总量的九成。海南是海岛，火电厂冷却大量用海水。",
+      "wrong_way": "用公报的用水总量代表海南全部取用水规模；或者做用水强度分析时把海水当零",
+      "right_way": "把海水利用量单独作为一个变量列出来，文中说明公报的用水总量口径不含海水；做火电、临港工业相关分析时必须同时报淡水与海水",
+      "evidence_url": "https://swt.hainan.gov.cn/sswt/1801/202408/9fc4d0a37fe3434492a8ed2d0b9394de/files/73c726b3bd464e0c94dd7c9866f6eb4c.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-water-sansha-only-in-resource-tables",
+      "title": "水资源量三张表有 19 个行政分区含三沙，用水类四张表只有 18 个市县无三沙",
+      "severity": "medium",
+      "topics": [
+        "land"
+      ],
+      "detail": "《2023年海南省水资源公报》表 1（降水量）、表 2（地表水资源量）、表 3（水资源量）的行政分区是 19 个，含三沙；表 6（供水量）、表 7（用水量）、表 8（耗水量与耗水率）、表 9（主要用水指标）的行政分区只有 18 个，不含三沙。",
+      "wrong_way": "按 19 个市县建面板后假设用水类指标三沙是缺失值可以插补；或者按 18 个市县建面板却用表 3 的水资源量去对齐",
+      "right_way": "做用水类面板用 18 市县口径并注明不含三沙；水资源量与用水量两套指标分开建表，不要按 19 行强行合并",
+      "evidence_url": "https://swt.hainan.gov.cn/sswt/1801/202408/9fc4d0a37fe3434492a8ed2d0b9394de/files/73c726b3bd464e0c94dd7c9866f6eb4c.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-water-reservoir-table-has-no-city-county",
+      "title": "水库蓄水表按流域分，只有大型水库表带所在市县，不能当市县级水库面板",
+      "severity": "medium",
+      "topics": [
+        "land",
+        "emergency"
+      ],
+      "detail": "《2023年海南省水资源公报》表 4「各分区大中型水库蓄水动态」只有水资源分区（7 个流域），没有行政分区；表 5「各大型水库蓄水动态」是 10 座大型水库逐库数据并带所在市县——松涛（儋州）、牛路岭（琼海）、红岭（琼中）、万宁（万宁）、大隆（三亚）、长茅（乐东）、陀兴（东方）、大广坝（东方）、戈枕（东方）、石碌（昌江）。10 座水库分布在 7 个市县，其中东方市有 3 座。",
+      "wrong_way": "把表 4 的流域蓄水量当市县级数据；或者把表 5 的 10 座水库当成覆盖全部市县的水库面板",
+      "right_way": "表 5 只能当「有大型水库的 7 个市县」的样本，且需说明东方市有 3 座、其余市县 0 或 1 座；做全市县水库面板要另找中型水库与小型水库数据",
+      "evidence_url": "https://swt.hainan.gov.cn/sswt/1801/202408/9fc4d0a37fe3434492a8ed2d0b9394de/files/73c726b3bd464e0c94dd7c9866f6eb4c.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-water-per-capita-domestic-two-calibers",
+      "title": "「人均生活用水量」含第三产业与建筑业，「人均城乡居民生活用水量」只有家庭生活用水",
+      "severity": "medium",
+      "topics": [
+        "land"
+      ],
+      "detail": "《2023年海南省水资源公报》表 9 表注第 3 条原文：「人均生活用水量」包括城乡居民家庭生活用水量和公共用水（含第三产业及建筑业等用水），「人均城乡居民生活用水量」仅包括城乡居民家庭生活用水。两个指标在表 9 里并排出现。",
+      "wrong_way": "把两个指标当同一个；或者用「人均生活用水量」讨论居民生活用水行为",
+      "right_way": "讨论居民生活用水行为用「人均城乡居民生活用水量」；讨论城市生活用水总量用「人均生活用水量」，并注明它含第三产业与建筑业",
+      "evidence_url": "https://swt.hainan.gov.cn/sswt/1801/202408/9fc4d0a37fe3434492a8ed2d0b9394de/files/73c726b3bd464e0c94dd7c9866f6eb4c.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-water-gdp-intensity-two-price-bases",
+      "title": "万元 GDP 用水量有当年价与 2020 年可比价两套，表 9 只给当年价",
+      "severity": "medium",
+      "topics": [
+        "land"
+      ],
+      "detail": "《2023年海南省水资源公报》正文同时给出 2023 年万元 GDP 用水量 60.4 立方米（当年价）与 67.1 立方米（2020 年可比价）。而表 9「各行政分区主要用水指标」的表注第 1 条明确「万元 GDP 用水量和万元工业增加值用水量按当年价格计算」——即**分市县那一列只有当年价，没有可比价**。当年价口径下名义 GDP 增长会压低用水强度。",
+      "wrong_way": "把市县当年价口径的万元 GDP 用水量做跨年趋势分析；或者把全省的 67.1 当成市县可比价数字",
+      "right_way": "做跨年趋势分析必须用可比价；只有市县当年价数据时，文中写明这是当年价口径，趋势解读要谨慎",
+      "evidence_url": "https://swt.hainan.gov.cn/sswt/1801/202408/9fc4d0a37fe3434492a8ed2d0b9394de/files/73c726b3bd464e0c94dd7c9866f6eb4c.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-water-bulletin-columns-are-uneven",
+      "title": "水务厅八个公报子栏目更新状态差异极大，有的已停更四年",
+      "severity": "medium",
+      "topics": [
+        "land",
+        "emergency"
+      ],
+      "detail": "水务厅「公报简报」总栏目 201 条、29 页，下分 8 个子栏目，各子栏目最新一期差异极大：水资源公报最新 2023 年（2024-11-13）、水务人力资源公报最新 2023 年（2024-11-13）、水务投资公报最新 2022 年（2023-11-21）、水旱灾害公报最新 2022 年（2023-11-16）、**农村饮水安全公报最新 2021 年（2022-09-01 发布）已停更约 4 年**。",
+      "wrong_way": "看到「公报简报」栏目有 201 条就以为八类公报都在按年更新；或者用农村饮水安全公报做 2022 年以后的时间序列",
+      "right_way": "按子栏目分别核最新一期，做时间序列前先确认该子栏目是否还在更新；已停更的子栏目只当历史截面用",
+      "evidence_url": "https://swt.hainan.gov.cn/sswt/1800/list.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-water-yearbook-column-has-no-yearbook",
+      "title": "「水务发展年鉴」栏目里没有年鉴，而且同一种报告被分到两个栏目",
+      "severity": "medium",
+      "topics": [
+        "land"
+      ],
+      "detail": "水务厅「水务发展年鉴」子栏目（`swt.hainan.gov.cn/sswt/1811/list2.shtml`）共 4 条，没有一条是年鉴：2020年海南省水文发展年度报告（2022-01-12）、2019年度水文发展年度报告（2020-08-26）、海南省水务厅规范性文件汇编（2018）（2019-10-12）、海南省水务厅规范文件汇编（2017）（2018-10-24）。而《2023年海南省水文发展年度报告》却被放在「水资源公报」子栏目里——同一种报告被分到两个不同栏目。",
+      "wrong_way": "按栏目名去找海南水务年鉴；或者按栏目归类判断某类报告是否还在更新",
+      "right_way": "按报告类型而不是栏目名检索；引用时写报告全名与发布日期，不要写「水务发展年鉴栏目」",
+      "evidence_url": "https://swt.hainan.gov.cn/sswt/1811/list2.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wwbi-china-only-three-years",
+      "title": "WWBI 覆盖 202 个经济体，但中国只有 2002、2013、2017 三个年份",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "下载 Data360 宽表（17,134 行 × 53 列）实测：中国（CHN）只有 95 个序列、167 个观测、26 个有值指标，分布在 2002（72 个观测）、2013（74 个观测）、2017（21 个观测）三个年份。202 个经济体里有 147 个是 23 个年份全满的，中位数 23 年、均值 20.62 年。对比：香港 19 个年份（2002—2020）、澳门 21 个（2000—2020）、台湾仅 2017 一年、日本 22 个、韩国 20 个、新加坡 23 个、蒙古 16 个、越南 11 个、印尼 23 个。",
+      "wrong_way": "看到数据集写「2000—2022、202 个经济体」就以为能搭中国的时间序列",
+      "right_way": "中国只做三个时点的横截面；需要中国公共部门时间序列要另找数据（国家统计局、人社部统计公报、住户调查微观数据）",
+      "evidence_url": "https://data360files.worldbank.org/data360-data/data/WB_WWBI/WB_WWBI_WIDEF.csv",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wwbi-china-three-years-are-two-data-sources",
+      "title": "WWBI 中国 2002/2013 与 2017 不是同一套数据源，跨年比较无意义",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "实测中国 2017 年的 21 个观测全部是 ICP（国际比较项目）行政数据派生：14 个「跨国公共部门薪酬比较比」（行业固定为公共行政，按 ICP 职业分类）与 7 个「公共部门工资压缩比（以办事员为基准）」——政府经济学家 1.162、医院医生 1.328、医院护士 1.149、警察 1.037、小学教师 1.055、中学教师 1.285、大学教师 1.786。而 2002 与 2013 年的观测是住户调查微观数据派生的就业、工资溢价、人口构成指标。codebook 明确说除 IMF 与 ICP 两个源是行政数据外，全部指标都由住户调查派生。",
+      "wrong_way": "把 2002/2013 的就业占比与 2017 年的压缩比放一张表做趋势；或者以为 2017 年也有就业与工资溢价指标",
+      "right_way": "按数据源分开用：住户调查派生指标只能用 2002 与 2013 两个时点，ICP 派生指标只能用 2017 一个时点。文中写明数据源",
+      "evidence_url": "https://data360files.worldbank.org/data360-data/data/WB_WWBI/WB_WWBI_WIDEF.csv",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wwbi-china-has-no-wage-bill",
+      "title": "WWBI 的两个工资账单指标中国完全没有值",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "WWBI 有两个工资账单指标：「工资账单占 GDP 百分比」与「工资账单占公共支出百分比」，数据来自 IMF 政府薪酬与就业数据集（V3.0 覆盖 195 个国家和地区、7,331 个观测）。实测中国在 Data360 宽表里这两个指标没有任何观测值。中国有值的 26 个指标里不含这两项。",
+      "wrong_way": "用 WWBI 做中国公共部门工资账单的跨国比较",
+      "right_way": "中国的工资账单数据另找来源（财政部预算决算、国家统计局财政支出）；WWBI 的工资账单只用于有值的那些经济体",
+      "evidence_url": "https://data360files.worldbank.org/data360-data/data/WB_WWBI/WB_WWBI_WIDEF.csv",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wwbi-public-sector-includes-soe-and-central-bank",
+      "title": "WWBI 的「公共部门」含中央银行与国有企业，远宽于中文语境的「公务员」",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "codebook 第 2.1 节明确 WWBI 用 IMF 口径的「公共部门」而非更窄的「广义政府」：公共部门 = 广义政府 + 公共或国有企业（IMF 2014）。具体包含核心公共行政、安全部门、公共教育与公共卫生人员、以及**中央银行与国有企业**的雇员，codebook 原文是「includes all individuals employed within core public administration, the security sector, the public sector education and healthcare workforces, individuals employment in public institutions including Central Banks and state-owned Enterprises (SOE)」。这与 ILOSTAT 口径一致。",
+      "wrong_way": "把 WWBI 的「公共部门就业占总就业 17.55%（中国 2002 年）」当成公务员占就业比例，或者与中国统计口径的「机关事业单位在编人员」直接对比",
+      "right_way": "引用时写明是 WWBI 的宽口径公共部门（含国企与央行），并说明它与公务员口径不可比；与 ILOSTAT 对照时注意两者口径一致但调查覆盖与样本不同",
+      "evidence_url": "https://documents.worldbank.org/curated/en/099062623201028153/pdf/P1687031c943fa1313f6814bcf1aeb51371a5665a9ac.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wwbi-eea-countries-use-narrower-definition",
+      "title": "WWBI 里 2004—2018 年的欧洲经济区国家用的是更窄的公共部门定义，且可能高估",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "codebook Box 1 明确：唯一例外是 2004—2018 年的 EEA 国家，这些国家用 EU-SILC 数据，公共部门用 NACE Rev.2 的 O（公共行政、国防、强制社会保障）+ P（人类健康服务）+ Q（教育服务）三个行业近似。原文说这个定义「不包括受雇于公共和准公共公司的公共部门劳动者」，因此更接近广义政府；同时承认「并非所有受雇于教育和卫生服务的人都在公共部门，这可能高估公共部门规模」。",
+      "wrong_way": "把 EEA 国家 2004—2018 年的公共部门占比与同期非 EEA 国家直接比较；或者把 EEA 国家 2019 年后的数字与 2018 年及之前做趋势",
+      "right_way": "做跨国比较时把 EEA 国家 2004—2018 年单列或加标记；做 EEA 国家自身时间序列时在 2018/2019 之间断开",
+      "evidence_url": "https://documents.worldbank.org/curated/en/099062623201028153/pdf/P1687031c943fa1313f6814bcf1aeb51371a5665a9ac.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wwbi-data360-is-a-37-indicator-subset",
+      "title": "Data360 只开放 37 个指标，完整 WWBI V3.0 是 302 个变量",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "Data360 页面标注 WWBI 为「37 Indicators | 2000-2022 | 202 Economies」，实测宽表也确实只有 37 个 INDICATOR。而 codebook 第 6 节写「The WWBI 3.0 has 302 variables」，引言写 V3.0 在 V2.0 的 192 个指标基础上新增 110 个。三个数字（37 / 192 / 302）对应三个不同口径。Data360 的 202 个经济体口径来自 V2.0 起加入的 IMF 与 ICP 行政数据扩充，而 codebook 正文按住户调查口径写的是 142 或 144 个国家。",
+      "wrong_way": "以为 Data360 下到的就是完整 WWBI；或者用 Data360 的 202 个经济体去质疑 codebook 的 142/144 国",
+      "right_way": "先确认自己要用的指标在不在 Data360 的 37 个里；需要完整 302 个变量要另找数据目录页（`datacatalog.worldbank.org/int/search/dataset/0038132`）。引用时写明用的是 Data360 子集",
+      "evidence_url": "https://data360.worldbank.org/en/dataset/WB_WWBI",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wwbi-codebook-country-counts-disagree",
+      "title": "WWBI codebook 内部的国家数与调查数有四个不同版本，互相打架",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "V3.0 codebook 至少四处给出不同数字：引言写「新增 141 份调查，合计 1,050 份调查，新增 7 个国家，合计 142 个国家」；第 3 节写「total coverage of the WWBI 3.0 database includes 144 countries and 1,067 surveys」；表 1 的合计行写「1,050 份调查 / 202 个国家」，而表 1 各行相加（I2D2 690 + GMD 15 + GLD 3 + LIS 4 + EU-SILC 343 + LABLAC 12）实际是 1,067 份；第 5 节去异常值时又写「88 countries out of a total sample of 211」。调查数有 1,050 与 1,067 两说，国家数有 142、144、202、211 四说。",
+      "wrong_way": "引用「WWBI 覆盖 N 个国家」时不写取自 codebook 哪一处；或者用 1,050 与 1,067 混着算",
+      "right_way": "引用覆盖范围时写明取自 codebook 的哪一节，并注明该文件内部数字不一致；实质上要关心的是「住户调查派生指标覆盖约 140 国、含 IMF 与 ICP 行政数据后覆盖 202 个经济体」",
+      "evidence_url": "https://documents.worldbank.org/curated/en/099062623201028153/pdf/P1687031c943fa1313f6814bcf1aeb51371a5665a9ac.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wwbi-indicator-name-says-industry-but-dimension-is-occupation",
+      "title": "WWBI 指标名写「by industry」，中国实际给的分解维度是职业，行业维度只有一个值",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "实测中国数据：「Age of public paid employees, by industry」与「Age of private paid employees, by industry」只有 `Occupation: Government Economist` 一个分解值（配均值与中位数两个统计量）；「Number of employed employees, by industry」「Number of paid employees, by industry」「Number of public paid employees, by industry」三个计数指标的三个分解维度全部是 `Not Applicable`，即中国数据没有行业拆分。行业维度在中国数据里只以 `Industry: Public Administration` 出现，且只出现在「跨国公共部门薪酬比较比」这一个指标上（14 个序列）。此外职业标签有拼写问题——codebook 里 ICP 的九类职业是 Senior officials / Judges / Government economist / Police officers / Hospital doctors / Hospital nurses / University teachers / Secondary school teachers / Primary school teacher，而数据里写的是 `Occupation: Police Office`。",
+      "wrong_way": "按指标名以为能拿到中国的分行业公共部门数据；或者按 `Police Office` 这个标签去理解职业分类",
+      "right_way": "先看宽表的 COMP_BREAKDOWN_1/2/3 三列实际填的是什么，再决定能不能做行业分解；中国数据实际可用的分解是职业、学历、收入五等分、性别、城乡",
+      "evidence_url": "https://data360files.worldbank.org/data360-data/data/WB_WWBI/WB_WWBI_WIDEF.csv",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wwbi-rich-countries-have-fewer-indicators",
+      "title": "WWBI 里富裕国家的指标数远少于发展中国家，指标丰富度反映的是微观数据可获取性",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "实测有值指标数：日本 3 个（6 个序列）、韩国 4 个（14 个序列）、新加坡 4 个（23 个序列）、香港 4 个（23 个序列）、澳门 2 个（2 个序列）、台湾 1 个（8 个序列）；而蒙古 37 个（161 个序列）、越南 34 个（154 个序列）、印尼 37 个（162 个序列）、中国 26 个（95 个序列）。原因是日韩新主要靠 ICP 行政数据（只有跨国薪酬比较与工资账单两类），而蒙越印尼有可获取的住户调查微观数据。codebook 也说缺失的国家通常是因为「restrictive data access rules that inhibit the World Bank's access to their survey microdata」。",
+      "wrong_way": "把指标数少当成治理数据质量差；或者以为高收入国家的 WWBI 数据更完整",
+      "right_way": "做跨国比较时先核每个国家有哪些指标有值，再判断能不能比较；指标丰富度只能说明该国住户调查微观数据对世界银行开放的程度",
+      "evidence_url": "https://data360files.worldbank.org/data360-data/data/WB_WWBI/WB_WWBI_WIDEF.csv",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wwbi-wages-exclude-bonuses-and-are-gross",
+      "title": "WWBI 的工资不含奖金津贴、不是税后净额、福利未货币化，还做了 0.01% 缩尾",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "codebook 第 2.3 节：工资指调查前一周投入时间最多的那份职业的收入，**不含**同一份工作的奖金、津贴和其他现金/实物支付，**也不含**其他工作收入、投资或转移支付；由于几乎完全没有税收信息，工资**不是税后净额**；自雇者取净收入（扣除除税以外的所有成本）；福利（医疗保险、社会保障）**没有货币化、不能加进工资**做总报酬估计。工资以本币报告、统一折算周工资并按工时调整，且在**最高 0.01% 处缩尾**以控制异常值。",
+      "wrong_way": "用 WWBI 的工资比较公共与私营部门的总报酬；或者把它当税后可支配收入",
+      "right_way": "只把它当「主要职业的税前基本工资」口径，做总报酬比较时必须说明这一口径系统性偏低（尤其公共部门津贴与福利占比高）",
+      "evidence_url": "https://documents.worldbank.org/curated/en/099062623201028153/pdf/P1687031c943fa1313f6814bcf1aeb51371a5665a9ac.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wwbi-version-number-must-be-cited",
+      "title": "WWBI 的 codebook 要求引用时必须带版本号，各版口径逐版变化",
+      "severity": "low",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "codebook 首页写「Always include the version number in analyses using the dataset」，标准引用格式是「World Bank. 2022. Worldwide Bureaucracy Indicators version 3.0」。各版覆盖差异很大：V1.0（484 份调查 / 115 国）、V1.1（846 份 / 132 国，2020 年 6 月）、V2.0（909 份 / 202 个经济体，192 个指标，2021 年 5 月）、V3.0（1,050 或 1,067 份 / 202 个经济体，302 个变量，2022 年 8 月）。V3.0 还把工资账单数据从 2018 年更新到 2020 年。",
+      "wrong_way": "引用时不写版本号；或者把不同版本的数字放进同一张表",
+      "right_way": "按 codebook 要求写「World Bank. 2022. Worldwide Bureaucracy Indicators version 3.0」，并在方法部分写明下载日期与用的是哪个平台（Data360 或数据目录页）",
+      "evidence_url": "https://documents.worldbank.org/curated/en/099062623201028153/pdf/P1687031c943fa1313f6814bcf1aeb51371a5665a9ac.pdf",
+      "verified": "2026-12-26"
     }
   ]
 }
