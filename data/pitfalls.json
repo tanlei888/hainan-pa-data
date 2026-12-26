@@ -1758,19 +1758,6 @@
       "verified": "2026-12-26"
     },
     {
-      "id": "hainan-dutyfree-three-time-windows",
-      "title": "离岛免税同一指标有三个时间窗口、三个增速，同一个月内被不同来源引用",
-      "severity": "high",
-      "topics": [
-        "business-env"
-      ],
-      "detail": "海南离岛免税销售金额在 2026 年 11—12 月间至少有三个版本在流传：①「**2025 年 11 月—2026 年 10 月**」（新政第十次优化调整实施满一年，海口海关统计）：购物金额 **334.5 亿元**、购物人数 487.9 万人次、购物数量 2764.4 万件，同比 +13.8% / +8.6% / +2.4%；②「**今年 1—10 月**」（海口海关 2026-11-09 披露）：购物金额 **276.6 亿元**、购物人数 410.1 万人次、购物件数 2311.3 万件，同比 +12.5% / +8.9% / +4.4%；③「**封关以来截至 2026 年 11 月 30 日**」（2026-12-18 权威数读）：离岛免税销售金额 **315.9 亿元**，同比增长 **9.9%**。三个窗口的起止点都不同，增速从 13.8% 到 9.9% 不等。",
-      "wrong_way": "看到「海南离岛免税 334.5 亿元」或「315.9 亿元」就直接引用，不写时间窗口；或者用两个不同窗口的数字相减算月度增量",
-      "right_way": "引用离岛免税数据必须写清窗口起止（如「2025-11 至 2026-10」还是「封关以来至 2026-11-30」）。要做月度序列就用海口海关「本关统计」栏目按月发布的《海南离岛免税销售情况表》，那是唯一稳定的月度口径",
-      "evidence_url": "http://haikou.customs.gov.cn/haikou_customs/605737/fdzdgknr82/605745/index.html",
-      "verified": "2026-12-26"
-    },
-    {
       "id": "hainan-dutyfree-dropped-from-stat-monthly",
       "title": "2025 年 10 月起《海南统计月报》不再提供「免税品」指标，离岛免税只能从海关拿",
       "severity": "high",
@@ -1911,6 +1898,227 @@
       "wrong_way": "把 UN Tourism 的中国旅游收入数字与海南省旅文厅的「游客总花费」直接比较；或者跨国比较时不读国别注释",
       "right_way": "跨国比较用 UN Tourism（口径统一），中国国内比较用旅文厅制度。做中国与别国对比前读 Methodological Notes 里中国条目的国别注释，确认差异在哪。引用时注明用的是哪套标准",
       "evidence_url": "https://www.untourism.int/tourism-statistics/tourism-statistics-database",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-dutyfree-four-windows",
+      "title": "离岛免税有四个官方时间窗口、四组增速，累计金额也有两个版本",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "海南离岛免税销售金额在 2026 年 11—12 月间至少有**四个版本**在流传：①「2025 年 11 月—2026 年 10 月」（新政满一年）：购物金额 334.5 亿元、购物人数 487.9 万人次、购物数量 2764.4 万件，+13.8% / +8.6% / +2.4%；②「2026 年 1—10 月」：276.6 亿元 / 410.1 万人次 / 2311.3 万件，+12.5% / +8.9% / +4.4%；③「封关以来截至 2026 年 11 月 30 日」：315.9 亿元，+9.9%；④「**2026 年 1—11 月**」（2026-12-22 海口海关发布）：**295.8 亿元**、购物人数 441.8 万人次，+**9.7%** / +**7.9%**。四个窗口起止点都不同，增速从 13.8% 到 9.7% 不等。**累计金额也有两个版本**：2026-12-03 海口海关「自 2011 年 4 月政策实施以来，截至 2026 年 11 月 30 日，累计监管离岛免税购物金额 **3003.1 亿元**」；2026-04-22 海南省商务厅「离岛免税政策实施 15 年，累计『揽金』**2864 亿元**」——两个时点不同。",
+      "wrong_way": "看到「离岛免税 334.5 亿元」或「295.8 亿元」就引用，不写时间窗口；或者用两个不同窗口的数字相减算月度增量；或者把 2864 亿和 3003.1 亿当成同一时点的两个估计",
+      "right_way": "引用离岛免税数据必须写清窗口起止（如「2025-11 至 2026-10」还是「2026 年 1—11 月」）。累计金额要写清时点。要做月度序列就用海口海关「本关统计」栏目按月发布的《海南离岛免税销售情况表》，那是唯一稳定的月度口径",
+      "evidence_url": "https://dofcom.hainan.gov.cn/dofcom/1100/202612/b2df1a101c164ddf9ea1ce0a5118ceb4.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-island-resident-zero-tariff-is-separate",
+      "title": "岛内居民进境商品「零关税」与离岛免税是两套政策，额度、清单、提货方式都不同",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "2026 年 2 月起实施的**岛内居民消费的进境商品「零关税」政策**与离岛免税是两套独立政策：零关税实行**正面清单管理**，榴莲、车厘子、婴幼儿配方奶粉、洗发水等高频消费品类纳入，**每人每年享有 1 万元免税额度、购买次数不限、当场提货**，不必出岛、不用办离岛手续。离岛免税则是 47 大类商品、每人每年 10 万元额度（离岛且离境旅客同样计入这 10 万元、不限次数）、需离岛提货。海南省商务厅 2026-03-13 披露零关税政策**实施首月购物金额 537.31 万元**。此外离岛免税 2025 年 11 月新政还新增了「岛内居民即购即提」这条渠道——一个自然年度内有离岛记录的居民可全年不限次数购买 **15 类**「即购即提」商品，新政一年该渠道购物金额 4.1 亿元。",
+      "wrong_way": "把零关税、离岛免税、岛内居民即购即提三者的销售额加总当免税总规模；或者把零关税的 1 万元额度和离岛免税的 10 万元额度混为一谈",
+      "right_way": "分清三套政策：离岛免税（47 类、10 万元额度、需离岛）、岛内居民即购即提（15 类、需有离岛记录、当场提货）、进境商品零关税（正面清单、1 万元额度、不需离岛）。引用销售额时写清是哪一套",
+      "evidence_url": "https://dofcom.hainan.gov.cn/dofcom/1100/202603/2e1175100117408ab94b3f335378bea4.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-health-bulletin-lags-two-years",
+      "title": "海南省卫健委的卫生健康统计公报最新只到 2023 年，2024、2025 两年的都没发",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "海南省卫健委「数据发布」栏目（`wst.hainan.gov.cn/swjw/xxgk/0900/`）里，**《海南省卫生健康事业发展统计公报》最新一份是 2023 年的，发布日期 2024-07-08**。2024 年与 2025 年的公报在栏目里都不存在——栏目最新条目是 2025 年度政府信息公开工作年度报告（2026-01-09）。而国家卫健委的《2024 年我国卫生健康事业发展统计公报》已经发布（2025-12），海南省统计公报 2025 年那一版也给了孕产妇死亡率、婴儿死亡率、5 岁以下儿童死亡率三个健康指标。**所以做海南卫生资源的时间序列，只靠卫健委的公报会停在 2023 年。**",
+      "wrong_way": "用卫健委公报做海南卫生资源时间序列，发现最新只到 2023 年就以为数据不再公开；或者把 2024、2025 年的数字从第三方网站拼进来而不核出处",
+      "right_way": "海南卫生资源序列用三源拼：卫健委公报（截至 2023 年，指标最细）、海南省统计公报的「文化旅游、卫生健康和体育」一节（含 2024、2025 年的部分指标）、国家卫健委《中国卫生健康统计年鉴》的分地区表（省级可比）。拼之前先核口径",
+      "evidence_url": "https://wst.hainan.gov.cn/swjw/xxgk/0900/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-health-two-agency-figures-differ",
+      "title": "卫健委与统计局的卫生机构数、人员数口径不同、基数不同，不能相减",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "海南省卫健委 2023 年公报给的是「**医疗卫生机构**总数 6525 个」——分医院 240、基层医疗卫生机构 6143、专业公共卫生机构 115（比上年增加 139 个）；卫生人员总数 105944 人（比上年增加 3658 人）。2024 年海南省统计公报给的是「全省共有**卫生机构** 6270 个，其中医院（卫生院）547 个、疾病预防控制中心（卫生防疫站）27 个、妇幼保健院（所、站）26 个、专科疾病防治机构 16 个、农村乡（镇）卫生院 296 个、社区卫生服务中心（站）216 个」；卫生机构人员总数 109064 人，其中各类卫生技术人员 89172 人；执业医师和执业助理医师 33067 人、注册护士 42112 人。两套分类体系不同（卫健委按四类机构、统计局把医院与卫生院合并），基数也不同——2024 年公报的 6270 个机构**少于** 2023 年卫健委的 6525 个，不能据此说机构数在下降。",
+      "wrong_way": "把统计局 2024 年的 6270 个与卫健委 2023 年的 6525 个相减，得出「机构减少 255 个」；或者把两套人员数直接算增长率",
+      "right_way": "固定用一个来源做时间序列。卫健委口径（含专业公共卫生机构、按四类分）指标最细但滞后；统计局口径（卫生机构，医院与卫生院合并）更新快但分类粗。跨源比较前先确认分类体系是否一致",
+      "evidence_url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-bulletin-health-indicators-unstable",
+      "title": "海南统计公报的卫生资源指标不稳定：2024 年有机构数床位数人员数，2025 年只有三个死亡率",
+      "severity": "medium",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "2024 年海南省统计公报「文化旅游、卫生健康和体育」一节给了完整的卫生资源数字：卫生机构 6270 个、医院（卫生院）547 个、疾控中心 27 个、妇幼保健院 26 个、专科疾病防治机构 16 个、农村乡镇卫生院 296 个、社区卫生服务中心（站）216 个、医疗卫生机构病床位 61411 张（其中医院和卫生院 56776 张）、卫生机构人员总数 109064 人、各类卫生技术人员 89172 人、执业医师和执业助理医师 33067 人、注册护士 42112 人。**2025 年那一版同一节只给了三个率**——孕产妇死亡率 3.6/10 万、婴儿死亡率 2.5‰、5 岁以下儿童死亡率 3.5‰，以及医院项目建设的文字描述，**没有机构数、床位数、人员数**。",
+      "wrong_way": "用统计公报做卫生资源面板，跑完 2024→2025 发现 2025 年全缺，就当数据不存在；或者把 2025 年的死亡率与 2024 年的机构数放在同一张表里当同一年的观测",
+      "right_way": "用统计公报做卫生资源序列前先看各年该节给了哪些指标。缺口年份走国家卫健委《中国卫生健康统计年鉴》的分地区表补，或者改用卫健委口径（虽然滞后到 2023 年）",
+      "evidence_url": "https://www.hainan.gov.cn/hainan/ndsj/202603/55ec41b7f0be41f19aee0481f8a91e78.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-health-national-comparison-uses-2022",
+      "title": "海南卫健委公报里与全国对比用的全国数字是 2022 年的，不是同年",
+      "severity": "medium",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "《海南省2023年卫生健康事业发展统计公报》原文：「每千人口执业（助理）医师 **3.02 人，低于全国的 3.15 人（2022 年）**；每千人口注册护士 **3.95 人，高于全国的 3.71 人（2022 年）**；每万人口全科医生 **3.16 人，低于全国的 3.28 人（2022 年）**；每万人口公共卫生人员 **7.11 人，高于全国的 6.94 人（2022 年）**。」四组对比里海南是 2023 年、全国是 2022 年——**跨年对比**。而且医师、护士、全科医生三项海南低于全国，公共卫生人员一项海南高于全国，方向不一致。",
+      "wrong_way": "直接引用「海南每千人口医师 3.02 人低于全国 3.15 人」当 2023 年的同年比较；或者不看方向，把四项都当成海南落后",
+      "right_way": "引用时写清是「2023 年海南 vs 2022 年全国」的跨年比较。要做同年比较就自己去国家卫健委《中国卫生健康统计年鉴》分地区表取 2023 年的全国数字",
+      "evidence_url": "https://wst.hainan.gov.cn/swjw/xxgk/0900/202411/t20241122_3773173.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "nhc-yearbook-urban-rural-grouping-changed",
+      "title": "《中国卫生健康统计年鉴》的城乡分组换过两次定义，跨年序列会断",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "《中国卫生健康统计年鉴》编者说明第五条第 5 款原文：「**城乡：1949—1984 年医疗卫生机构及其床位和人员按城市、农村分组，1985—2004 年按市、县分组，2005 年起按城市、农村分组。**城市包括直辖市区和地级市辖区，农村包括县及县级市，全部医疗机构均按照所在县（县级市、区）划分城乡。」也就是说 1985—2004 年用的是「市/县」这套定义，与前后的「城市/农村」不是同一个口径——1984→1985 与 2004→2005 两个衔接点都会断。",
+      "wrong_way": "用年鉴的城乡分组直接拉 1978—2023 年的长序列，把 1985—2004 的「市/县」与前后的「城市/农村」当成同一口径",
+      "right_way": "做城乡序列时先确认年份落在哪一段定义里（1949—1984 城市/农村、1985—2004 市/县、2005 起城市/农村）。跨段比较要在文中说明口径变化，或者只用 2005 年以后的数据做同口径比较",
+      "evidence_url": "https://www.nhc.gov.cn/mohwsbwstjxxzx/tjtjnj/202601/4c453cf4278941ab8465846d1dc90e08/files/2024%E4%B8%AD%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E7%BB%9F%E8%AE%A1%E5%B9%B4%E9%89%B4-%E7%BB%88.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "nhc-yearbook-title-year-lags-one",
+      "title": "《中国卫生健康统计年鉴》卷名与数据年差一年，部分分地区表还再差一年",
+      "severity": "medium",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "《中国卫生健康统计年鉴》2024 卷的编者说明第一条：「本书为《中国卫生健康统计年鉴》2024 卷，**收编的内容截至 2023 年年底**。」（2025 年 4 月出版，ISBN 978-7-5679-2479-6。）所以引用时「2024 年鉴」说的是 2023 年的数据。更容易混的是**部分分地区表用的是上一年数据**——年鉴目录里 5-1-3《2023年各地区医疗卫生机构门诊服务情况》、5-3-3《2023年各地区医疗卫生机构住院服务情况》、5-6-4《2023年各地区医院床位利用情况》用的是 2023 年，但 **10-1-4《2022年各地区甲乙类法定报告传染病发病率、死亡率》用的是 2022 年**。表名里写了年份，但和章的年份不同，容易看漏。",
+      "wrong_way": "看到「2024 中国卫生健康统计年鉴」就把数据标成 2024 年；或者把 10-1-4 表当成 2023 年的数据",
+      "right_way": "引用年鉴数据时用**数据所属年份**而不是卷名年份。每张表的数据年看表名（分地区表都写了年份），不要按章或按卷名推",
+      "evidence_url": "https://www.nhc.gov.cn/mohwsbwstjxxzx/tjtjnj/202601/4c453cf4278941ab8465846d1dc90e08/files/2024%E4%B8%AD%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E7%BB%9F%E8%AE%A1%E5%B9%B4%E9%89%B4-%E7%BB%88.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "nhc-yearbook-three-empty-symbols",
+      "title": "年鉴里「空格」「…」「—」三种符号含义各不相同，不能一律当缺失值",
+      "severity": "medium",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "《中国卫生健康统计年鉴》编者说明第六条原文：「符号使用说明：**『空格』表示无数字，『…』表示数字不详，『—』表示不需要填报。**」三种符号含义不同——「空格」是该格本应有个数但没有，「…」是数字不详（可能有但未获），「—」是该格本来就不需要填报（结构上不存在这一格）。同样，《海南统计年鉴》里「空格」「#」「N/A」也有三种不同含义（见 `hainan-yearbook` 源）。",
+      "wrong_way": "读入表格后把空格、「…」、「—」一律转成 NaN 或 0；或者把「—」当 0 参与均值计算",
+      "right_way": "按符号分别处理：「空格」与「…」是真正的缺失（可插补或剔除），「—」是结构上不适用（应从样本里剔除而不是当 0）。落盘时保留原始符号，转换规则写在方法说明里",
+      "evidence_url": "https://www.nhc.gov.cn/mohwsbwstjxxzx/tjtjnj/202601/4c453cf4278941ab8465846d1dc90e08/files/2024%E4%B8%AD%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E7%BB%9F%E8%AE%A1%E5%B9%B4%E9%89%B4-%E7%BB%88.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "nhc-yearbook-hainan-is-eastern-region",
+      "title": "国家卫健委口径里海南属于东部地区，不是中部或西部",
+      "severity": "medium",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "《中国卫生健康统计年鉴》编者说明第五条第 4 款：「东、中、西部地区：**东部地区包括北京、天津、河北、辽宁、上海、江苏、福建、山东、广东、海南 11 个省、直辖市**；中部地区包括山西、吉林、黑龙江、安徽、江西、河南、湖北、湖南 8 个省；西部地区包括内蒙古、广西、重庆、四川、贵州、云南、西藏、陕西、甘肃、青海、宁夏、新疆 12 个省、自治区、直辖市。」海南在东部组里。而统计局口径的四大经济区域划分里海南也归东部，但海南省自己另有一套「海口经济圈 / 三亚经济圈 / 儋洋经济圈 / 滨海城市带 / 中部生态保育区」五分组——两套区域分组不能混用。",
+      "wrong_way": "做区域比较时把海南放进中部或西部组；或者把卫健委的东中西部分组与海南自己的经济圈五分组混在一张表里",
+      "right_way": "用国家口径做区域比较时海南归东部（11 个省市）。用海南自己的经济圈分组时注明那是海南省统计公报注释里的官方分组，两套体系不互通",
+      "evidence_url": "https://www.nhc.gov.cn/mohwsbwstjxxzx/tjtjnj/202601/4c453cf4278941ab8465846d1dc90e08/files/2024%E4%B8%AD%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E7%BB%9F%E8%AE%A1%E5%B9%B4%E9%89%B4-%E7%BB%88.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "b-ready-china-not-in-2025",
+      "title": "中国大陆不在 B-READY 2025 的 101 个经济体里，只有中国香港与中国台湾有值",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "世界银行 B-READY 2025（Business Ready，2025-12-29 发布）覆盖 101 个经济体，但**中国大陆不在其中**。报告附录 Table A1.1 的三支柱得分表里没有 China 一行；世界银行开放数据的 B-READY 指标页（如 `IC.BRE.BE.OS` Business Entry Overall Score、`IC.BRE.BL.OS` Business Location Overall Score）里 China 一行是空的。表里有值的是 **Hong Kong SAR, China**（Business Entry 2025 年 83.4、Business Location 71.0）与 **Taiwan, China**（总分 212.58、总排名第 19）。国内机构引述世界银行口径时称「中国成绩将在 2026 年，即《2026 营商环境成熟度报告》发布」。同样不在 2025 样本里的还有日本、法国、德国、瑞士、挪威、澳大利亚、荷兰、沙特、阿联酋、卡塔尔、印度、巴西、俄罗斯等。",
+      "wrong_way": "用 B-READY 做中国大陆的营商环境国际比较，或者声称「中国在 B-READY 排第 X」；或者把中国香港的分数当成中国的分数",
+      "right_way": "**现在不能用 B-READY 做中国大陆比较。** 可以用的方向：①用中国香港 / 中国台湾作为大中华区观测；②做 B-READY 的方法论研究（可复现包齐全）；③做其他经济体的比较研究。要等中国大陆数据就看 2026 年报告",
+      "evidence_url": "https://documents1.worldbank.org/curated/en/099122925140531373/txt/P178471-62c5108c-22a1-4d37-8fc0-2ee5ec06ab9f.txt",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "b-ready-scores-fluctuate-across-waves",
+      "title": "B-READY 同一经济体跨年得分会波动，排名变化不等于政策倒退",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "B-READY 的评分机制本身会让跨年得分波动：专家调查每年进行，企业调查会因经济体增加而不断提高前沿标准，样本量也在变（2024 年版 50 个经济体 → 2025 年版 101 个）。因此**同一个经济体在不同年度 BR 报告中的得分会波动**。咨询机构的解读原文：「排名变化并不完全等同于政策倒退，而更多反映了相对表现和横向比较基础的变化。」此外报告用五分位（quintile）呈现，跨年比较时档位的含义也随样本变化。",
+      "wrong_way": "把某经济体从第 15 名掉到第 30 名直接解读为「营商环境恶化」；或者用 B-READY 2024 与 2025 的得分做双重差分而不控制样本变化",
+      "right_way": "做跨年比较时同时报告绝对得分与档位，并说明样本量从 50 扩到 101 带来的参照系变化。要做政策效应评估，优先用 sub-indicator 级的评分明细（可复现包里有）而不是总分排名",
+      "evidence_url": "https://www.tradesichuan.com/jmzx/3794.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "b-ready-interoperability-score-is-not-official",
+      "title": "「互操作性得分」不在 B-READY 2025 报告里，是政策简报独立生成的",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "世界银行有一份政策简报做了 101 个经济体的「互操作性得分」（Interoperability scores），但简报明确写：「Interoperability scores are **not part of the B-READY 2025 report** and were generated independently for this Policy Brief.」该指标爱沙尼亚 92.22 第一、韩国 86.11 第二、克罗地亚 78.33 第三、意大利 77.22、希腊 76.53、匈牙利 76.25、新加坡 75.69；8 个经济体低于 20 分（冈比亚、刚果共和国、塞拉利昂、孟加拉国、萨摩亚、中非共和国、赤道几内亚、佛得角），其中一半在 Taxation 上得 0 分、没有一个在 Business Insolvency 上得分。这份简报还给了互操作性与数字政府、税收合规时长的关联分析（韩国企业报税 25 小时、新西兰 60、加拿大 72、爱沙尼亚 80，高收入组平均 93 小时）。",
+      "wrong_way": "把「互操作性得分」当 B-READY 官方指标引用，写成「世界银行 B-READY 2025 互操作性排名」",
+      "right_way": "引用互操作性得分时必须注明它出自世界银行政策简报、是独立生成的、不属于 B-READY 2025 报告。要用官方指标就只用三大支柱与十大主题得分",
+      "evidence_url": "https://documents1.worldbank.org/curated/en/099449507282627166/txt/IDU-2964ce01-ee40-4ad7-b117-8ee1d8db892f.txt",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "b-ready-expert-city-vs-economy-survey",
+      "title": "B-READY 的三个支柱来自两套不同来源：专家评参评城市（66.6%）+ 企业调查评全经济体（33.3%）",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "B-READY 的评分结构是：**监管框架与公共服务通过专家对经济体参评城市打分的方式评估，占总分的 66.6%；运营效率通过整个经济体范围内企业调查的方式评估，占 33.3%**。也就是说前两个支柱的观测单位是「参评城市」，第三个支柱的观测单位是「整个经济体」。数据来源：专家问卷（10 主题 21 份问卷，Survey Solutions 在线问卷）、World Bank Enterprise Surveys（企业层面数据）、WDI、IMF SDR Valuation（2025 年 4 月）、各国统计（WDI 无数据时）、Women Business and the Law 历史数据集的区域分类。可复现包里还有特殊经济层面取值：**0.5 = yes/no 各半；-9 = 多数专家跳过；-8 = 多个重叠选项；「[Value]; 50% skip logic」= 一半专家跳过**。",
+      "wrong_way": "把三大支柱当成同一套调查的三个维度；或者把运营效率的企业调查结果与监管框架的专家打分直接相减当「执行落差」而不说明观测单位不同",
+      "right_way": "分析时写清观测单位：监管框架与公共服务是参评城市的专家打分，运营效率是全经济体的企业调查。做支柱间分差（公共服务缺口、效率缺口）时按报告自己的定义算，不要自己另造一套",
+      "evidence_url": "https://reproducibility.worldbank.org/catalog/428/download/1221/README.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "openalex-api-key-and-metered-pricing",
+      "title": "OpenAlex 数据 CC0 免费，但 API 2026-02 起必需 key 且按用量计费",
+      "severity": "high",
+      "topics": [
+        "literature"
+      ],
+      "detail": "OpenAlex 的**数据是 CC0 免费**（完整快照免费下载），但 **API 是付费服务**：2026 年 2 月 24 日起所有请求都需要 API key（免费，注册 openalex.org 后 30 秒可取），每个 key 每天有 $1 免费额度。单价：单条按 DOI 或 ID 查 $0（无限）；list and filter $0.0001/次；**search $0.001/次（贵 10 倍）**；**PDF/XML 下载 $0.01/次（贵 100 倍）**。按每次返回 100 条算，$1 每天能跑 list and filter 10,000 次（100 万条结果）、search 1,000 次（10 万条结果）、PDF/XML 下载 100 次（100 条）。官方举例：抓全部 69.4 万条芬兰作者作品约 7 千次分页请求、$0.70，免费额度够用；抓日本全部 900 万条作品约 $9；下载全部 4.8 亿条作品要 $480（官方建议直接下免费全量快照）。旧版的 100k/天、10 次/秒限制已被 $1/天取代。超出可预付。",
+      "wrong_way": "以为 OpenAlex 完全免费就写脚本无限制跑 search 或批量下 PDF，结果超出额度；或者不知道要 key 就直接调 API",
+      "right_way": "先注册拿免费 key。大批量取数优先用 filter（$0.0001/次）而不是 search（$0.001/次）；要全量数据直接下免费快照，不要走 API。响应头里有已用额度和剩余额度，脚本里要监控",
+      "evidence_url": "https://blog.openalex.org/openalex-api-new-features-and-usage-based-pricing/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "openalex-default-corpus-vs-all",
+      "title": "OpenAlex 默认只查约 3 亿条精选语料，`corpus=all` 才多约 50%",
+      "severity": "medium",
+      "topics": [
+        "literature"
+      ],
+      "detail": "OpenAlex 官方说明：「By default you're querying the **curated core corpus of about 300M works**. An expansion of about **118M more** (mostly datasets and repository records, formerly called \"XPAC\") is opt-in via the `corpus` parameter, so don't be startled when `corpus=all` adds about **50% more works** to your counts: the expansion, plus pieces of other works (figures, data files) that the default view leaves out.」也就是说同一个检索式，默认语料与 `corpus=all` 的计数会差约 50%，而且默认视图还会漏掉其他作品的附图与数据文件。",
+      "wrong_way": "做文献计量时不说用的是哪个语料，两篇论文用不同语料算出的数量差 50% 却互相引用；或者用默认语料做系统综述而漏掉仓储记录",
+      "right_way": "任何计数都要写明语料口径（默认 curated core 还是 `corpus=all`）。做系统综述要尽量开 `corpus=all` 并记录检索式与语料版本（快照季度更新、API 每小时更新，取数时点也要记）",
+      "evidence_url": "https://help.openalex.org/api/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "openalex-text-fields-unsanitized",
+      "title": "OpenAlex 的标题、摘要、作者单位字段原样透传不做清洗，显示要转义",
+      "severity": "medium",
+      "topics": [
+        "literature"
+      ],
+      "detail": "OpenAlex 官方安全说明：「Text fields in OpenAlex (and Unpaywall) records — titles, abstracts, affiliation strings — come from external sources, and we **pass them through as-is rather than sanitizing them**. If you display or process this text, especially on web pages, follow standard best practice for handling untrusted text: escape it for your output format, or use tools that do it for you (HTML templating engines, prepared statements). We've never seen a malicious payload in OpenAlex or Unpaywall data, but it's possible in principle, and following best practice is cheap.」另外**嵌套实体默认是「脱水」的**——只给 ID 与 display name 的精简存根，需要完整记录要单独再取。",
+      "wrong_way": "把 OpenAlex 返回的标题或摘要直接拼进网页 HTML；或者拿脱水的作者存根当完整作者记录用",
+      "right_way": "显示文本字段前按输出格式转义（网页用 HTML 模板引擎、数据库用预编译语句）。要完整实体记录就按 ID 再取一次。做批量抓取时先做字段白名单",
+      "evidence_url": "https://help.openalex.org/api/",
       "verified": "2026-12-26"
     }
   ]

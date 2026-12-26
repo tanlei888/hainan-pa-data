@@ -26,7 +26,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 
 SERVER_NAME = "hainan-pa-data"
-SERVER_VERSION = "0.17.0"
+SERVER_VERSION = "0.18.0"
 
 # 客户端请求的协议版本如果在这里，就原样回给它；否则回我们的默认版本。
 SUPPORTED_PROTOCOLS = ["2026-07-28", "2025-06-18", "2025-03-26", "2024-11-05"]
