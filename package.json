@@ -1,6 +1,6 @@
 {
   "name": "hainan-pa-data",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "description": "海南公共管理实证研究数据源导航——MCP server。本地 stdio 用 server.py，远程用 Cloudflare Worker（worker/src/index.js）。",
