@@ -23,7 +23,7 @@ import methodsDoc from "../../data/methods.json" with { type: "json" };
 import diagnosticsDoc from "../../data/diagnostics.json" with { type: "json" };
 
 const SERVER_NAME = "hainan-pa-data";
-const SERVER_VERSION = "0.18.0";
+const SERVER_VERSION = "0.19.0";
 
 const SUPPORTED_PROTOCOLS = ["2026-07-28", "2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL = "2025-06-18";
@@ -99,12 +99,32 @@ function bigrams(token) {
   return out;
 }
 
-/** 单个词与文本的匹配度，0.0–1.0。整串命中直接满分。 */
-function tokenScore(text, token) {
+/**
+ * 单个词与文本的匹配度，0.0–1.0。整串命中直接满分。
+ *
+ * 二元组只跟词有关、与文档无关，而 assess_feasibility 一次要扫全部数据源加全部口径坑
+ * （已到 293 篇）。不缓存的话同一个词的二元组会重算 293 次。这里按词缓存查询侧的结果，
+ * 打分逻辑与阈值一个字没改，只是省掉重复计算。缓存有上限，满了整体清空，
+ * 避免长驻 isolate 无限增长。
+ */
+const TOKEN_CACHE = new Map();
+const TOKEN_CACHE_MAX = 512;
+
+function prepareToken(token) {
   const t = token.trim().toLowerCase();
+  let entry = TOKEN_CACHE.get(t);
+  if (!entry) {
+    entry = { t, grams: bigrams(t) };
+    if (TOKEN_CACHE.size >= TOKEN_CACHE_MAX) TOKEN_CACHE.clear();
+    TOKEN_CACHE.set(t, entry);
+  }
+  return entry;
+}
+
+function tokenScore(text, token) {
+  const { t, grams } = prepareToken(token);
   if (!t) return 1.0;
   if (text.includes(t)) return 1.0;
-  const grams = bigrams(t);
   if (grams.length === 0) return 0.0;
   let hit = 0;
   for (const g of grams) if (text.includes(g)) hit++;
@@ -115,8 +135,16 @@ function tokenScore(text, token) {
 const MATCH_THRESHOLD = 0.5;
 
 /** 空格分隔的多个词按 AND：取各词得分最低者。 */
+const KEYWORD_CACHE = new Map();
+const KEYWORD_CACHE_MAX = 256;
+
 function keywordScore(text, keyword) {
-  const tokens = (keyword || "").split(/\s+/).filter((t) => t.trim());
+  let tokens = KEYWORD_CACHE.get(keyword);
+  if (!tokens) {
+    tokens = (keyword || "").split(/\s+/).filter((t) => t.trim());
+    if (KEYWORD_CACHE.size >= KEYWORD_CACHE_MAX) KEYWORD_CACHE.clear();
+    KEYWORD_CACHE.set(keyword, tokens);
+  }
   if (tokens.length === 0) return 1.0;
   let min = 1.0;
   for (const t of tokens) {
