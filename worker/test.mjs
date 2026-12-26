@@ -43,8 +43,8 @@ function isError(result) {
 // ---------------------------------------------------------------------------
 console.log("模块导入");
 check("JSON import 语法被 Node 解析", Array.isArray(SOURCES) && SOURCES.length > 0);
-check(`数据源 ${SOURCES.length} 个`, SOURCES.length === 85);
-check(`口径坑 ${PITFALLS.length} 条`, PITFALLS.length === 67);
+check(`数据源 ${SOURCES.length} 个`, SOURCES.length === 90);
+check(`口径坑 ${PITFALLS.length} 条`, PITFALLS.length === 72);
 check(`方向 ${TOPICS.length} 个`, TOPICS.length === 6);
 check(`方法 ${METHODS.length} 个`, METHODS.length === 16);
 check(`问题类型 ${QUESTION_TYPES.length} 个`, QUESTION_TYPES.length === 7);
@@ -263,10 +263,10 @@ let health = await res.json();
 check("healthz status 为 ok", health.status === "ok");
 check("healthz 标注 runtime", health.runtime === "cloudflare-workers");
 check("healthz tool_count 为 10", health.tool_count === 10);
-check("healthz source_count 为 85", health.source_count === 85);
-check("healthz pitfall_count 为 67", health.pitfall_count === 67);
+check("healthz source_count 为 90", health.source_count === 90);
+check("healthz pitfall_count 为 72", health.pitfall_count === 72);
 check("healthz method_count 为 16", health.method_count === 16);
-check("healthz version 为 0.7.0", health.version === "0.7.0");
+check("healthz version 为 0.8.0", health.version === "0.8.0");
 
 res = await post({
   jsonrpc: "2.0", id: 1, method: "initialize",
