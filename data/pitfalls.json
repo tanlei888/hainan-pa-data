@@ -339,9 +339,9 @@
         "social-security",
         "business-env"
       ],
-      "detail": "国内几大微观调查的抽样省份不同，海南常常被排除。已核到的覆盖情况：CSS 覆盖 31 个省级行政区（含海南）；CGSS 2023 年电话调查覆盖 31 个省份（含海南）；CHFS 2011 基线覆盖 25 个省市区、未含海南，2013 年起覆盖 29 个省市区（含海南）；CFPS 基线覆盖 25 个省，明确不含海南（也不含新疆、西藏、青海、内蒙古、宁夏）；CHARLS 覆盖 28 个省，不含海南（也不含西藏、宁夏）；CLDS 2016 年调查明确「除港澳台、西藏、海南外」；CHNS 官方 Study Population 页面列 15 个省份，不含海南。本轮新增的四个调查（CMDS、CEPS、CHIP、CLHLS）都没有公开给出省份名单，是否覆盖海南未核到，详见 four-surveys-hainan-unverified。",
+      "detail": "国内几大微观调查的抽样省份不同，海南常常被排除。已核到的覆盖情况：CSS 覆盖 31 个省级行政区（含海南）；CGSS 2023 年电话调查覆盖 31 个省份（含海南）；CHFS 2011 基线覆盖 25 个省市区、未含海南，2013 年起覆盖 29 个省市区（含海南）；CFPS 基线覆盖 25 个省，明确不含海南（也不含新疆、西藏、青海、内蒙古、宁夏）；CHARLS 覆盖 28 个省，不含海南（也不含西藏、宁夏）；CLDS 2016 年调查明确「除港澳台、西藏、海南外」；CHNS 官网 Study Population 页列 15 个省份，不含海南与河北（含海南的是中疾控侧的 CHNCS）；CHIP 七轮省份名单全部不含海南；CLHLS 海南在 23 省名单里但抽样点只在 22 省选。仍未核到的只有 CMDS 与 CEPS，详见 four-surveys-hainan-unverified。",
       "wrong_way": "看到「全国性大型调查」就假定海南在样本里，开题写完才发现该省没有样本。",
-      "right_way": "选题前先回官网或该调查的抽样说明核省份名单。CFPS、CHARLS、CLDS 不能用于海南；CGSS、CSS 可用；CHFS 只能用 2013 年及以后各轮。CHNS 与「中国健康与营养队列（CHNCS）」的关系未核到，2026 年《中华流行病学杂志》有一篇基于 CHNCS 的论文列出 17 个省份含海南，用之前必须先问项目组。另外四个本轮新增的调查（CMDS、CEPS、CHIP、CLHLS）省份名单未公开，必须主动问项目组，见 four-surveys-hainan-unverified。",
+      "right_way": "选题前先回官网或该调查的抽样说明核省份名单。CFPS、CHARLS、CLDS、CHIP 不能用于海南；CGSS、CSS 可用；CHFS 只能用 2013 年及以后各轮；CHNS 与 CHNCS 是两套覆盖口径，详见 chns-chncs-two-calibers；CLHLS 海南在名单但无抽样点，详见 clhls-hainan-in-list-no-sampling；CMDS 与 CEPS 省份名单未公开，必须主动问项目组，见 four-surveys-hainan-unverified。",
       "evidence_url": "http://www.shehui.pku.edu.cn/upload/editor/file/20240219/20240219142011_2848.pdf",
       "verified": "2026-12-26"
     },
@@ -553,14 +553,14 @@
     },
     {
       "id": "four-surveys-hainan-unverified",
-      "title": "CMDS、CEPS、CHIP、CLHLS 是否覆盖海南都没核到，必须先问项目组",
+      "title": "CMDS、CEPS 是否覆盖海南仍未核到，必须先问项目组",
       "severity": "high",
       "topics": [
         "social-security"
       ],
-      "detail": "本目录 v0.4 已核实的六大调查（CGSS、CFPS、CHARLS、CSS、CLDS、CHNS、CHFS）海南覆盖情况是明确的。但本轮新增的四个调查都没有公开给出省份名单：CMDS 官方口径是「31 个省（区、市）+ 新疆生产建设兵团」，从口径推断含海南但未实证，且抽样是「流动人口较集中的流入地」不是等概率；CEPS 只说「全国随机抽取 28 个县级单位」未给省份名单；CHIP 未见省份名单；CLHLS 记载为「23 个省市自治区」（1998–2018）与「27 个省市自治区」（2021），另有论文称 22 个省、85% 老年人口，三处口径不一致且均未给名单。",
+      "detail": "本目录已核实的调查里，CHIP 七轮全部不含海南、CLHLS 海南在 23 省名单但无抽样点、CHNS 官网 15 省不含海南（含海南的是中疾控侧的 CHNCS）。仍未核到的只剩两个：CMDS 官方口径是「31 个省（区、市）+ 新疆生产建设兵团」，从口径推断含海南但未实证，且抽样是「流动人口较集中的流入地」不是等概率；CEPS 只公开了抽样框结构（全国 2870 县抽 15 个、上海 18 县抽 3 个、全国 107 个流动人口大县抽 10 个），28 个入样县的具体省份名单始终未公开。",
       "wrong_way": "看到「全国性调查」「覆盖全国」这类表述就假定海南在样本里，选题定了才去核。",
-      "right_way": "这四个都要在选题前主动问项目组或数据平台管理员，问三个具体问题：海南是否在样本内、海南的样本量大概多少、公开数据里的省份标识到什么粒度。CMDS 的申请流程要经研究者所在机构批准并签数据使用协议，CEPS 的省级以下地理信息属限制性数据，CLHLS 要在北大开放研究数据平台申请加入用户组，三个的周期都不可控。",
+      "right_way": "这两个都要在选题前主动问项目组或数据平台管理员，问三个具体问题：海南是否在样本内、海南的样本量大概多少、公开数据里的省份标识到什么粒度。CMDS 的申请流程要经研究者所在机构批准并签数据使用协议，CEPS 的省级以下地理信息属限制性数据，两条路的周期都不可控。",
       "evidence_url": "https://www.chinaldrk.org.cn/wjw/#/home",
       "verified": "2026-12-26"
     },
@@ -646,6 +646,279 @@
       "wrong_way": "把首页实时 AQI 表当成 19 市县面板直接抄；或者以为环境质量数据有现成的 Excel 可以直接读。",
       "right_way": "第一，做 19 市县月度面板要自己从月报 PDF 里抄数或写解析脚本，采集成本要算进可行性（月报按期编号，如 2026 年第 111 期、第 114 期）。第二，首页实时表只有 13 个市县，不能当全样本用。第三，月报里的「达到或好于Ⅲ类水质比例」分母是当年监测的断面数，各市县断面数量不同（如文昌 8 个、琼海 9 个），比例不能直接横向比绝对污染量。第四，断面是固定监测网络，跨年可能新增或撤销，做时间序列要处理口径变化。",
       "evidence_url": "http://hnsthb.hainan.gov.cn/hjzl/hjzlxx/index_mo.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-ybj-insured-two-numbers",
+      "title": "海南基本医保参保人数同一年度有两个官方数字",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "2025 年度基本医保参保人数有两个官方数字：海南省医保局 2026-10-08 发布的《2025 年海南省医疗保障事业发展统计报告》写 963.92 万人；新华网 2026-02-05 报道的 2026 年全省医保工作会议写 963.87 万人。两者相差 0.05 万人（500 人），但来源性质不同——前者是年度统计报告，后者是工作会议通报。",
+      "wrong_way": "直接抄新闻稿或工作会议通报里的参保人数当作年度数据。",
+      "right_way": "以省医保局「统计信息」栏目的年度统计报告为准；如只能引用会议通报，必须注明会议日期与报告日期，并说明两版差异。",
+      "evidence_url": "https://ybj.hainan.gov.cn/xxgk/tjxx/202610/t20261008_4158081.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-tekun-standard-two-numbers",
+      "title": "海南特困人员基本生活保障标准有两个官方数字（1100 元 vs 1110 元）",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "2026-12-15「海南自贸港政策解读」系列第七十五场（《海南省「十五五」民政事业发展规划》专场）写特困人员标准 1100 元每月；2025-12-22「高标准建设海南自由贸易港」系列第四场（民政事业「十四五」成效专场）写特困人员基本生活保障标准 1110 元每月。两者都是省级新闻发布会口径。",
+      "wrong_way": "挑一个顺手的数字写进论文，不注明时点。",
+      "right_way": "回到省民政厅或省政府的原始发布会实录，确认每个数字对应的时点与规划期；做时间序列时把 1110 元（十四五成效）与 1100 元（十五五规划）分属两个规划期处理。",
+      "evidence_url": "https://www.hainan.gov.cn/hainan/szdf/202612/be4897c05c49462cb048d602d06e0a87.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-unemployment-scope-change",
+      "title": "海南失业保险参保人数标注了「统计口径调整」，不能直接做时间序列",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "海南省人社厅《2025 年度海南省人力资源和社会保障事业发展统计公报》原文写「年末全省参加失业保险人数 252.98 万人（统计口径调整），比上年末增加 27.91 万人」。公报自己在数字后标注了口径调整，但同比增量 27.91 万人没有拆分口径调整与真实扩面。",
+      "wrong_way": "把 27.91 万人的同比增量当作失业保险参保扩面的政策效果。",
+      "right_way": "引用时必须保留「统计口径调整」的标注；做时间序列前先向省人社厅确认口径调整的具体内容与调整时点，或改用与口径无关的指标（如基金收支）做趋势分析。",
+      "evidence_url": "https://hrss.hainan.gov.cn/hrss/0900/202608/70c1fa7315c04e71bbb1f991287055d2.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "ggzy-six-month-window",
+      "title": "全国公共资源交易平台「交易公开」栏目只有近 6 个月，历史数据在另一个入口",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "全国公共资源交易平台 2025-08-14 答复研究者提问时明确：网站「交易公开」栏目提供 31 个省（自治区、直辖市）和新疆兵团近 6 个月的中标（成交）信息查询；网站的数据服务栏目（datacs.ggzy.gov.cn）和「全国公共资源交易」微信号提供 2019 年至今的中标（成交）信息查询。",
+      "wrong_way": "从「交易公开」栏目抓数据，误以为拿到了完整历史，做出来的时间序列只有半年。",
+      "right_way": "走数据服务栏目或微信服务号取 2019 年至今的完整历史；抓取前先确认自己用的是哪个入口，并在论文里写明数据获取入口与抓取日期。",
+      "evidence_url": "https://www.ggzy.gov.cn/SIC/web/opinionDetails.po?id=a9aa7c2b-9120-4c1d-8dbc-f6da40ea09e3",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "flk-not-standard-text",
+      "title": "国家法律法规数据库的电子文本不是标准文本，引用必须回到标准文本",
+      "severity": "high",
+      "topics": [
+        "policy-text"
+      ],
+      "detail": "中国政法大学图书馆的数据库说明明确写：「国家法律法规数据库提供的电子文本与法律规定的标准文本不一致，使用时请引用标准文本。」该库由全国人大常委会办公厅维护，提供 WPS 与 PDF 两种格式（PDF 为刊载法律法规文件的国家机关公报版本），面向公众免费开放。",
+      "wrong_way": "用数据库的电子文本做法规文本量化，然后把量化结果当作对「法律规定」的描述来引用。",
+      "right_way": "文本量化可以用电子文本（要写明用的是 WPS 还是 PDF 版本、提取日期），但法规条文的引用与结论必须回到标准文本；论文里要写明这一区分。",
+      "evidence_url": "http://library.cupl.edu.cn/info/1022/6933.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "creditchina-publicity-period",
+      "title": "信用中国的行政处罚信息有公示期，到期自动消失——「查不到」不等于「没处罚」",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "《失信行为纠正后的信用信息修复管理办法（试行）》第十五条：以简易程序作出的对法人和非法人组织的行政处罚信息，信用平台网站不进行归集和公示；以普通程序作出的应当归集和公示，但被处以警告、通报批评的不予公示；其他行政处罚信息最短公示期三个月、最长公示期三年，其中涉及食品、药品、特种设备、安全生产、消防领域的最短公示期一年；最长公示期届满后相关信息自动停止公示。公示期限起点以行政处罚作出时间为准。第十六条还规定行政复议或行政诉讼期间原则上不暂停公示。",
+      "wrong_way": "把「公示系统里查不到某企业的处罚记录」当作「该企业没有被处罚过」。",
+      "right_way": "承认公示数据系统性低估执法总量（简易程序、警告与通报批评都不公示）；做时间序列时把公示期当作观测窗口约束，按处罚作出时间而非查询时间对齐；论文局限里必须写明这一点。",
+      "evidence_url": "https://www.creditchina.gov.cn/js/202304/P020230428379217351897.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "gsxt-annual-report-optional",
+      "title": "企业年报的财务数据是企业自愿选择是否公示的，做企业面板会有系统性缺失",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "《企业信息公示暂行条例》（2024 修订）第九条列出年报七项内容，其中第（七）项为「企业从业人数、资产总额、负债总额、对外提供保证担保、所有者权益合计、营业总收入、主营业务收入、利润总额、净利润、纳税总额信息」。条例明确「前款第一项至第六项规定的信息应当向社会公示，第七项规定的信息由企业选择是否向社会公示」，经企业同意才可查询。",
+      "wrong_way": "用公示系统的年报财务数据做企业规模或绩效面板，把缺失当成随机缺失直接剔除。",
+      "right_way": "只用前六项强制公示的内容做面板（通信地址、存续状态、投资设立与购买股权、股东认缴实缴出资、股权转让、网站与网店信息）；要用财务数据必须先说明这是自愿公示子样本、缺失不随机（规模小业绩差的企业更可能不公示），并做选择性偏误的稳健性检验。",
+      "evidence_url": "https://www.samr.gov.cn:8080/xyjgs/flfg/art/2024/art_be55c2e3a54a43e5ab12794c9dc87600.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "who-china-population-source",
+      "title": "WHO、国家统计局、国家卫健委三套中国人口口径会打架",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "WHO 中国页面（data.who.int/countries/156）的数据源明确标注人口数据用「UNDESA population division, World Population Prospects 2022，Extracted: 15 May 2024」；国家卫健委《2025 年我国卫生健康事业发展统计公报》给出 2025 年末全国人口 140489 万人、出生率 5.63‰、死亡率 8.04‰、自然增长率 -2.41‰、65 岁及以上占比 15.9%；国家统计局另有自己的人口数。三套口径在同一年度会差几百万。",
+      "wrong_way": "跨源比较时把 WHO 的率、卫健委的率、统计局的率放在一起算差异，以为发现了数据错误。",
+      "right_way": "跨国比较统一用 WHO 与 UN WPP 口径；国内分析统一用国家统计局口径；引用卫健委公报里的人口数字时必须注明它不是统计局口径。跨源比较前先确认三套口径的定义差异（常住人口与户籍人口、时点与时期）。",
+      "evidence_url": "https://data.who.int/countries/156",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "pkulaw-case-corpus-differs",
+      "title": "北大法宝的司法案例库与裁判文书网口径不同，两边不能混用",
+      "severity": "high",
+      "topics": [
+        "policy-text"
+      ],
+      "detail": "河南财经政法大学 2027 年度采购合同要求北大法宝司法案例检索系统收录我国各级法院发布的裁判案例不少于 1.6 亿篇，供应商响应为 1.7 亿篇（标注「正偏离」）。而裁判文书网上网量从 2020 年 1920 万件掉到 2023 年 511 万件，且有案件被静默移除。两者量级差三个数量级，说明法宝的案例库包含大量裁判文书网没有的来源。",
+      "wrong_way": "用法宝的案例量推断裁判文书网的覆盖度，或把两个源的案件数放在一起做趋势分析。",
+      "right_way": "明确区分两个源：裁判文书网是公开上网的子集（有静默移除问题），法宝是商业整合库（来源构成不透明）。做司法实证时写明用的是哪个源、来源构成的不确定性有多大；两个源的样本不能合并。",
+      "evidence_url": "https://luoyang.zfcg.henan.gov.cn/cmsweb35rc67w/henan/rootfiles/2026/12/11/9858ff278dfc41a481cf548b92275e60.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "cnrds-trial-data-insufficient",
+      "title": "CNRDS 的高校试用数据只有 3 年历史或截面库 20%，不够做研究",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "已核到多所高校的 CNRDS 试用通知权限表述一致：「可查看及下载各子库部分正式数据（3 年历史数据或截面类数据库 20% 左右的数据量）」。广东工业大学明确「29 个基础库含上市公司股票各类数据、财务各项指标数据、公司治理类专题数据、宏观经济数据、区域经济数据、债券等可下载完整数据内容，公司特色库及经济特色库可查看及下载部分样例数据」。试用账号通常绑定校园 IP。",
+      "wrong_way": "用试用账号下的 3 年数据跑面板，把结果当正式结论写进论文。",
+      "right_way": "试用只用于确认指标定义与字段结构、评估子库是否满足研究设计。要做正式分析必须确认学校订了完整权限；用试用数据跑出的结果只能作为预实验，不能进正文。",
+      "evidence_url": "https://library.gdut.edu.cn/info/1129/1964.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "csmar-institutional-only",
+      "title": "CSMAR 与 Wind 都只能机构订阅走图书馆 IP，个人买不到",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "两个库已核到的实际采购均为高校图书馆的单一来源采购。CSMAR：武汉大学 2026-12-14 成交 485000 元（19 大系列 270 个数据库，要求「武汉大学校内 IP 均可访问」）；西南大学 2026-07-09 成交 162000 元（67 个子库，并发数限制：无）；中国人民大学 2027 年续订 380000 元；东北财经大学 希施玛 CSMAR Solution V4.4 134000 元；山西科技学院 49980 元。Wind：安徽大学单账号 68000 元；东北财经大学 270320 元；浙江财经大学 271000 元；中央财经大学 16 个账号 572000 元；中国人民大学 2026 年续订 162.9 万元。采购理由均为「所购数据库由具有单一知识产权并单独销售的供应商提供，只能从唯一数据库供应商采购」。",
+      "wrong_way": "开题时假设能用 CSMAR，写作时才发现学校没订或只订了部分子库。",
+      "right_way": "开题前先查本校图书馆订了 CSMAR 或 Wind 的哪些子库与模块（同一库在不同学校可见范围不同，CSMAR 从 49,980 元到 485,000 元不等，Wind 按账号数计费）。两者品类大幅重叠，学校只订一家时别假设另一家能用。学校都没订就改用免费替代源（本目录的国家级与国际源），不要转向第三方数据包。",
+      "evidence_url": "https://zb.whu.edu.cn/info/1047/151511.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "moe-gross-enrollment-denominator",
+      "title": "教育部毛入学率的分母是年龄组人口估计，不是在校生总数",
+      "severity": "medium",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "《2025 年全国教育事业发展统计公报》脚注明确：学前教育毛入园率是「学前教育在园（班）幼儿数（不考虑年龄）占 3～5 岁年龄组人口数的百分比」；高中阶段毛入学率是「高中阶段在校生（不考虑年龄）占 15～17 岁年龄组人口数的百分比」；九年义务教育巩固率是「初中毕业班学生数占该年级入小学一年级时学生数的百分比」。脚注还写明「各项统计数据均未包括香港特别行政区、澳门特别行政区和台湾地区」，且「部分数据因四舍五入的原因，存在着与分项合计不等的情况」。",
+      "wrong_way": "把毛入学率当作在校生占同龄人的比例直接跨年比较，或把比率变化归因于教育供给变化。",
+      "right_way": "跨年比较毛入学率时要同时看分母（年龄组人口）的变化；比率上升可能是分母下降而非供给增加。做趋势分析时把绝对数（在校生数、招生数）与比率分开报告。",
+      "evidence_url": "https://hudong.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202607/t20260706_1442870.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "cma-tiered-access",
+      "title": "中国气象数据网是分级权限，一般用户拿不到地面站逐日观测资料",
+      "severity": "medium",
+      "topics": [
+        "emergency"
+      ],
+      "detail": "官方用户分级说明：一般用户（国内外公众）最高 1 级，数据范围是通过 GTS 交换的我国近年气象站观测报告、国际交换站历年地面与高空与辐射资料等；个人实名用户与单位实名用户最高 2 级，含中国气象局 27 号令目录清单中规定开放的基本气象观测资料（地面、高空、天气雷达、气象卫星、模式预报）；科研用户最高 3 级，含除交换站以外站的资料、一般站气候标准值、国内基本（准）站均一性订正后的气温月年值资料等。科研用户资格要求「国内从事非盈利性气象工作的个人、国内从事省部级以上非盈利性科研项目的研究人员」。",
+      "wrong_way": "注册账号后以为能下地面站逐日数据，采不到就转去找第三方数据包。",
+      "right_way": "开题前先确认自己需要哪一级数据、自己的身份能申请到哪一级。1 级够用就走一般用户；需要 2 级做实名注册；需要 3 级（一般站气候标准值、均一性订正序列）要确认自己符合科研用户资格。数据不在共享目录内时，官方途径是联系属地气象局申请，不是找第三方。",
+      "evidence_url": "https://data.cma.cn/site/article/id/276.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "worldpop-projection",
+      "title": "WorldPop 的 2025–2030 年是预测值不是观测值",
+      "severity": "medium",
+      "topics": [
+        "land"
+      ],
+      "detail": "WorldPop Global2 R2025A 覆盖 2015–2030 年、242 个国家、100m 与 1km 分辨率。国家总量对齐 UN World Population Prospects 2024。WorldPop 官方明确警告：各国普查数据质量存在差异、普查年份之后的预测可能不准确、冲突与灾害等突发人口变动未被纳入；建议用户谨慎解读数据，尤其是在跨时间比较小区域时。",
+      "wrong_way": "把 2025–2030 年的人口栅格当实际观测数据用，做趋势外推或政策效果评估。",
+      "right_way": "实证分析只用 2015–2024 年（截至最近一轮普查之后的年份）；2025 年以后只用于情景推演并在论文里写明是预测。跨时间比较小区域时按官方警告谨慎处理。旧 Global1（2000–2020）已归档且方法不同，不能与 Global2 接成一条序列。",
+      "evidence_url": "https://data.worldpop.org/repo/prj/Global_2015_2030/R2025A/doc/Global2_Release_Statement_R2025A_v1.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "comtrade-free-tier-cap",
+      "title": "UN Comtrade 免费版每次请求上限 100,000 条，大面板会被静默截断",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "UN Comtrade 订阅页明确：免费订阅面向个人用户，下载每次请求最多 100,000 条记录；Premium 个人版与机构版每次请求最多 250,000 条，Deliver（后台处理）最多 250 万条记录且仅限 Premium。API 方面免费版每天 500 次调用、Premium 个人版 5,000 次、机构版无限。公共 API 无需密钥即可预览（最多 500 行）。世行 WITS 同样受每次查询 100,000 条的上限约束。",
+      "wrong_way": "一次请求拉多年 × 多国 × 多 HS 编码的数据，没检查返回行数是否等于预期。",
+      "right_way": "每次请求后核对返回行数与预期（按报告国 × 伙伴国 × 商品 × 年份算），超限就分批。批量文件（bulk files）只有 Premium 有。做海南贸易研究时注意 Comtrade 没有海南这一级，中国总量只能作对照。",
+      "evidence_url": "https://comtrade.un.org/zh/subscriptions",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "asean-timor-leste-2025",
+      "title": "东帝汶是 2025 年版才纳入 ASEAN 统计覆盖的，做长面板会缺早期年份",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "《ASEAN Key Figures 2025》明确：这一版通过把东帝汶作为东盟第 11 个成员国的可得数据纳入，扩展了统计覆盖范围。ASEANstats 门户数据由成员国 NSO 通过「东盟统计指标—合并模板」（ASI-CT）提交。",
+      "wrong_way": "用 2025 年版数据做 2015–2025 的区域面板，把东帝汶早期年份的缺失当成随机缺失。",
+      "right_way": "做长时段面板时明确成员国数随时间变化（东帝汶 2025 年才纳入）；要么按年份固定成员国集合做平衡面板，要么显式说明非平衡结构。跨国可比性还受各成员国提交质量限制。",
+      "evidence_url": "https://www.aseanstats.org/publication/akf2025/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "wjp-factor9-excluded",
+      "title": "WJP 法治指数的 Factor 9（非正式司法）不计入总分和排名",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "WJP Rule of Law Index 2026 方法学文件明确：各国分数与排名由 550 余个变量构成，来自 143 个国家与法域的 215,000 余户家庭评估与 3,400 份法律实务者与专家问卷。同时「Factor 9: Informal Justice」被纳入概念框架，但为提供有意义的跨国比较而被排除在汇总分数与排名之外。2026 版基于 8 个复合因子、44 个子因子。",
+      "wrong_way": "把总分当八个维度加总，或以为非正式司法维度也进了排名。",
+      "right_way": "做子维度分析时确认用的是总分还是分项（Factor 1 至 8）；Factor 9 只能单独引用，不能与总分比较。跨年比较还要注意问卷与变量数逐年调整（2025 版 4,100 份专家问卷、2026 版 3,400 份），分数变动不能全归因于治理变化。",
+      "evidence_url": "https://worldjusticeproject.org/rule-of-law-index/downloads/Index-Methodology-2026.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "oecd-no-china",
+      "title": "OECD Government at a Glance 不含中国，做不了中国对 OECD 的完整比较",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "《Government at a Glance 2025》明确「includes data for all 38 OECD countries based on available information」。中国不是 OECD 成员国。OECD 的部分数据集力求覆盖 G20 国家（如 Pensions at a Glance 覆盖 OECD 国家并力求覆盖全部 G20 国家），但覆盖不完整且口径由 OECD 统一。",
+      "wrong_way": "计划用 Government at a Glance 做中国与 OECD 国家的治理制度比较，开题后才发现在库里找不到中国。",
+      "right_way": "中国对 OECD 的比较只能走部分覆盖 G20 的数据集（如 Pensions at a Glance），并写明覆盖不完整；制度质量的跨国比较优先用含中国的源（V-Dem、WGI、QoG、WJP、TI CPI）。用 OECD 数据做中国研究时要说明中国不在样本内。",
+      "evidence_url": "https://www.oecd-ilibrary.org/en/publications/government-at-a-glance-2025_0efd0bcd-en/full-report/structure-and-indicators_3292db94.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "resdc-daily-limit",
+      "title": "中科院 RESDC 免费注册每天只能下 3 条，做面板必须分很多天",
+      "severity": "medium",
+      "topics": [
+        "land"
+      ],
+      "detail": "资源环境科学与数据平台下载说明明确：免费注册为本网站会员就可以下载数据，注册后每天可免费下载 3 条数据；VIP 会员没有下载限制，可以下载网站上所有在线数据；不能下载的数据（没有下载链接）是收费的，需要单独联系客服获取。网站自述「目前没有专门的运行经费，所以获取数据会收一定的费用」。已核到 GDP 空间分布公里网格 2021–2024 年、NDVI 部分年份标注「仅限 Vip 会员下载」。",
+      "wrong_way": "计划一周内拉完 RESDC 的长时段栅格序列，没算过每天 3 条的额度。",
+      "right_way": "先算清需要多少条数据（年份 × 数据集 × 分辨率），再决定是分多天采集还是买 VIP。近期年份（GDP 2021–2024、NDVI 部分年份）免费额度拿不到，必须 VIP。引用时用数据集的 DOI 而非仅引网址。",
+      "evidence_url": "https://www.resdc.cn/NewsInfo.aspx?NewsID=9",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "clhls-hainan-in-list-no-sampling",
+      "title": "CLHLS 的海南在 23 省名单里，但没有抽样点",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "北大健康老龄与发展研究中心官网研究设计页列出的 23 个被调查省含海南（辽宁、吉林、黑龙江、河北、北京、天津、山西、陕西、上海、江苏、浙江、安徽、福建、江西、山东、河南、湖北、湖南、广东、广西、四川、重庆、海南），但同一页下一句写「我们在 22 个调研省份（不包括海南省）中随机选择大约一半的市/县作为调研点进行调查」。Frontiers in Public Health 2024 的论文补上了时间维度：海南是第 5、6、7 波（2008、2011、2014）才作为第 23 个省加入。2021 年第九次调查扩到 27 个省市自治区。",
+      "wrong_way": "看到 CLHLS「涵盖 23 个省」且名单里有海南，就假定海南有样本，直接把海南当作可用的省际比较单元。",
+      "right_way": "分清两件事：海南在 23 省名单里，但 1998–2005 四波的抽样点只在 22 省（不含海南）选。用 CLHLS 做海南研究前，先向 CHADS 确认海南在具体哪几波有样本、样本量多少、公开数据里的省份标识到什么粒度。",
+      "evidence_url": "https://chads.nsd.pku.edu.cn/yjxm/zglnjkyxysgztc/index.htm",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "chns-chncs-two-calibers",
+      "title": "CHNS 与 CHNCS 是两套覆盖口径，海南只在后者里",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "CHNS 英文官网 Study Population 页明确列出 15 个省市：Beijing、Chongqing、Guangxi、Guizhou、Heilongjiang、Henan、Hubei、Hunan、Jiangsu、Liaoning、Shaanxi、Shandong、Shanghai、Yunnan、Zhejiang——不含海南，也不含河北。但 2026 年两篇基于「中国健康与营养队列（CHNCS）」的论文分别列出 17 省（含海南、河北）和 16 省（含海南、不含北京）。冲突的根源不是哪一方错了，而是两个名字对应两套覆盖口径：CHNS 是北卡罗来纳大学人口研究中心侧的英文项目名，CHNCS 是中国疾控中心营养与健康所侧的队列名。",
+      "wrong_way": "看到一篇基于 CHNCS 的论文列了海南，就假定 CHNS 数据里也有海南样本，直接下载 CHNS 数据做海南分析。",
+      "right_way": "先确认你手上拿到的是哪一方的数据：北卡官网的 CHNS 数据集只有 15 省、不含海南；含海南的是中疾控侧的 CHNCS 队列。两者不能互相替用，做海南研究前必须回官网或直接问项目组确认当前省份名单。",
+      "evidence_url": "https://chns.cpc.unc.edu/about/design/study/",
       "verified": "2026-12-26"
     }
   ]

@@ -5,7 +5,7 @@
  *
  * 直接 import worker/src/index.js，在 Node 里跑：
  *   - JSON import 语法能不能被 Node 解析（wrangler 用 esbuild，语法相同）
- *   - 12 个工具逐个调，校验关键行为与 Python 版一致
+ *   - 10 个工具逐个调，校验关键行为与 Python 版一致
  *   - fetch 处理器端到端（healthz / 单条 / 批量 / 只含通知的 202 / 405 / 204 / 404 / Origin 白名单）
  *   - 逐个工具测 CPU 耗时，对照 Workers 免费版每请求 10ms 的预算
  *
@@ -43,13 +43,13 @@ function isError(result) {
 // ---------------------------------------------------------------------------
 console.log("模块导入");
 check("JSON import 语法被 Node 解析", Array.isArray(SOURCES) && SOURCES.length > 0);
-check(`数据源 ${SOURCES.length} 个`, SOURCES.length === 56);
-check(`口径坑 ${PITFALLS.length} 条`, PITFALLS.length === 46);
+check(`数据源 ${SOURCES.length} 个`, SOURCES.length === 85);
+check(`口径坑 ${PITFALLS.length} 条`, PITFALLS.length === 67);
 check(`方向 ${TOPICS.length} 个`, TOPICS.length === 6);
 check(`方法 ${METHODS.length} 个`, METHODS.length === 16);
 check(`问题类型 ${QUESTION_TYPES.length} 个`, QUESTION_TYPES.length === 7);
 check("六步排查序号连续", DIAG_STEPS.map((s) => s.step).join(",") === "1,2,3,4,5,6");
-check(`注册 ${TOOLS.length} 个工具`, TOOLS.length === 12);
+check(`注册 ${TOOLS.length} 个工具`, TOOLS.length === 10);
 check("工具数与处理器数一致", TOOLS.length === Object.keys(HANDLERS).length);
 check("每个工具都有处理器", TOOLS.every((t) => typeof HANDLERS[t.name] === "function"));
 check("每个工具都有 description", TOOLS.every((t) => typeof t.description === "string" && t.description.length > 0));
@@ -102,7 +102,7 @@ check("通知返回 null", dispatch({ jsonrpc: "2.0", method: "notifications/ini
 d = dispatch({ jsonrpc: "2.0", id: 3, method: "ping" });
 check("ping 回空对象", JSON.stringify(d.result) === "{}");
 d = dispatch({ jsonrpc: "2.0", id: 4, method: "tools/list" });
-check("tools/list 回 12 个工具", d.result.tools.length === 12);
+check("tools/list 回 10 个工具", d.result.tools.length === 10);
 d = dispatch({ jsonrpc: "2.0", id: 5, method: "resources/list" });
 check("resources/list 回空数组", Array.isArray(d.result.resources));
 d = dispatch({ jsonrpc: "2.0", id: 6, method: "prompts/list" });
@@ -183,13 +183,6 @@ check(
   isError(HANDLERS.list_pitfalls({ severity: "nonsense" })),
 );
 
-r = parse(HANDLERS.get_degree_requirements({}));
-check("get_degree_requirements 带版本警告", typeof r.warning === "string" && r.warning.length > 0);
-check("get_degree_requirements 有四条路径", r.degree_requirements.paths.length === 4);
-
-r = parse(HANDLERS.get_opening_report_rules({}));
-check("get_opening_report_rules 有五关", r.opening_report.college_standard_2026.five_gates.length === 5);
-
 r = parse(HANDLERS.list_journals({}));
 check("list_journals 有期刊", r.journals.length > 0);
 
@@ -269,11 +262,11 @@ check("GET /healthz 返回 200", res.status === 200);
 let health = await res.json();
 check("healthz status 为 ok", health.status === "ok");
 check("healthz 标注 runtime", health.runtime === "cloudflare-workers");
-check("healthz tool_count 为 12", health.tool_count === 12);
-check("healthz source_count 为 56", health.source_count === 56);
-check("healthz pitfall_count 为 46", health.pitfall_count === 46);
+check("healthz tool_count 为 10", health.tool_count === 10);
+check("healthz source_count 为 85", health.source_count === 85);
+check("healthz pitfall_count 为 67", health.pitfall_count === 67);
 check("healthz method_count 为 16", health.method_count === 16);
-check("healthz version 为 0.5.0", health.version === "0.5.0");
+check("healthz version 为 0.7.0", health.version === "0.7.0");
 
 res = await post({
   jsonrpc: "2.0", id: 1, method: "initialize",
@@ -287,7 +280,7 @@ check("响应带 CORS 头", Boolean(res.headers.get("access-control-allow-origin
 
 res = await post({ jsonrpc: "2.0", id: 2, method: "tools/list" });
 body = await res.json();
-check("POST tools/list 回 12 个工具", body.result.tools.length === 12);
+check("POST tools/list 回 10 个工具", body.result.tools.length === 10);
 
 res = await post({
   jsonrpc: "2.0", id: 3, method: "tools/call",
@@ -356,8 +349,6 @@ const CASES = [
   ["list_cities", {}],
   ["get_source", { source_id: "hainan-yearbook" }],
   ["list_pitfalls", {}],
-  ["get_degree_requirements", {}],
-  ["get_opening_report_rules", {}],
   ["list_journals", {}],
   ["assess_feasibility", { measures: "市县政务服务效能", unit_of_analysis: "city-county" }],
   ["recommend_method", { question_type: "causal-policy", unit_of_analysis: "city-county" }],

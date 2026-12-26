@@ -1,7 +1,7 @@
 /**
  * hainan-pa-data — Cloudflare Worker 版
  *
- * 和 server.py 是同一套东西、同样的 12 个工具、同一份数据，只是跑在
+ * 和 server.py 是同一套东西、同样的 10 个工具、同一份数据，只是跑在
  * Cloudflare Workers 上：常驻、免费、自带 HTTPS、不用你有服务器。
  *
  * 零运行时依赖——只用 Web 标准 API（Request / Response / JSON）。
@@ -18,13 +18,12 @@
 
 import sourcesDoc from "../../data/sources.json" with { type: "json" };
 import pitfallsDoc from "../../data/pitfalls.json" with { type: "json" };
-import requirementsDoc from "../../data/requirements.json" with { type: "json" };
 import journalsDoc from "../../data/journals.json" with { type: "json" };
 import methodsDoc from "../../data/methods.json" with { type: "json" };
 import diagnosticsDoc from "../../data/diagnostics.json" with { type: "json" };
 
 const SERVER_NAME = "hainan-pa-data";
-const SERVER_VERSION = "0.5.0";
+const SERVER_VERSION = "0.7.0";
 
 const SUPPORTED_PROTOCOLS = ["2026-07-28", "2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL = "2025-06-18";
@@ -330,22 +329,6 @@ function toolListPitfalls(args) {
     match_count: hits.length,
     pitfalls: hits,
     note: pitfallsDoc.meta?.how_to_use,
-  });
-}
-
-function toolGetDegreeRequirements() {
-  return ok({
-    warning: requirementsDoc.meta.warning,
-    program: requirementsDoc.program,
-    degree_requirements: requirementsDoc.degree_requirements,
-    needs_confirmation: requirementsDoc.needs_confirmation ?? [],
-  });
-}
-
-function toolGetOpeningReportRules() {
-  return ok({
-    opening_report: requirementsDoc.opening_report,
-    local_resources: requirementsDoc.local_resources ?? [],
   });
 }
 
@@ -687,27 +670,15 @@ const TOOLS = [
     },
   },
   {
-    name: "get_degree_requirements",
-    description:
-      "海南大学 120400 公共管理学（学术型硕士）的学位科研成果要求：四条路径、附加条件、查新报告要求、兜底评审路径。含「版本可能已修订」的警告。",
-    inputSchema: { type: "object", properties: {} },
-  },
-  {
-    name: "get_opening_report_rules",
-    description:
-      "海南大学学位论文开题规范：规范文件与模板下载链接、选题不得随意更改的规则、学院 2026 年提出的「五关」标准，以及校内可用的研究资源。",
-    inputSchema: { type: "object", properties: {} },
-  },
-  {
     name: "list_journals",
     description:
-      "公共管理方向的 CSSCI（2025–2026）来源期刊，含本校《海南大学学报（人文社会科学版）》。附现有开源期刊 skill 的覆盖缺口与投稿体例要求。",
+      "公共管理方向的 CSSCI（2025–2026）来源期刊。附现有开源期刊 skill 的覆盖缺口与投稿体例要求。",
     inputSchema: {
       type: "object",
       properties: {
         category: {
           type: "string",
-          description: "按类别筛：政治学 / 管理学 / 高校学报。不传表示全部。",
+          description: "按类别筛：政治学 / 管理学。不传表示全部。",
         },
       },
     },
@@ -821,8 +792,6 @@ const HANDLERS = {
   list_cities: toolListCities,
   get_source: toolGetSource,
   list_pitfalls: toolListPitfalls,
-  get_degree_requirements: toolGetDegreeRequirements,
-  get_opening_report_rules: toolGetOpeningReportRules,
   list_journals: toolListJournals,
   assess_feasibility: toolAssessFeasibility,
   recommend_method: toolRecommendMethod,

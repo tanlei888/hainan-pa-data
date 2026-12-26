@@ -3,7 +3,7 @@
 """
 hainan-pa-data — MCP server (stdio, 零第三方依赖)
 
-给做海南公共管理实证研究的人用：查免费数据源、看口径坑、核学位成果要求、
+给做海南公共管理实证研究的人用：查免费数据源、看口径坑、选实证方法、
 在开题前判断数据可得性。
 
 只用 Python 标准库，不需要 pip install 任何东西。
@@ -26,7 +26,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 
 SERVER_NAME = "hainan-pa-data"
-SERVER_VERSION = "0.5.0"
+SERVER_VERSION = "0.7.0"
 
 # 客户端请求的协议版本如果在这里，就原样回给它；否则回我们的默认版本。
 SUPPORTED_PROTOCOLS = ["2026-07-28", "2025-06-18", "2025-03-26", "2024-11-05"]
@@ -358,24 +358,6 @@ def tool_list_pitfalls(args: dict) -> dict:
         "match_count": len(hits),
         "pitfalls": hits,
         "note": data("pitfalls.json")["meta"].get("how_to_use"),
-    })
-
-
-def tool_get_degree_requirements(_args: dict) -> dict:
-    doc = data("requirements.json")
-    return _ok({
-        "warning": doc["meta"]["warning"],
-        "program": doc["program"],
-        "degree_requirements": doc["degree_requirements"],
-        "needs_confirmation": doc.get("needs_confirmation", []),
-    })
-
-
-def tool_get_opening_report_rules(_args: dict) -> dict:
-    doc = data("requirements.json")
-    return _ok({
-        "opening_report": doc["opening_report"],
-        "local_resources": doc.get("local_resources", []),
     })
 
 
@@ -741,24 +723,14 @@ TOOLS = [
         },
     },
     {
-        "name": "get_degree_requirements",
-        "description": "海南大学 120400 公共管理学（学术型硕士）的学位科研成果要求：四条路径、附加条件、查新报告要求、兜底评审路径。含「版本可能已修订」的警告。",
-        "inputSchema": {"type": "object", "properties": {}},
-    },
-    {
-        "name": "get_opening_report_rules",
-        "description": "海南大学学位论文开题规范：规范文件与模板下载链接、选题不得随意更改的规则、学院 2026 年提出的「五关」标准，以及校内可用的研究资源。",
-        "inputSchema": {"type": "object", "properties": {}},
-    },
-    {
         "name": "list_journals",
-        "description": "公共管理方向的 CSSCI（2025–2026）来源期刊，含本校《海南大学学报（人文社会科学版）》。附现有开源期刊 skill 的覆盖缺口与投稿体例要求。",
+        "description": "公共管理方向的 CSSCI（2025–2026）来源期刊。附现有开源期刊 skill 的覆盖缺口与投稿体例要求。",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "category": {
                     "type": "string",
-                    "description": "按类别筛：政治学 / 管理学 / 高校学报。不传表示全部。",
+                    "description": "按类别筛：政治学 / 管理学。不传表示全部。",
                 }
             },
         },
@@ -862,8 +834,6 @@ HANDLERS = {
     "list_cities": tool_list_cities,
     "get_source": tool_get_source,
     "list_pitfalls": tool_list_pitfalls,
-    "get_degree_requirements": tool_get_degree_requirements,
-    "get_opening_report_rules": tool_get_opening_report_rules,
     "list_journals": tool_list_journals,
     "assess_feasibility": tool_assess_feasibility,
     "recommend_method": tool_recommend_method,
@@ -1278,7 +1248,7 @@ def selftest() -> int:
         ok = ok and cond
 
     print("数据文件")
-    for name in ("sources.json", "pitfalls.json", "requirements.json",
+    for name in ("sources.json", "pitfalls.json",
                  "journals.json", "methods.json", "diagnostics.json"):
         try:
             data(name)

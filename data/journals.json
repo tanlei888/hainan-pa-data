@@ -13,14 +13,6 @@
   },
   "journals": [
     {
-      "name": "海南大学学报（人文社会科学版）",
-      "category": "高校学报",
-      "in_cssci": true,
-      "why_it_matters": "本校学报就是 CSSCI 来源期刊。对本校学生是路径 B/C 的现实选择，也常是路径 A 的起点。",
-      "evidence_url": "https://rwskc.zust.edu.cn/__local/3/CB/3F/ADA3D8675FEDE867F8F7B11E39E_8198B043_2A396.pdf",
-      "verified": "2026-12-26"
-    },
-    {
       "name": "公共行政评论",
       "category": "政治学",
       "in_cssci": true,

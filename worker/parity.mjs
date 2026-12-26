@@ -7,7 +7,7 @@
  * worker/src/index.js（Cloudflare Worker）。数据文件是共用的，
  * 但筛选、排序、匹配、打分、报错文案都在各自的代码里，
  * 改了一边忘了另一边就会漂移。这个脚本对同一组输入分别调两边的
- * 12 个工具，逐字比较输出（含错误信息），不一致就以非零码退出。
+ * 10 个工具，逐字比较输出（含错误信息），不一致就以非零码退出。
  *
  * 需要本机有 Python 3.9+。不在 PATH 里就用环境变量指：
  *   $env:PYTHON = "C:/path/to/python.exe"; node worker/parity.mjs
@@ -23,7 +23,7 @@ import { HANDLERS as JS } from "./src/index.js";
 const PY = process.env.PYTHON || "python";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-/** 覆盖 12 个工具的正常路径、筛选组合和各类报错。 */
+/** 覆盖 10 个工具的正常路径、筛选组合和各类报错。 */
 const CASES = [
   ["list_topics", {}],
   ["find_data_sources", { topic: "policy-text" }],
@@ -56,8 +56,6 @@ const CASES = [
   ["list_pitfalls", { keyword: "12345 满意率" }],
   ["list_pitfalls", { keyword: "海南 覆盖" }],
   ["list_pitfalls", { severity: "nonsense" }],
-  ["get_degree_requirements", {}],
-  ["get_opening_report_rules", {}],
   ["list_journals", {}],
   ["list_journals", { category: "政治学" }],
   ["assess_feasibility", { measures: "政策工具强度", unit_of_analysis: "individual" }],
