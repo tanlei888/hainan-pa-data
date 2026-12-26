@@ -1351,6 +1351,359 @@
       "right_way": "跨国比较时先确认对方用的是完整问卷还是简版问卷，中国这一轮单列说明；中国境内只有全国口径，做不了分省。需要中国分省金融数据另找来源",
       "evidence_url": "https://microdata.worldbank.org/index.php/catalog/7884",
       "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-data-mart-sells-products-not-raw-data",
+      "title": "数据产品超市卖的是加工后的产品，原始公共数据不得直接进入市场",
+      "severity": "high",
+      "topics": [
+        "policy-text",
+        "business-env"
+      ],
+      "detail": "海南省数据产品超市（www.datadex.cn）是公共数据资源授权运营的落地平台，海南省大数据发展中心作为省政府确定的实施机构「依托已建立的数据产品超市平台开展公共数据资源授权运营活动」。但平台上架的是**数据产品**：官方交易板块写明数据市场「主要包括数据包资产、API 接口以及加工提炼后的增值数据」，产品按类型分数据集、数据 API、数据报告、数据模型、数据服务五种。而《海南省促进公共数据资源开发利用办法》第二十一条要求「严格管控未依法依规公开的原始数据资源直接进入市场」。所以研究者能买到的是加工后的结果，拿不到原始微观数据。平台提供的开发能力（快速建模、联邦学习、线上测试、安全运行环境）也印证这一点——数据在平台的封闭环境里算，出来的是模型或预测结果。",
+      "wrong_way": "把数据产品超市当成「花钱就能买到海南原始数据」的地方，在开题阶段假设某个微观数据集一定买得到",
+      "right_way": "先分清要的是原始数据还是加工结果。原始公共数据走共享（负面清单）或开放（正面清单）两条路，授权运营只给加工后的产品与服务。评估可得性时把「买得到产品」和「拿得到原始数据」当成两件事",
+      "evidence_url": "https://dsj.hainan.gov.cn/sjzy/sjcpcs/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-data-mart-pricing-not-settled",
+      "title": "数据产品超市的省级定价与收益分配机制尚未建立，规模数字逐次漂移",
+      "severity": "medium",
+      "topics": [
+        "policy-text",
+        "business-env"
+      ],
+      "detail": "平台交易板块提供了四种定价服务——资源型定价法、调用型定价法、多方议价法、贡献度型定价法——但海南省大数据发展中心 2026-11 的专家观点文章写明「目前正按『补偿成本、合理盈利』原则**积极研究探索**定价与收益分配机制」，也就是说省级层面的定价规则还没定。平台规模数字在不同场合口径不一且在漂移：2025-12 国新办发布会说上架数据产品超 2600 款、入驻企业 2100 余家、落地分平台 8 个省；2026-11 专家观点说汇聚数据资源超 2000 亿条、对接 209 家企业、接入社会数据目录超 3700 个、上架产品 2800 多个、入驻企业 2500 家、落地分平台 9 个省；2026-12-11 发布会说引入 2500 余家企业、汇聚超 2000 亿条、上架 2800 余个数据产品。另外主域名 www.datadex.cn 有 WAF 且需注册登录，公开可核的只有 dsj.hainan.gov.cn 的业务板块说明页。",
+      "wrong_way": "把某一次发布会上的平台规模数字当成稳定事实引用；或者把业务板块说明页当成平台数据接口",
+      "right_way": "引用规模必须注明取自哪次发布、哪一天，并说明数字在漂移。判断平台能力时以业务板块说明页的制度性描述为准，不要指望从公开页面拿到产品清单或价格",
+      "evidence_url": "https://dsj.hainan.gov.cn/2023gbztzl/rmzt/dsjhnsdzzwlt/zjgd/202611/t20261126_4185671.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-monthly-table-numbers-shift",
+      "title": "海南统计月报的表号每月都在漂移，不能按表号引用",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "《海南统计月报》的表号不是固定的。2026 年 11 月期（总第 428 期）区域经济是第 27—37 表（11 张分市县表）；2026 年 10 月期（总第 427 期）区域经济变成第 28—38 表；2026 年 9 月期（总第 426 期）区域经济是第 35—48 表（14 张，多出分市县生产总值、分市县生产总值增长速度、分市县社会消费品零售总额）；2026 年 8 月期（总第 425 期）区域经济又是第 27—37 表。全册表数也在变：2026 年 9 月期共 49 张表，2026 年 8/10/11 月期各 38 张。所以「第 34 表」在不同期指的不是同一张表。",
+      "wrong_way": "在论文里写「数据取自《海南统计月报》2026 年第 11 期第 34 表」这类按表号的引用；或者写脚本按表号定位表格",
+      "right_way": "引用写「期号 + 表名」，例如「《海南统计月报》2026 年 11 月期（总第 428 期）分市县服务进出口总额表」。做批量解析时按表名匹配而不是按表号定位，并先核当期目录",
+      "evidence_url": "https://stats.hainan.gov.cn/tjj/tjsu/jdsj/2026/202612/P020261223372042549140.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-monthly-some-tables-lag-one-month",
+      "title": "海南统计月报里部分表滞后一个月，且部分指标只有增速没有绝对数",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "《海南统计月报》同一期里各表的统计期并不一致。2026 年 11 月期（总第 428 期）里，「工业企业经济效益指标」和「分行业工业企业经济效益指标」给的是 **1-10 月**数据（表头写「1-10月 | 上年同期 | 比上年同期增减(%)」），「邮政业务情况」给的也是 **10 月 / 1-10 月**；而「全省主要经济指标」「货物进出口总额」等给的是 11 月 / 1-11 月。另外「全省主要经济指标」表里「规模以上工业增加值」的本月与累计绝对数都是「-」，只给增速；「固定资产投资总额」同样只有增速没有绝对数。",
+      "wrong_way": "假设同一期月报里所有表都是同一个统计期；或者想用「全省主要经济指标」表拿规模以上工业增加值或固定资产投资的绝对水平",
+      "right_way": "抄数前逐表核表头的统计期，滞后一个月的表要单独标注。做面板时把「工业企业经济效益」的时间标签按 1-10 月而不是 11 月处理。绝对数缺失的指标只能拿增速，要绝对水平得回年鉴或公报",
+      "evidence_url": "https://stats.hainan.gov.cn/tjj/tjsu/jdsj/2026/202612/P020261223372042549140.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-monthly-retail-growth-is-same-caliber",
+      "title": "海南统计月报的社零同比标注「同口径对比」，不能与上年绝对数直接相除",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "《海南统计月报》「社会消费品零售总额」表的表头写的是「比上年同期增减（**同口径对比**）」。2026 年 1-11 月全省社零 2221.33 亿元、同比 -9.1%（同口径），其中城镇 1768.82 亿元 -9.3%、乡村 452.51 亿元 -8.4%。「同口径」意味着基期数经过调整（典型做法是剔除新增与退出的限额以上单位），所以用上年公布的绝对数直接相除得到的增速与表里的增速不一致。同一张表的注还写明限上企业标准：批发业年主营收入 2000 万元以上、零售业年主营收入 500 万元以上、住宿餐饮企业年主营收入 200 万元以上。",
+      "wrong_way": "用「本年绝对数 ÷ 上年绝对数 − 1」复算社零增速，发现与公布增速对不上就认为数据有误；或者把限上标准当成全省口径",
+      "right_way": "社零同比直接用表里给的同口径增速，不要自己用绝对数复算。要绝对水平序列就用绝对数，要增速就用公布增速，两者在同一张表里不能混算。限上与全口径是两套，注明用的是哪个",
+      "evidence_url": "https://stats.hainan.gov.cn/tjj/tjsu/jdsj/2026/202612/P020261223372042549140.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-customs-region-sum-not-total",
+      "title": "海南进出口表按地区分的合计数不等于总计数（中东非洲国家重叠）",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "《海南统计月报》「货物进出口总额」表的注第 2 条写明：「中东和非洲有部分国家重叠，所以按地区分合计数不等于进口或出口的总计数。」2026 年 1-11 月货物进口总额 1852.86 亿元，其中按地区分列的中国香港 29.59 亿元、日本 63.88 亿元、新加坡 5.30 亿元、美国 80.80 亿元、欧盟 202.36 亿元、东盟 243.77 亿元、中东 163.92 亿元、非洲 193.71 亿元——这八项相加远小于总计数，因为表里只列了主要地区，不是全部分区。",
+      "wrong_way": "把按地区分列的各项相加去校验进出口总额，或者用「总额 − 已列地区」倒推未列地区的值",
+      "right_way": "按地区分列只是主要地区抽样展示，不是完整分解，不能做加总校验也不能倒推。要总量就用总计数行，要结构分析就明确说明只覆盖表里列出的地区",
+      "evidence_url": "https://stats.hainan.gov.cn/tjj/tjsu/jdsj/2026/202612/P020261223372042549140.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-customs-eu-uk-break-2024-05",
+      "title": "海南进出口表的欧盟口径 2024 年 5 月起不含英国",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "《海南统计月报》「货物进出口总额」表的注写明：2024 年 5 月份以前，本表中欧盟的数据中包含英国，从 2024 年 5 月份开始，欧盟的数据中将不再包含英国。这是一条硬断点——2024 年 5 月前后的欧盟序列不可直接连成一条时间序列。同一张表的注第 1 条还写明「本表数据由**海口海关**提供」，所以这张表是海关口径而非统计局口径。",
+      "wrong_way": "把 2024 年 5 月前后的欧盟进出口额连成一条序列做趋势或回归",
+      "right_way": "欧盟序列在 2024 年 5 月处设断点，或者只取 2024 年 5 月之后的数据。同时注明该表是海口海关提供的数据，与统计局口径的货物进出口总额要区分",
+      "evidence_url": "https://stats.hainan.gov.cn/tjj/tjsu/jdsj/2026/202612/P020261223372042549140.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-customs-border-trade-dutyfree-dropped-2025-10",
+      "title": "2025 年 10 月起海南进出口表不再提供「边境小额贸易」和「免税品」指标",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "《海南统计月报》「货物进出口总额」表的注写明：按照海关工作要求，从 **2025 年 10 月份起**，统计月报数据将不再提供「边境小额贸易」和「免税品」两个指标数据。这是海关按工作要求主动停止提供，不是数据缺失。所以 2025 年 10 月之后这两个指标在月报里查不到，做「按贸易方式分」的结构分析时要注意口径在这时收窄了。同一张表 2026 年 1-11 月按方式分只列了一般贸易、加工贸易、保税物流三项。",
+      "wrong_way": "在 2025 年 10 月之后继续找「边境小额贸易」和「免税品」的数据，找不到就当成统计口径调整或数据缺失",
+      "right_way": "把 2025 年 10 月作为这两个指标的终止点，结构分析的时间序列要么截到 2025 年 9 月，要么说明 2025 年 10 月后口径已不含这两项。按贸易方式分的结构分析要注明只覆盖表里列出的方式",
+      "evidence_url": "https://stats.hainan.gov.cn/tjj/tjsu/jdsj/2026/202612/P020261223372042549140.pdf",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-monthly-water-quality-series-dropped",
+      "title": "城镇内河（湖）水质达标率自 2026 年起生态环境部门不再提供",
+      "severity": "low",
+      "topics": [
+        "land"
+      ],
+      "detail": "《海南统计月报》2026 年 8 月期的注写明：城镇内河（湖）水质达标率指标数据**自今年起，生态环境部门不再提供**。这是部门停止报送导致的序列终止，不是数据缺失。同一期「全省生态环境质量状况」表里仍在提供的是环境空气质量优良率和地级城市饮用水源地水质达标率。",
+      "wrong_way": "在 2026 年之后继续用月报追城镇内河（湖）水质达标率，找不到就当成统计口径调整",
+      "right_way": "把 2026 年作为该指标的终止点。要延续水环境序列就改用省生态环境厅的月报或年鉴，并说明换了来源口径。环境空气质量优良率和地级城市饮用水源地水质达标率在月报里仍可得",
+      "evidence_url": "https://stats.hainan.gov.cn/tjj/tjsu/jdsj/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-amr-penalty-decisions-barely-public",
+      "title": "省市场监管局行政处罚决定书 2025 年全年只公开 26 份，公开率 100% 是另一个口径",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "海南省市场监督管理局 2025 年政府信息公开工作年度报告的「主动公开政府信息情况」表里，行政处罚的**本年处理决定数量是 26**（同表行政许可 1227 含备案、行政强制 12）。同一系统的法治政府建设年度报告写的是「2025 年依法公开行政处罚决定书 **26 份**，做到**应当依法公开的执法信息公开率 100%**」——分母是「应当依法公开的执法信息」，不是全部处罚决定书。而同一年仅校园、农村及肉制品专项整治就查办案件 1381 起、药品领域查办 306 起，「十四五」五年查办民生领域案件 6.2 万宗。所以 26 份公开对应的是上千件案件里极小的一部分。",
+      "wrong_way": "用省市场监管局官网公开的行政处罚决定书构造海南市场监管处罚数据集，或者把「公开率 100%」理解成处罚决定书全部公开",
+      "right_way": "行政处罚决定书的公开范围由「应当依法公开」这一标准限定，公开量与实际案件量差两个数量级，不能当数据集用。要处罚数据得走依申请公开或市县级市场监管局的公示栏目，并预期成功率不高（2025 年 41 件依申请公开办结里予以公开 22 件、无法提供 8 件）",
+      "evidence_url": "https://amr.hainan.gov.cn/zw/xxgknb/202601/t20260129_4019728.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-amr-sampling-pass-rates-are-two-systems",
+      "title": "食品安全评价性抽检与「两品一械」抽检是两套体系，合格率数值相同不代表口径相同",
+      "severity": "medium",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "《海南省「十五五」市场监管高质量发展规划》给的「十四五」成效里有三个合格率：食品安全**评价性抽检**合格率稳定在 98.5% 以上、「两品一械」（药品、医疗器械、化妆品）抽检合格率达 98.5% 以上、制造业产品质量**统计调查**合格率达 97%。三个数字里有两个恰好都是 98.5%，但它们来自三套不同的抽检体系——评价性抽检、监管抽检、质量统计调查——抽样框、判定标准和覆盖范围都不同。同一份法治政府建设年度报告里另给了一个数字：2025 年药品安全抽检合格率**超 99.5%**，与规划里的 98.5% 又不同，因为年份与统计范围不同。",
+      "wrong_way": "把规划里的 98.5% 和年度报告里的 99.5% 放在一起说「药品抽检合格率从 98.5% 提高到 99.5%」；或者把食品安全与「两品一械」的合格率混成一条序列",
+      "right_way": "三个合格率分属三套抽检体系，引用时写清是哪一套（评价性抽检 / 监管抽检 / 质量统计调查）、哪一年、覆盖什么范围。不同年份不同来源的合格率不能直接连成趋势",
+      "evidence_url": "https://amr.hainan.gov.cn/zw/ghjh/202606/t20260630_4101870.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-edu-per-student-denominator-unstated",
+      "title": "海南教育经费公告的高校三项生均指标同时暴涨 28%–47%，公告未说明分母口径",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "琼教财〔2026〕59 号《关于 2025 年海南省教育经费执行情况统计公告》给的三套生均指标里，普通高等学校同时暴涨：生均一般公共预算教育经费 51822.68 元（**+28.47%**）、生均一般公共预算教育事业费支出 44507.70 元（**+33.96%**）、生均一般公共预算公用经费支出 27269.56 元（**+47.20%**）；而同一份公告里普通初中生均教育经费 -3.85%、普通高中 -6.09%、初中公用经费 -12.22%、高中公用经费 -14.73%。三项涨幅差异大是因为分子口径不同（教育经费含基建经费和教育费附加 / 教育事业费支出 / 公用经费支出），但公告正文对分母只写「按在校学生人数平均」，**没有说明用的是哪套在校生数**。三项指标分母相同则涨幅差异只反映分子结构变化；若分母口径在某年变过，涨幅就不可比。",
+      "wrong_way": "看到高校生均经费暴涨 28%–47% 就推断海南高等教育投入大幅增加；或者用统计公报的「普通高等学校在校学生 34.86 万人」去反推教育经费绝对额",
+      "right_way": "先确认分母口径：教育经费公告的「在校学生人数」与统计公报的在校生数未必同一口径，反推前必须核。做时间序列时把三项指标分开看涨幅，并注意公告附件《2025 年海南省教育经费执行情况统计表》里才有分学段明细",
+      "evidence_url": "http://edu.hainan.gov.cn/edu/0400/202612/b5e0950748804e7a9d7ccd6a44936461.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-foi-no-processing-no-aggregation",
+      "title": "依申请公开不负责加工统计，只能申请现成的信息",
+      "severity": "high",
+      "topics": [
+        "policy-text"
+      ],
+      "detail": "海南省教育厅政府信息公开指南写明：「本机关依申请提供信息时，**根据掌握该信息的实际状态进行提供，不对信息进行加工、统计、研究、分析或者其他处理**。本机关将分批、逐步整理依申请公开的信息目录，并向社会公布。属于该目录内的信息，公民、法人和其他组织向本机关申请获取的，除特殊情况外，本机关将予以提供。该目录以外的信息，公民、法人和其他组织向本机关申请获取的，本机关将依法处理。」时限是 20 个工作日内书面答复，延长最长不超过 20 个工作日，涉及第三方权益征求意见的时间不计入；内容不明确的 7 个工作日内一次性告知补正。海南省市场监督管理局的指南写的是同一套规则。",
+      "wrong_way": "在开题阶段把依申请公开当成「需要什么数据都能申请到」的兜底路径，申请「某指标 2015—2025 年分市县汇总」这类需要加工的统计",
+      "right_way": "依申请公开只能申请机关已经掌握的现成信息，不能要求机关替你做汇总或计算。申请前先看该机关的依申请公开信息目录，在目录内的成功率高。申请要写清具体文件名称或索引号，不要写「请提供某指标的历年数据」这种需要加工的表述",
+      "evidence_url": "http://edu.hainan.gov.cn/edu/0200/newxxgk_list.shtml?ddtab=true",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-foi-success-rate-is-about-half",
+      "title": "依申请公开的实际成功率约一半，且「本机关不掌握」是常见答复",
+      "severity": "medium",
+      "topics": [
+        "policy-text"
+      ],
+      "detail": "海南省市场监督管理局 2025 年政府信息公开工作年度报告给了依申请公开的完整分布：本年新收 46 件（申请人撤销 1 件、重复申请 4 件），41 件全部在规定时间内答复；办理结果是**予以公开 22 件、部分公开 3 件、不予公开 3 件（属三类内部事务信息）、无法提供 8 件（本机关不掌握相关政府信息）**。也就是 41 件办结里拿到完整信息的约 54%，另有近 20% 是「本机关不掌握」。同一年该局答复依申请公开信息 34 件（法治政府建设报告口径），主要申请事项集中在经营主体登记管理、住所托管办法、营业执照注销、行业标准、简易注销资料、特许经营等方面——都是**制度文件类**，不是统计数据类。该局自己也在年报里承认「依申请公开工作还不够细则，答复质量有待进一步提高」。",
+      "wrong_way": "把依申请公开的成功率当成接近 100%，在技术路线里把它排成主要数据来源",
+      "right_way": "按约五成成功率做预期，且优先申请制度文件类（这类成功率高）而不是统计汇总类。把依申请公开定位成补充路径，不要当主路径。同一份年报的「不予公开」与「无法提供」分布可以拿来判断哪类信息更难拿",
+      "evidence_url": "https://amr.hainan.gov.cn/zw/xxgknb/202601/t20260129_4019728.html",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-ndrc-targets-are-expected-not-forecast",
+      "title": "计划报告的目标值是预期目标不是预测值，且部分目标发布时还未定",
+      "severity": "medium",
+      "topics": [
+        "policy-text"
+      ],
+      "detail": "《海南省 2025 年国民经济和社会发展计划执行情况与 2026 年国民经济和社会发展计划草案的报告》给 2026 年主要预期目标时，每个目标都写了「主要考虑」并分客观需要、现实可能、目标衔接三层论证，同时明确「在实际工作中，要充分调动各方面积极性主动性创造性，**努力争取更好结果**」——这说明目标值既不是预测值也不是承诺值。部分目标在报告发布时**具体数值还未定**：单位地区生产总值二氧化碳排放、非化石能源占能源消费总量写作「完成经国家审核衔接后确定的目标」，市县 PM2.5 年均浓度、优良水体比例写作「完成国家下达目标并全力争取更好结果」。2026 年社零预期目标增长 6% 左右，而 2026 年 1—11 月实际是 -9.1%（同口径对比），方向相反。",
+      "wrong_way": "把计划目标当成预测值或承诺值，用「实际值 − 目标值」计算「完成率」或「政策效果」；或者把「完成经国家审核衔接后确定的目标」当成有具体数值的指标",
+      "right_way": "把计划目标定位成政策意图的宣示而不是量化预测。要衡量执行偏离，用统计公报的核算值对照目标值，并说明目标是预期值、且社零同比是同口径口径，两者不能直接相减。目标写作「完成国家下达目标」的，报告里查不到具体数值",
+      "evidence_url": "https://plan.hainan.gov.cn/sfgw/fzgh/202602/51e59ed5ff004f4db369aae9b50a371d.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-survey-vs-registered-unemployment",
+      "title": "海南用的「城镇调查失业率」与人社部门的「城镇登记失业率」不是一回事",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "海南省 2026 年计划报告把「城镇调查失业率控制在 5.5% 左右」列为主要预期目标之一。「城镇调查失业率」是**抽样调查**口径（由国家统计局海南调查总队按劳动力调查制度抽取住户调查得到），而人社部门公布的是「城镇登记失业率」——**行政记录**口径（失业人员到公共就业服务机构登记）。两者的分子分母定义、覆盖范围、时点都不同，数值不能互相替代。同一份计划报告里「城镇新增就业 17 万人左右」也是行政记录口径的就业服务数据。ILO 的统计标准也明确：行政记录（登记失业）不进任何劳动力调查相关数据库，因为与「三要素」失业定义不可比。",
+      "wrong_way": "把计划报告里的城镇调查失业率 5.5% 与人社部门公布的城镇登记失业率放在一起比较，或者用其中一个替代另一个",
+      "right_way": "两套口径分开用、分开标注：调查失业率来自劳动力抽样调查（国家统计局海南调查总队），登记失业率来自人社部门行政记录。跨地区或跨国比较时先确认用的是哪一套。做就业相关研究时把「城镇新增就业」这类行政记录数据与调查数据区分开",
+      "evidence_url": "https://plan.hainan.gov.cn/sfgw/fzgh/202602/51e59ed5ff004f4db369aae9b50a371d.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "hainan-fenguan-vs-calendar-month-trade",
+      "title": "「封关以来」累计与「1—11 月」累计是两个起算点，同一场发布会里两个数并存",
+      "severity": "high",
+      "topics": [
+        "business-env"
+      ],
+      "detail": "2026-12-17 海南自由贸易港封关一年专场新闻发布会实录里同时出现两个货物贸易数字：海口海关口径「**封关至今年 11 月进出口 3585.1 亿元，同比增长 40.53%**」（起算点 2025-12-18 封关启动）；商务厅口径「**1—11 月，全省企业货物进出口额 3435 亿元，同比增长 40.5%**」（起算点 2026-01-01）。两个数差 150.1 亿元，差额对应的是 2025 年 12 月 18 日至 12 月 31 日这段封关初期的贸易额。增速一个 40.53%、一个 40.5%，是四舍五入差异。同一份实录里还有「封关以来截至 2026 年 11 月 30 日全省新增企业、新增外资企业同比分别增长 46.4%、22.3%」这类封关起算的口径，以及「1—11 月离岸贸易收支 262.7 亿美元、增长 87.2%」这类日历月起算的口径。《海南统计月报》2026 年 11 月期的 1-11 月货物进出口总额是 3434.98 亿元，与商务厅口径一致。",
+      "wrong_way": "把「封关以来 3585.1 亿元」和「1—11 月 3435 亿元」当成同一个指标的两个估计值；或者用封关口径的累计值做月度或季度分解",
+      "right_way": "引用时写清起算点：「封关以来」是 2025-12-18 起算的累计，「1—11 月」是 2026 年日历月累计。两者不能互换也不能相减当「封关首月」以外的量。要做时间序列就用《海南统计月报》的月度数据，它与商务厅口径一致",
+      "evidence_url": "https://www.hainan.gov.cn/hainan/zxxx/202612/aa408eb1baa44e35868ce2feeb1f82c3.shtml",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "ilostat-differs-from-national-figures",
+      "title": "ILOSTAT 的数可能与各国官方公布的不同，取决于用 13th 还是 19th ICLS",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "ILOSTAT 官方说明写明：ILOSTAT data may differ from what is nationally reported；差异大小取决于该国应用国际统计标准的程度以及**应用的是哪一套标准（13th 还是 19th ICLS，即国际劳工统计大会决议）**。ILOSDG（劳动力市场相关 SDG 指标）数据库的指标说明还额外写明「Data may differ from nationally reported figures and the Global SDG Indicators Database due to differences in sources and/or reference years」。ILO 建模估计的说明写的是「harmonized to account for differences in national data and scope of coverage, collection and tabulation methodologies as well as for other country-specific factors」。",
+      "wrong_way": "把 ILOSTAT 的中国失业率与国家统计局公布的城镇调查失业率放在一起比较；或者跨国比较时没核各国用的是哪一套 ICLS 标准",
+      "right_way": "用 ILOSTAT 做跨国比较（这正是它的价值），但做中国国内比较时用国家统计局口径。引用时注明 ILOSTAT 数值是 harmonized 过的，与各国官方数不同。跨国面板前先核各国应用的 ICLS 版本，13th 与 19th 之间有序列断点",
+      "evidence_url": "https://ilostat.ilo.org/data/bulk/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "ilostat-modelled-estimates-contain-imputation",
+      "title": "ILOSTAT 的建模估计含用计量模型插补的缺失值，数值存在不等于被观测到",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "ILOSTAT 的 ILOEST（ILO modelled estimates）数据库用计量经济模型对缺失数据做插补，以得到平衡面板。ILOSDG 里的建模估计指标说明写明该序列「is part of the ILO modelled estimates and is harmonized to account for differences in national data and scope of coverage, collection and tabulation methodologies as well as for other country-specific factors」。所以一个数值在表里存在，可能来自模型插补而不是实际调查。同一份说明还指出 SDG 指标「Data may differ from nationally reported figures and the Global SDG Indicators Database due to differences in sources and/or reference years」。",
+      "wrong_way": "把 ILOEST 的建模估计当成实际观测值，报告样本量或数据来源时把它算作调查数据",
+      "right_way": "区分 ILOEST（建模估计，含插补）与 LFS（劳动力调查，实际观测）。做描述统计时优先用 LFS 库的观测值；用 ILOEST 做平衡面板时明确说明含插补值，并在稳健性检验里换成观测值重跑。csv 的 source 字段会标注数据来源类型（人口普查 / 劳动力调查 / 行政记录），据此判断",
+      "evidence_url": "https://ilostat.ilo.org/data/bulk/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "ilostat-sdmx-api-300k-record-limit",
+      "title": "ILOSTAT 的 SDMX API 单次上限 30 万条，取整表要走批量下载",
+      "severity": "medium",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "Rilostat 文档明确写：the sdmx API has limitation of maximum **300 000 records** at the same time and whole datasets usually exceeds that；「The bulk download facility is the fastest method to download whole datasets. It is also often the only way as the sdmx API has limitation of maximum 300 000 records at the same time and whole datasets usually exceeds that.」批量下载设施按 [indicator]（约 500 个数据集）和 [ref_area]（约 700 个数据集）两个目录组织，数据文件是 gz 压缩 csv，配套 [dic] 目录提供全部代码字典。Rilostat 默认把批量下载的数据集缓存到临时目录，因为「they are often rather large」。",
+      "wrong_way": "用 SDMX API 拉整张数据集，结果被截断到 30 万条还不知道；或者以为截断后的数据是完整的",
+      "right_way": "整表走批量下载设施（按 indicator 或 ref_area 目录下 gz 文件），或用 Rilostat 的 get_ilostat()（它走的就是批量下载并缓存）。用 SDMX API 时先确认返回记录数没到 30 万上限，到上限就说明被截断了。指标代码结构是主题码 + 变量码 + 分类（NOC 表示无分类）+ 单位（NB 绝对数 / RT 比率）+ 频率（A / Q / M）",
+      "evidence_url": "https://ilostat.ilo.org/data/bulk/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "ilostat-no-registered-unemployment",
+      "title": "ILOSTAT 不收录行政记录的登记失业率，与三要素失业定义不可比",
+      "severity": "medium",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "ILO 的统计标准明确：行政记录（registered unemployment，登记失业）**不被用于**任何劳动力调查相关的数据库，因为它与「三要素」失业定义（在调查参考期内没有工作、正在找工作、可以立即开始工作）不可比。ILOSTAT 的 LFS 库只收劳动力调查口径。所以中国的「城镇登记失业率」（人社部门行政记录）不在 ILOSTAT 的失业序列里，ILOSTAT 里的中国失业率是劳动力调查口径。",
+      "wrong_way": "在 ILOSTAT 里找中国的登记失业率；或者把人社部门公布的登记失业率与 ILOSTAT 的调查失业率混用",
+      "right_way": "ILOSTAT 的失业序列一律是劳动力调查口径，与行政记录的登记失业率不可比。要中国的登记失业率得去人社部门或统计年鉴。跨国比较失业时用 ILOSTAT（口径统一），国内比较用国家统计局城镇调查失业率",
+      "evidence_url": "https://ilostat.ilo.org/data/bulk/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "ilostat-sdg-0882-not-for-ranking",
+      "title": "ILOSTAT 的劳工权利合规指标不能用于国别排名，且 0 最好 10 最差",
+      "severity": "medium",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "ILOSTAT 的 SDG_0882（劳工权利合规，freedom of association and collective bargaining）指标官方明确写明「**not intended as a tool to compare compliance among ILO member States**」——因为各国报告义务不同（批准与未批准相关公约的成员义务不同）。而且这个指标的取值方向与直觉相反：**0 表示最好、10 表示最差**。",
+      "wrong_way": "拿 SDG_0882 给各国劳工权利状况排名；或者把数值当成「越高越好」",
+      "right_way": "这个指标不能用于国别比较或排名，只能做单国时间序列或描述性说明。取值方向要记住是 0 最好 10 最差。做跨国劳工权利比较改用其他来源（如 V-Dem 的劳工权利相关变量或 ITUC Global Rights Index）",
+      "evidence_url": "https://ilostat.ilo.org/data/bulk/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "ilostat-obs-status-carries-breaks",
+      "title": "ILOSTAT 的 obs_status 字段带序列断点与临时值标记，不看会踩断点",
+      "severity": "medium",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "ILOSTAT 批量下载的 csv 里有一个 `obs_status` 变量，官方定义是「The value status or flags on the values, such as **breaks in series** or **provisional values**」。同一份 csv 还有 `note_classif`（分类相关元数据与脚注）、`note_indicator`（指标元数据与脚注）、`note_source`（数据来源元数据与脚注）三个脚注字段，以及 `source` 字段标注数据来源的具体名称与类型。跳过这些字段直接用数值做时间序列，会把序列断点当成真实变化、把临时值当成终值。",
+      "wrong_way": "下载 ILOSTAT 的 csv 后只取 ref_area、indicator、time、value 四列直接跑回归",
+      "right_way": "保留 obs_status 与三个 note 字段，先筛出带 breaks in series 标记的观测做断点处理，把 provisional values 与终值分开。source 字段用来确认数据来源类型（人口普查 / 劳动力调查 / 行政记录），note_source 里有该来源的具体名称与口径说明",
+      "evidence_url": "https://ilostat.ilo.org/data/bulk/",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "uis-sdmx-api-end-of-life",
+      "title": "UIS SDMX API 已于 2020 年 6 月 23 日终止生命周期，不能再用它取数",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "UNESCO UIS 的 SDMX API **已于 2020 年 6 月 23 日达到 End-of-Life**，且不再保持最新。UIS 官方现在提供三个入口：UIS Data Browser（databrowser.uis.unesco.org/browser）、Data API、BDDS（Bulk Data Download Service，csv）。网上大量旧教程和旧脚本还在用 SDMX 端点，照抄会拿到过期数据或直接报错。",
+      "wrong_way": "照网上旧教程用 UIS SDMX 端点取数，拿到过期数据或报错后以为 UIS 没有这个指标",
+      "right_way": "改用 UIS Data Browser / Data API / BDDS。写脚本前先确认端点是当前维护的三个入口之一。引用数据时写明取自哪一次发布（UIS 2026 年起主发布在 11 月、刷新在 5 月）",
+      "evidence_url": "https://databrowser.uis.unesco.org/browser",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "uis-denominators-change-per-release",
+      "title": "UIS 指标的分母来自外部机构且每次发布换版，不能用各国官方数据复现",
+      "severity": "high",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "UIS 指标的分母由外部机构提供并随发布更换：人口数据用联合国人口司 **World Population Prospects 2024**；GDP 与购买力平价用**世界银行 2026 年 7 月估计**；汇率用**联合国统计司 2025 年 12 月**数据；一般政府支出用 **IMF 2026 年 7 月**数据。这意味着：①UIS 指标无法用各国官方数据复现；②同一指标在不同发布之间可能因为分母换版而不可比。做跨国比较时如果混用不同发布的 UIS 数据，分母口径就已经不一致了。",
+      "wrong_way": "用各国官方统计的人口或 GDP 去复算 UIS 的生均经费、入学率等指标，对不上就认为数据有误；或者把不同发布批次的 UIS 数据拼成一条序列",
+      "right_way": "UIS 指标直接用 UIS 的值，不要用官方数据复算——分母口径本来就不同。跨发布拼接前确认分母来源版本是否一致。引用时写明取自哪一次发布（2026 年 11 月发布覆盖 240 个国家和地区、6,675,378 个国家级数据点）",
+      "evidence_url": "https://databrowser.uis.unesco.org/browser",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "uis-learning-outcomes-realigned-to-mpl",
+      "title": "UIS 的学习成果指标按最低熟练水平重对齐过，跨发布不可直接比",
+      "severity": "medium",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "UIS 的 SDG 4.1.1（学习成果）来自国际与区域评估（PISA 2025、SEA-PLM 2024、PASEC 2024 等），并**统一重对齐到最低熟练水平（Minimum Proficiency Level, MPL）**。SEA-PLM 2019 与 2024 的结果是用配对比较法（Pairwise Comparison Method）把 **Band5 而非 Band6** 重对齐到 MPL 的。所以同一个国家同一年的学习成果数值，在不同发布批次里可能因为重对齐方法或所用评估轮次不同而不同。",
+      "wrong_way": "把不同发布批次的 SDG 4.1.1 数值连成时间序列做趋势分析；或者把 SEA-PLM 与 PISA 的达标率直接比较",
+      "right_way": "做学习成果趋势前先确认重对齐方法是否变更、所用评估轮次是否相同。跨评估项目（PISA / SEA-PLM / PASEC）的达标率不能直接比，因为各自的对齐基准不同。引用时写明用的是哪一次发布、哪一轮评估",
+      "evidence_url": "https://databrowser.uis.unesco.org/browser",
+      "verified": "2026-12-26"
+    },
+    {
+      "id": "uis-indicator-coverage-varies-wildly",
+      "title": "UIS 同一 SDG 目标下各国覆盖差异极大，做跨国比较前先核实际覆盖数",
+      "severity": "medium",
+      "topics": [
+        "social-security"
+      ],
+      "detail": "UIS 的 SDG 4 指标各国覆盖数差异极大：SDG 4.1.6 有 **240 个国家**有数据，SDG 4.4.2 只有 **31 个**，SDG 4.7.4 只有 **32 个**。所以同一个 SDG 目标下的不同具体指标，可用的国家样本完全不同。如果不核覆盖数就做跨国面板，会得到一个由数据可得性而非研究设计决定的国家样本。",
+      "wrong_way": "看到某个 SDG 4 指标就假设它覆盖所有国家，直接跑跨国回归",
+      "right_way": "做跨国比较前先核该指标的实际国家覆盖数，覆盖数小的（如 4.4.2 的 31 国、4.7.4 的 32 国）要在样本选择上说明。UIS 2026 年 11 月发布整体覆盖 240 个国家和地区，但这是所有指标的并集，不是单个指标的覆盖数",
+      "evidence_url": "https://databrowser.uis.unesco.org/browser",
+      "verified": "2026-12-26"
     }
   ]
 }
