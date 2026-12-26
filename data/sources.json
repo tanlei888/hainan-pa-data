@@ -4878,6 +4878,55 @@
       ],
       "evidence_url": "https://stats.hainan.gov.cn/tjj/tjzs/tjbk/",
       "verified": "2026-12-26"
+    },
+    {
+      "id": "un-egovernment-survey",
+      "scope": "international",
+      "name": "UN E-Government Survey（EGDI 电子政务发展指数与 LOSI 地方在线服务指数）",
+      "provider": "联合国经济和社会事务部公共机构和数字政府司（UN DESA DPIDG）与联合国大学电子政务运行单元（UNU-EGOV）",
+      "url": "https://publicadministration.un.org/egovkb/en-us/",
+      "entry_url": "https://publicadministration.un.org/egovkb/Data-Center",
+      "access": "公开免费，无需注册。Data Center 可按国家浏览与下载；完整数据集在各期《技术附录》第 11 节；World Bank Data360 有镜像",
+      "cost": "免费。World Bank Data360 镜像标注 CC BY 4.0",
+      "granularity": "国家级（EGDI，193 个联合国会员国）；城市级（LOSI，每国人口最多的一城，193 城）",
+      "unit_levels": [
+        "country",
+        "city-county"
+      ],
+      "time_span": "2003–2024（EGDI 每年更新；Survey 每两年出一期，2024 为第 13 期）",
+      "scale": {
+        "egdi": "**EGDI = 1/3（OSI 标准化 + TII 标准化 + HCI 标准化）**，三个维度各占三分之一：①**OSI 在线服务指数**（Online Service Index，衡量在线服务的范围与质量）；②**TII 电信基础设施指数**（Telecommunication Infrastructure Index）；③**HCI 人力资本指数**（Human Capital Index）。每个子指数本身是复合指标，可单独抽取分析。三个子指数在归一化之前先做 **Z-score 标准化**（X_new = (x − μ)/σ），目的是让三个子指数方差可比——官方明确说明：不做 Z-score 的话 EGDI 会主要由离散度最大的那个子指数决定，做了之后「等权重」才真正等于「等重要性」。",
+        "egdi_levels": "EGDI 取值 0–1，按数学定义分四档：very high 0.75–1.00（含）、high 0.50–0.7499、middle 0.25–0.4999、low 0.0–0.2499。每档再按四分位细分成四个评级类，降序为：very high 组的 VH / V3 / V2 / V1，high 组的 HV / H3 / H2 / H1，middle 组的 MH / M3 / M2 / M1，low 组的 LM / L3 / L2 / L1。2024 年 VH 评级类共 18 个国家（欧洲 10 个、亚洲 6 个、大洋洲 2 个），比上一期净增 3 个；丹麦是全球 EGDI 最高的国家。",
+        "osi_subindices": "**2022 年 OSI 公式做了 Survey 史上最大的一次改版**：引入一套标准化与归一化流程，把评估问题归入 5 个主题领域形成 5 个子指数，以便与 LOSI 对齐。权重按各主题在 OSI 评估问卷中的问题占比分配：**制度框架 IF 10%、服务提供 SP 45%、内容提供 CP 5%、技术 TEC 5%、电子参与 EPI 35%**。OSI 整体按各子指数的归一化值计算。",
+        "losi": "**LOSI（Local Online Service Index，地方在线服务指数）**由 UN DESA 与 UNU-EGOV 共同开发，评估对象是 **193 个联合国会员国各自人口最多的那一座城市的政府门户网站**——也就是每国只有一城，不是全国城市样本。2024 年调查的 193 城里 **151 城有在线门户**，比 2022 年的 146 城小幅上升。中国入选的是**上海，2024 年 LOSI 值 0.8646**，进入 very high 类别、全球前 15（与马德里、塔林并列第一的是 0.9271）。",
+        "access_points": "三个入口：①**Data Center**（`https://publicadministration.un.org/egovkb/Data-Center`）按国家浏览与下载，含历史各期与国别对比；②**各期《技术附录》第 11 节**给完整数据集，含按区域、按经济分组的拆分，以及 SIDS / LLDC / LDC 等特殊处境国家分组和 LOSI 数据集；③**World Bank Data360 镜像**（`https://data360.worldbank.org/en/dataset/UN_EGDI`），标注 CC BY 4.0，指标 ID 为 UN_EGDI_EGDI / UN_EGDI_HCI 等。另可下载 **Member State Questionnaire（MSQ）** 问卷原文。",
+        "warning": "**EGDI 不是绝对度量，是相对评级。** 官方原文：EGDI 不 designed to capture e-government development in an absolute sense，而是给出各国政府相互之间的表现评级；且这些数值的具体含义会随每一期 Survey 对电子政务潜力的理解变化、随底层技术演进而变化——它是一个 comparative framework，不是通向某个绝对目标的线性路径。加上 Z-score 标准化是相对当期 193 国总体做的，所以某国分数同时取决于当年其他国家的分数。**跨期比较要特别小心**：2022 年 OSI 公式改版后，2022 之前与之后的 OSI 不能直接比。"
+      },
+      "fields": [
+        "EGDI 总分与 OSI / TII / HCI 三个子指数（国家级）",
+        "EGDI 四档分级与 VH/V3/V2/V1 等评级类",
+        "LOSI 地方在线服务指数（城市级，每国一城）",
+        "OSI 五个子指数（IF / SP / CP / TEC / EPI）",
+        "区域与经济分组拆分、SIDS / LLDC / LDC 分组"
+      ],
+      "good_for": [
+        "数字政府、政务服务能力、电子参与这类议题的国际比较",
+        "给制度背景章节提供可比的跨国电子政务发展水平",
+        "OSI / TII / HCI 三个子指数可单独抽取做机制分析（比如只用人文资本解释数字政府差距）",
+        "LOSI 可做城市层面的国际比较（但中国只有上海）"
+      ],
+      "caveats": [
+        "EGDI 是相对评级不是绝对度量，且各期含义随时间变化，跨期比较要谨慎",
+        "2022 年 OSI 公式改版，2022 前后 OSI 不可直接比",
+        "Z-score 标准化相对当期 193 国总体做，某国分数同时取决于当年其他国家的分数",
+        "LOSI 每国只评人口最多的一城，中国只有上海，做不了中国城市面板",
+        "Survey 每两年出一期（2024 为第 13 期），但 EGDI 指标标注为年度更新"
+      ],
+      "related_topics": [
+        "business-env"
+      ],
+      "evidence_url": "https://publicadministration.un.org/egovkb/en-us/About/Overview/-E-Government-Development-Index",
+      "verified": "2026-12-26"
     }
   ],
   "cities": {

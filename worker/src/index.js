@@ -23,7 +23,7 @@ import methodsDoc from "../../data/methods.json" with { type: "json" };
 import diagnosticsDoc from "../../data/diagnostics.json" with { type: "json" };
 
 const SERVER_NAME = "hainan-pa-data";
-const SERVER_VERSION = "0.13.0";
+const SERVER_VERSION = "0.14.0";
 
 const SUPPORTED_PROTOCOLS = ["2026-07-28", "2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL = "2025-06-18";
