@@ -1,31 +1,33 @@
 # hainan-pa-data
 
-一个 MCP server：给做**公共管理实证研究**的人查数据源、避开口径坑、选实证方法、在开题前判断数据可得性。
+**English** | [简体中文](README.zh-CN.md)
 
-以海南为落点，同时收录**国家级与国际**数据源——因为海南本地的公开数据只到市县宏观层面，个体、家庭、企业层面的数据只能来自全国性调查和跨国数据库。
+An MCP server for finding data sources for empirical public administration research, checking statistical definitions, choosing a method, and judging whether the data is actually obtainable.
 
-**零第三方依赖**——本地版只用 Python 标准库，不需要 `pip install` 任何东西；远程版是 Cloudflare Worker，同样零依赖。
-**三种用法**——本地 stdio、自己起 HTTP 服务、或部署到 Cloudflare Worker（免费、免运维，客户端什么都不用装）。
+Anchored on Hainan, but it also catalogues **national and international** sources — because Hainan's own public data stops at the city/county macro level. Individual-, household- and firm-level data can only come from national surveys and cross-country databases.
 
-## 为什么做这个
+**Zero third-party dependencies** — the local build uses only the Python standard library, no `pip install`; the remote build is a Cloudflare Worker, also dependency-free.
+**Three ways to run it** — local stdio, self-hosted HTTP, or deployed to Cloudflare Workers (free, no ops, nothing for the client to install).
 
-海南的公共数据多数是「没去申请」而不是「没有」。省政府的法规政策文件库有 6000+ 份带效力状态的文件，数据开放平台有 3 万多个数据接口，统计年鉴 2014–2025 全部免费下载——但这些散在十几个网站里，没人整理过。
+## Why this exists
 
-同时，公开数字里有不少口径陷阱：同一个 12345 热线满意率，官方渠道有两套数字；统计公报是初步数、定稿要看年鉴；有人把免费年鉴拆成压缩包卖钱；年鉴发过勘误但没几个人去看。
+Most of Hainan's public data is "never requested" rather than "does not exist". The provincial government's law and policy library holds 6,000+ documents with validity status; the open data platform exposes 30,000+ data interfaces; the statistical yearbook 2014–2025 is free to download. But all of it is scattered across a dozen sites and nobody has ever indexed it.
 
-**还有一个更贵的坑：选错了全国性调查。** 常见的几大微观调查里，CFPS、CHARLS、CLDS 明确不覆盖海南——先挑了数据、开完题才发现用不了，白费几周。本目录把每个调查的省域覆盖、抽样设计、公开粒度、申请流程和硬约束都核过一遍。
+Meanwhile the published numbers are full of definition traps. The same 12345 hotline satisfaction rate has two official figures depending on the channel. Statistical bulletins are preliminary — the final numbers are in the yearbook. Some people repackage the free yearbook PDFs and sell them. The yearbook has issued errata that almost nobody reads.
 
-## 要求
+**And there is a far more expensive trap: picking the wrong national survey.** Among the big micro surveys, CFPS, CHARLS and CLDS explicitly do not cover Hainan. Choose your data first, get through proposal, and only then discover it is unusable — that costs weeks. This catalogue has checked every survey's provincial coverage, sampling design, release granularity, application process and hard constraints.
 
-- Python 3.9 及以上（用了 `from __future__ import annotations`，3.9 就能跑）
-- 无需安装依赖
-- 用远程 HTTP 版本的话，本机什么都不用装
+## Requirements
 
-## 安装：本地 stdio
+- Python 3.9 or newer (uses `from __future__ import annotations`)
+- No dependencies to install
+- With the remote HTTP build, nothing at all to install locally
 
-把仓库克隆到本地，记下 `server.py` 的绝对路径。
+## Install: local stdio
 
-**Codex**（`~/.codex/config.toml`）
+Clone the repo and note the absolute path to `server.py`.
+
+**Codex** (`~/.codex/config.toml`)
 
 ```toml
 [mcp_servers.hainan-pa-data]
@@ -39,7 +41,7 @@ args = ["C:/path/to/hainan-pa-data/server.py"]
 claude mcp add hainan-pa-data -- python C:/path/to/hainan-pa-data/server.py
 ```
 
-**Claude Desktop**（`claude_desktop_config.json`）
+**Claude Desktop** (`claude_desktop_config.json`)
 
 ```json
 {
@@ -52,53 +54,52 @@ claude mcp add hainan-pa-data -- python C:/path/to/hainan-pa-data/server.py
 }
 ```
 
-**Cursor**（`~/.cursor/mcp.json`）和 **VS Code**（`.vscode/mcp.json`）用同样的 JSON 结构。
+**Cursor** (`~/.cursor/mcp.json`) and **VS Code** (`.vscode/mcp.json`) use the same JSON shape.
 
-**Gemini CLI / Zed / Devin** 各自有 MCP 配置文件，填法相同。
+**Gemini CLI / Zed / Devin** each have their own MCP config file; the fields are the same.
 
-> Windows 上如果 `python` 不在 PATH 里，换成 `py` 或 python.exe 的完整路径。
+> On Windows, if `python` is not on PATH, use `py` or the full path to python.exe.
 
-## 安装：远程 HTTP（不用装 Python）
+## Install: remote HTTP (no Python needed)
 
-有些客户端只跑远程 server——**ChatGPT 网页版的连接器就是**，它不跑本地 stdio。
-这时把 server 起在任意一台能访问的机器上，客户端填 URL 即可。
+Some clients only run remote servers — **the ChatGPT web connector is one**, it will not run local stdio. In that case run the server on any reachable machine and give the client a URL.
 
-**启动**
+**Start it**
 
 ```bash
-# 只给本机用（默认，安全）
+# local only (default, safe)
 python server.py --http 8080
 
-# 对外提供
+# exposed publicly
 python server.py --http 8080 --host 0.0.0.0
 
-# 对外提供 + 只允许指定来源（DNS 重绑定防护）
+# exposed publicly + restricted to specific origins (DNS rebinding protection)
 python server.py --http 8080 --host 0.0.0.0 --allow-origin https://chatgpt.com
 ```
 
-**端点**
+**Endpoints**
 
-| 路径 | 方法 | 说明 |
+| Path | Method | Notes |
 |---|---|---|
-| `/mcp` | POST | MCP JSON-RPC 端点（Streamable HTTP） |
-| `/mcp` | GET | 405（不提供服务端主动推送） |
-| `/mcp` | DELETE | 结束会话 |
-| `/healthz` | GET | 健康检查，返回版本与条目数 |
+| `/mcp` | POST | MCP JSON-RPC endpoint (Streamable HTTP) |
+| `/mcp` | GET | 405 (no server-initiated push) |
+| `/mcp` | DELETE | End session |
+| `/healthz` | GET | Health check, returns version and entry counts |
 
-**客户端配置**
+**Client config**
 
-- **ChatGPT 网页版**：设置 → 连接器 → 新建自定义连接器，URL 填 `https://你的域名/mcp`（必须是 HTTPS）
-- **Claude 网页版**：设置 → 连接器 → 添加自定义连接器，同样填 URL
-- **其他支持远程 MCP 的客户端**：填 URL 即可，不需要 `command`/`args`
+- **ChatGPT web**: Settings → Connectors → create a custom connector, URL `https://your-domain/mcp` (must be HTTPS)
+- **Claude web**: Settings → Connectors → add a custom connector, same URL
+- **Other remote-MCP clients**: just the URL, no `command`/`args`
 
-**部署要点**
+**Deployment notes**
 
-- 服务本身只读、只返回公开信息，**没有内置鉴权**。放公网前自己加一层反向代理（Caddy / Nginx）做 HTTPS 和限流。
-- 数据是静态 JSON，进程无状态，可以随便重启、可以多副本。
-- 常驻运行建议用 systemd（Linux）或 NSSM / 计划任务（Windows）。
-- 想省事的话，任何一台能跑 Python 的小机器都行：1 核 512M 就够。
+- The service is read-only and only returns public information, but it has **no built-in auth**. Put a reverse proxy (Caddy / Nginx) in front for HTTPS and rate limiting before exposing it.
+- The data is static JSON and the process is stateless — restart freely, run multiple replicas.
+- For long-running use, systemd (Linux) or NSSM / Task Scheduler (Windows).
+- If you want the easy path, any small box that runs Python will do: 1 core / 512M is enough.
 
-**Caddy 最小配置**
+**Minimal Caddy config**
 
 ```
 mcp.example.com {
@@ -106,77 +107,77 @@ mcp.example.com {
 }
 ```
 
-## 安装：Cloudflare Worker（免费托管，推荐）
+## Install: Cloudflare Worker (free hosting, recommended)
 
-远程版用这个。数据是静态 JSON，Worker 无状态，所以**不需要服务器、不需要机器一直开机、也不需要自备域名**——部署完自动拿到一个 `https://hainan-pa-data.<你的账号子域名>.workers.dev/mcp`。
+This is what the remote build uses. The data is static JSON and the Worker is stateless, so there is **no server, no machine that has to stay on, and no domain of your own** — you get a `https://hainan-pa-data.<your-account-subdomain>.workers.dev/mcp` as soon as it deploys.
 
-**现成可用的公共端点**
+**A working public endpoint**
 
 ```
 https://hainan-pa-data.2517613727.workers.dev/mcp
 ```
 
-已经部署好，填进任何支持远程 MCP 的客户端就能用。接口只读、只返回公开信息，无鉴权。
+Already deployed. Paste it into any remote-MCP client and it works. Read-only, public information only, no auth.
 
-**方式一：连 GitHub 自动部署**
+**Option 1: connect GitHub for automatic deploys**
 
-1. 登录 Cloudflare → Workers & Pages → Create → Import a repository，选这个仓库
-2. 项目名填 `hainan-pa-data`，**构建命令留空**
-3. 点 Deploy
+1. Cloudflare → Workers & Pages → Create → Import a repository, pick this repo
+2. Project name `hainan-pa-data`, **leave the build command empty**
+3. Deploy
 
-之后每次 `git push` 自动重新构建部署，不用手动操作。免费版每月 3,000 build minutes、同时 1 个构建、单个上限 20 分钟。
+After that every `git push` rebuilds and redeploys automatically. The free tier gives 3,000 build minutes a month, 1 concurrent build, 20 minutes per build.
 
-**方式二：本地命令行**
+**Option 2: local CLI**
 
 ```bash
 npx wrangler login
 npx wrangler deploy
 ```
 
-**客户端配置**
+**Client config**
 
-| 客户端 | 怎么填 |
+| Client | How to fill it in |
 |---|---|
-| Claude 网页版 / 手机 App | 设置 → 连接器 → 添加自定义连接器，填 `https://.../mcp`。Free 套餐只能加 1 个自定义连接器 |
-| ChatGPT 网页版 | 设置 → 连接器 → 新建自定义连接器 |
-| Codex / Claude Code / Cursor / VS Code | 这些本地客户端直接用 stdio 版更省事，见上文 |
+| Claude web / mobile app | Settings → Connectors → add custom connector, URL `https://.../mcp`. The Free plan allows only 1 custom connector |
+| ChatGPT web | Settings → Connectors → create custom connector |
+| Codex / Claude Code / Cursor / VS Code | The stdio build is simpler for these local clients, see above |
 
-**三个坑**
+**Three gotchas**
 
-- **`workers.dev` 上有 Browser Integrity Check，关不掉。** 对线上端点实测了 13 种 User-Agent：**只有 `Python-urllib/3.13` 被挡**（HTTP 403，`error code: 1010`，请求不进 Worker 日志）；`python-requests`、`httpx`、`curl`、`wget`、`Go-http-client`、`node`、`undici`、空 UA、浏览器 UA 全部正常返回 200。MCP 客户端底座是浏览器或 Node，踩不到这个坑；只有自己写 Python 脚本用 `urllib.request` 直连才会被挡，换 `requests` / `httpx` 或显式设一个 User-Agent 就行。
-- **Cloudflare 保留改 `workers.dev` 子域名的权利**（条款原文是 "for any or no reason"），会尽量提前一周通知。要长期稳定的地址就绑自定义域名，域名的 nameserver 需托管在 Cloudflare。
-- **没有内置鉴权。** 接口只读、只返回公开信息，但任何人都能调。要限制来源就取消 `wrangler.jsonc` 里 `ALLOWED_ORIGINS` 那段的注释。
+- **`workers.dev` runs Browser Integrity Check and it cannot be turned off.** Thirteen User-Agents were tested against the live endpoint: **only `Python-urllib/3.13` is blocked** (HTTP 403, `error code: 1010`, the request never reaches the Worker logs). `python-requests`, `httpx`, `curl`, `wget`, `Go-http-client`, `node`, `undici`, an empty UA and browser UAs all return 200. MCP clients are built on a browser or Node runtime, so they will not hit this; only hand-written Python using `urllib.request` will. Switch to `requests` / `httpx`, or set an explicit User-Agent.
+- **Cloudflare reserves the right to change `workers.dev` subdomains** (the terms say "for any or no reason"), with about a week's notice where possible. Bind a custom domain if you need a stable address long-term; the domain's nameservers must be hosted at Cloudflare.
+- **No built-in auth.** The endpoint is read-only and returns only public information, but anyone can call it. To restrict origins, uncomment the `ALLOWED_ORIGINS` block in `wrangler.jsonc`.
 
-**Worker 版和 Python 版是两份实现，数据共用。** 筛选、排序、匹配、打分和报错文案都在各自的代码里，改了一边忘另一边就会漂移——`worker/parity.mjs` 就是为这个准备的。
+**The Worker build and the Python build are two implementations sharing one dataset.** Filtering, sorting, matching, scoring and error text all live in each side's own code, so changing one and forgetting the other makes them drift — that is what `worker/parity.mjs` is for.
 
-## 工具
+## Tools
 
-| 工具 | 用途 |
+| Tool | What it does |
 |---|---|
-| `list_topics` | 列出 6 个研究方向和每个方向下的数据源数量 |
-| `find_data_sources` | 按方向 + 关键词 + **分析单位** + **数据范围**（海南 / 国家级 / 国际）查数据源 |
-| `list_cities` | **19 个市县名单、官方经济圈分组、哪些源能下到市县** |
-| `get_source` | 某个数据源的完整条目：字段清单、适用选题、注意事项、出处 |
-| `list_pitfalls` | 口径坑：两套官方数字、初版与定稿混用、年鉴勘误、统计符号误读、样本过小、二手数据包不可核验 |
-| `list_journals` | 公共管理方向 CSSCI（2025–2026）期刊与投稿体例要求 |
-| `assess_feasibility` | **开题前的数据可得性预判** |
-| `recommend_method` | **按问题类型 + 分析单位 + 是否分批实施推荐实证方法** |
-| `get_method` | 某个方法的完整条目：前提假设、常见失败原因、不适用情形、海南提醒、软件命令 |
-| `diagnose_insignificance` | **结果不显著怎么查、怎么写**：六步排查、禁止动作、合规表述 |
+| `list_topics` | List the 6 research directions and how many sources sit under each |
+| `find_data_sources` | Search by direction + keyword + **unit of analysis** + **scope** (Hainan / national / international) |
+| `list_cities` | **The 19 cities and counties, the official economic-circle groupings, and which sources actually reach city/county level** |
+| `get_source` | One source in full: field list, suitable topics, caveats, provenance |
+| `list_pitfalls` | Definition traps: two official figures for one indicator, preliminary vs final numbers, yearbook errata, misread statistical symbols, samples too small, unverifiable resold data packages |
+| `list_journals` | CSSCI (2025–2026) journals in public administration with submission requirements |
+| `assess_feasibility` | **Judge data availability before you write the proposal** |
+| `recommend_method` | **Recommend an empirical method by question type + unit of analysis + whether treatment is staggered** |
+| `get_method` | One method in full: assumptions, common failure modes, when not to use it, Hainan-specific notes, software commands |
+| `diagnose_insignificance` | **What to check and how to write it up when results are insignificant**: six-step checklist, forbidden moves, compliant phrasing |
 
-`assess_feasibility` 是核心：给出想测的变量和期望的分析单位，它返回能支撑的数据源、粒度不匹配的数据源、相关口径坑，以及**明确拿不到的部分**。
+`assess_feasibility` is the core. Give it the variables you want to measure and the unit of analysis you hope for, and it returns the sources that can support it, the sources whose granularity does not match, the relevant definition traps, and **what you plainly cannot get**.
 
-例如问「个体满意度 + 分析单位=个体」，它会告诉你：海南本地没有个体层面的公开数据源，能用的是全国性调查，但 CFPS、CHARLS、CLDS 明确不覆盖海南，其余的公开数据只到省级、不给省级以下地址——所以做不了海南的市县面板。如果这是核心变量，现在就该重新考虑选题，或者改成宏观层面设计。这比开题答辩被问「数据在哪」要好。
+Ask it "individual satisfaction + unit_of_analysis=individual" and it tells you: Hainan has no public individual-level source; the national surveys are the only option, but CFPS, CHARLS and CLDS explicitly exclude Hainan, and the rest release only province-level data with no sub-provincial geography — so a Hainan city/county panel is not possible. If that is your core variable, change the topic now or move to a macro-level design. That is a much better place to find out than at the proposal defence when someone asks "where is the data".
 
-## 市县级数据
+## City and county data
 
-94 个数据源里有 28 个能下到市县或更细（海南本地 19 个、国家级 8 个、国际 1 个）。做市县面板前先调 `list_cities`。
+28 of the 94 sources reach city/county level or finer (19 Hainan local, 8 national, 1 international). Call `list_cities` before building a city/county panel.
 
-**19 个市、县、自治县**：海口、三亚、三沙、儋州、五指山、琼海、文昌、万宁、东方、定安、屯昌、澄迈、临高、白沙、昌江、乐东、陵水、保亭、琼中。
+**The 19 cities, counties and autonomous counties**: 海口、三亚、三沙、儋州、五指山、琼海、文昌、万宁、东方、定安、屯昌、澄迈、临高、白沙、昌江、乐东、陵水、保亭、琼中.
 
-**官方经济圈分组**（出自统计公报注释，可直接当区域变量）
+**Official economic-circle groupings** (from the statistical bulletin footnotes; usable directly as a regional variable)
 
-| 分组 | 成员 |
+| Grouping | Members |
 |---|---|
 | 海口经济圈 | 海口、澄迈、文昌、定安、屯昌 |
 | 三亚经济圈 | 三亚、陵水、乐东、保亭 |
@@ -184,258 +185,259 @@ npx wrangler deploy
 | 滨海城市带 | 海口、文昌、琼海、万宁、东方、昌江、儋州、临高、澄迈 |
 | 中部生态保育区 | 五指山、保亭、琼中、白沙 |
 
-**能下到市县的源**
+**Sources that reach city/county level**
 
-| 数据源 | 粒度 | 关键提醒 |
+| Source | Granularity | Key caveat |
 |---|---|---|
-| 分市县常住人口主要数据 | 19 市县 × 分年龄组 | 来自 1% 人口抽样调查，小市县抽样误差大 |
-| 三亚市统计局 | 全市 + **各区** | 年鉴会修订往年数，跨版本拼面板要核对 |
-| 海口市统计数据 | 全市 + **各区** | GDP 有「含农垦」「不含农垦」两套口径 |
-| 海南省统计局普查数据 | 省级，部分分区域 | **年鉴发过勘误，用前必查** |
-| 各市县财政预决算 | 市县 + 部门 + 乡镇 | 无统一入口，19 个网站逐个抓 |
-| 各市县 12345 分平台 | 市县级 | 藏在各市政府信息公开年报里 |
-| 海南自贸港营商环境评价指标体系 | 市县 61 项 / 园区 37 项 / 省级全部 | 三层指标集不同，不能跨层比得分 |
-| 营商环境监测报告与第三方评估 | 省级 + 市县梯队 | 同一城市在不同评估体系排名差异大 |
-| 海南省财政厅财政收支与预决算 | 省级为主，月报分省本级与市县级 | **「总收入」与「地方一般公共预算收入」不是一个量级**；月报是快报数 |
-| 海南省政府采购网（智慧云平台） | 单条公告级，采购人可下到市县与乡镇 | 无批量下载接口；采购意向与正式公告会重复计数 |
-| 海南省生态环境厅环境质量监测 | 市县月度面板可构造 | **月报是 PDF 不是数据表**；首页实时 AQI 只列 13 个市县 |
-| 海南法院系统数据公开 | 法院级与案由级统计表 | **只有海口中院公开了专项业务统计表**，其他法院没有 |
-| 国家数据 data.stats.gov.cn | 31 省 + 主要城市 | 「地区数据」栏目；需注册；年度数据分三次更新 |
-| 中国县域统计年鉴 | 全国 2000 多个县域 | **纸质付费，官方无免费电子版**；空栏有三种含义 |
-| 中国政府采购网 | 单条公告级，含行政区域 | **数据接口不对研究者开放**，需公函申请 |
-| 中国「类 DMSP-OLS」1km 夜间灯光 | 1km 栅格，可聚合到市县 | 1992–2024 已做跨传感器一致化 |
-| EOG 夜间灯光（VIIRS / DMSP） | 15 角秒栅格 | 月度合成未滤除瞬时光源；0 不等于没灯光 |
-| 海南省政府数据统一开放平台 | 数据集 / 接口级，部分到市县 | 有条件开放类要数源单位审核，别在开题时假设一定拿得到 |
-| 海南统计年鉴（2014–2025） | 省级 + 19 市县（部分指标） | **「空格」「#」「N/A」三种符号含义各不相同**；网上有人把 PDF 拆成压缩包卖钱，不要买 |
-| 海南 12345 政务服务便民热线 | 省级汇总为主，部分到市县 | **满意率与解决率有两套官方数字**，引用要回原始报表核 |
-| 海南省自然资源和规划厅 | 单条公告级，可下到市县 | 土地出让按市县分散发布，做 19 市县面板要自己按市县抓取汇总 |
-| 海南省统计局数据发布与解读专栏 | 省级，部分专题到市县 | 是解读文章不是原始统计报表，数字带「截至某年末」的时点限定 |
-| 海南统计月报（月度数据） | 省级 + **19 市县**，月度 | **栏目不固定**：分市县 GDP、GDP 增速、社零只在季度末出；是 PDF 不是数据表 |
-| 海南自贸港重点园区统计 | **13 个园区**，季度与年度 | **园区营收口径被批发业主导**，2026 前三季度同比 -18.0%、剔除批发业后降幅收窄 14 个百分点 |
-| 全国公共资源交易平台 | 单条公告级，含项目所在地区编码 | **「交易公开」栏目只有近 6 个月**，做历史面板要走「数据服务」栏目 |
-| 中科院 RESDC 资源环境科学与数据平台 | 1km 栅格 + 省 / 市县汇总表 | **免费注册每天只能下 3 条**，做面板要分很多天或买 VIP |
-| CSMAR（国泰安） | 企业 / 个体 / 地区级 | **机构订阅制，个人买不到**；年费 5 万至 48.5 万元 |
-| CNRDS 中国研究数据服务平台 | 企业 / 个体 / 地区级 | **高校试用只有 3 年历史或截面库 20%**，试用数据跑出的结果不能当正式结论 |
+| 分市县常住人口主要数据 | 19 cities/counties × age group | From the 1% population sample survey; sampling error is large for small counties |
+| 三亚市统计局 | Whole city + **each district** | The yearbook revises prior-year figures; reconcile before splicing panels across editions |
+| 海口市统计数据 | Whole city + **each district** | GDP comes in two definitions, "including 农垦" and "excluding 农垦" |
+| 海南省统计局普查数据 | Province, partly by region | **The yearbook has issued errata — check before use** |
+| 各市县财政预决算 | City/county + department + township | No unified entry point; 19 separate websites to scrape |
+| 各市县 12345 分平台 | City/county level | Buried inside each government's annual information-disclosure report |
+| 海南自贸港营商环境评价指标体系 | 61 indicators at city/county / 37 at park / all at province | Three different indicator sets; scores are not comparable across levels |
+| 营商环境监测报告与第三方评估 | Province + city/county tiers | The same city ranks very differently under different evaluation systems |
+| 海南省财政厅财政收支与预决算 | Mostly province; monthly reports split provincial from city/county | **"总收入" and "地方一般公共预算收入" are not the same magnitude**; monthly figures are flash estimates |
+| 海南省政府采购网（智慧云平台） | Per-announcement; purchaser reaches city/county and township | No bulk download; procurement intentions and formal notices double-count |
+| 海南省生态环境厅环境质量监测 | A monthly city/county panel can be constructed | **The monthly report is a PDF, not a data table**; the homepage live AQI table covers only 13 cities/counties |
+| 海南法院系统数据公开 | Court level and case-type statistical tables | **Only 海口中院 publishes specialised caseload tables**; the other courts do not |
+| 国家数据 data.stats.gov.cn | 31 provinces + major cities | The "地区数据" section; registration required; annual data updates in three batches |
+| 中国县域统计年鉴 | 2,000+ counties nationwide | **Print only, no free official electronic edition**; blank cells have three different meanings |
+| 中国政府采购网 | Per-announcement, with administrative region | **The data interface is not open to researchers**; requires an official letter |
+| 中国「类 DMSP-OLS」1km 夜间灯光 | 1km raster, aggregatable to city/county | Cross-sensor harmonised for 1992–2024 |
+| EOG 夜间灯光（VIIRS / DMSP） | 15 arc-second raster | Monthly composites do not filter transient light sources; 0 does not mean no light |
+| 海南省政府数据统一开放平台 | Dataset / API level, partly to city/county | Conditionally-open datasets need the data owner's review — do not assume availability at proposal stage |
+| 海南统计年鉴（2014–2025） | Province + 19 cities/counties (some indicators) | **"空格", "#" and "N/A" mean three different things**; people sell the PDFs repackaged online — do not buy them |
+| 海南 12345 政务服务便民热线 | Mostly province aggregates, partly to city/county | **Satisfaction rate and resolution rate each have two official figures**; go back to the original report before citing |
+| 海南省自然资源和规划厅 | Per-announcement, down to city/county | Land conveyances are published per city/county; a 19-unit panel means collecting and aggregating them yourself |
+| 海南省统计局数据发布与解读专栏 | Province, some topics to city/county | These are commentary articles, not original statistical reports; figures carry an "as of year-end" qualifier |
+| 海南统计月报（月度数据） | Province + **19 cities/counties**, monthly | **Columns are not fixed**: city/county GDP, GDP growth and retail sales appear only in quarter-end issues; it is a PDF, not a data table |
+| 海南自贸港重点园区统计 | **13 parks**, quarterly and annual | **Park revenue is dominated by wholesale trade** — Q1–Q3 2026 was -18.0% year on year, but the decline narrows by 14 points once wholesale is excluded |
+| 全国公共资源交易平台 | Per-announcement, with project region codes | **The "交易公开" section only holds the last 6 months**; for a historical panel use the "数据服务" section |
+| 中科院 RESDC 资源环境科学与数据平台 | 1km raster + province / city-county summary tables | **Free registration allows only 3 downloads a day**; a panel means many days or a paid plan |
+| CSMAR（国泰安） | Firm / individual / region level | **Institutional subscription, individuals cannot buy**; annual fee CNY 50,000–485,000 |
+| CNRDS 中国研究数据服务平台 | Firm / individual / region level | **University trials give only 3 years of history or 20% of a cross-section library**; results from trial data cannot be the final conclusion |
 
-**两个容易踩的坑**
+**Two easy traps**
 
-- **三沙市**数据大量缺失，且不在任何经济圈分组内。常见做法是 18 市县做基准回归、19 市县做稳健性检验。
-- **儋州市**数据包含洋浦经济开发区，而洋浦是自贸港重点园区，产业结构与儋州本地差异很大。
+- **三沙市** is largely missing and belongs to no economic-circle grouping. The common approach is 18 units for the baseline regression and 19 for the robustness check.
+- **儋州市** figures include 洋浦经济开发区, which is a free-trade-port key park whose industrial structure differs sharply from the rest of 儋州.
 
-## 国家级与国际数据源
+## National and international sources
 
-海南本地的公开数据只到市县宏观层面。个体、家庭、企业层面的数据只能来自全国性调查，而**十二项微观调查里有五个明确不覆盖海南、一个海南只在名单里没有抽样点、两个至今没公开省份名单、一个数据论文说含海南但实际发布的不含**：
+Hainan's local public data stops at the city/county macro level. Individual-, household- and firm-level data has to come from national surveys, and **of the twelve micro surveys, five explicitly exclude Hainan, one lists Hainan but has no sampling point there, two have never published their province list, and one says it covers Hainan in its data paper while the datasets actually released do not**:
 
-| 调查 | 覆盖海南 | 依据 |
+| Survey | Covers Hainan | Evidence |
 |---|---|---|
-| CSS 中国社会状况综合调查 | 是 | 31 个省级行政区、156 个区市县、624 个村居 |
-| CGSS 中国综合社会调查 | 是 | 2023 年电话调查覆盖 31 省 |
-| CHFS 中国家庭金融调查 | 2013 年起含 | 2011 基线 25 省不含海南，2013 年扩到 29 省 |
-| CFPS 中国家庭追踪调查 | **否** | 基线 25 省不含海南、新疆、西藏、青海、内蒙古、宁夏 |
-| CHARLS 中国健康与养老追踪调查 | **否** | 28 省不含海南、西藏、宁夏 |
-| CLDS 中国劳动力动态调查 | **否** | 2016 年明确「除港澳台、西藏、海南外」 |
-| CHNS 中国健康与营养调查 | **否**（CHNS 口径） | 官网 Study Population 页列 15 省，不含海南与河北；含海南的是中疾控侧的 CHNCS 队列（论文口径 16–17 省），两套口径不能互替 |
-| CMDS 全国流动人口动态监测调查 | 口径上含，未实证 | 官方口径「31 个省（区、市）+ 新疆生产建设兵团」，但抽样是流入地重点抽样、不按省等概率，2009–2018 共 1,527,650 人 |
-| CEPS 中国教育追踪调查 | 未核到 | 抽样框已核（全国 2870 县抽 15、上海 18 县抽 3、全国 107 个流动人口大县抽 10），但 28 个入样县的省份名单始终未公开 |
-| CHIP 中国家庭收入项目 | **否** | 七轮（1988–2023）省份名单全部不含海南 |
-| CLHLS 中国老年健康影响因素跟踪调查 | 名单含，无抽样点 | 23 省名单含海南，但抽样点只在 22 省（不含海南）选；海南是第 5、6、7 波才作为第 23 个省加入 |
-| CNHS 中国国民健康调查 | **论文说含，实际发布不含** | IJE 数据论文列 11 省含海南（2012–2017、53,895 人、10 个民族）；但国家人口健康科学数据中心 2026-10 实际发布的 7 个省级数据集是陕西、江苏、吉林、广东、天津、辽宁、安徽，全不含海南。两者是两个不同项目 |
+| CSS 中国社会状况综合调查 | Yes | 31 provincial units, 156 districts/counties, 624 villages/communities |
+| CGSS 中国综合社会调查 | Yes | The 2023 telephone round covered 31 provinces |
+| CHFS 中国家庭金融调查 | Yes, from 2013 | The 2011 baseline covered 25 provinces excluding Hainan; expanded to 29 in 2013 |
+| CFPS 中国家庭追踪调查 | **No** | Baseline 25 provinces, excluding Hainan, Xinjiang, Tibet, Qinghai, Inner Mongolia and Ningxia |
+| CHARLS 中国健康与养老追踪调查 | **No** | 28 provinces, excluding Hainan, Tibet and Ningxia |
+| CLDS 中国劳动力动态调查 | **No** | The 2016 round states "except Hong Kong/Macau/Taiwan, Tibet and Hainan" |
+| CHNS 中国健康与营养调查 | **No** (CHNS definition) | The official Study Population page lists 15 provinces, excluding Hainan and Hebei; the coverage that includes Hainan is the China CDC side's CHNCS cohort (16–17 provinces per papers). The two definitions are not interchangeable |
+| CMDS 全国流动人口动态监测调查 | Nominally yes, unverified | Official scope is "31 provinces + Xinjiang Production and Construction Corps", but sampling is destination-weighted, not equal-probability by province; 1,527,650 respondents across 2009–2018 |
+| CEPS 中国教育追踪调查 | Not established | The sampling frame is documented (15 of 2,870 counties nationwide, 3 of 18 in Shanghai, 10 of the 107 high-inflow counties) but the province list for the 28 sampled counties has never been published |
+| CHIP 中国家庭收入项目 | **No** | None of the seven rounds (1988–2023) includes Hainan |
+| CLHLS 中国老年健康影响因素跟踪调查 | Listed, no sampling point | The 23-province list includes Hainan, but sampling points were drawn in only 22 provinces (excluding Hainan); Hainan joined as the 23rd in waves 5, 6 and 7 |
+| CNHS 中国国民健康调查 | **Paper says yes, released data says no** | The IJE Data Resource Profile lists 11 provinces including Hainan (2012–2017, 53,895 respondents, 10 ethnic groups), but the 7 provincial datasets the National Population Health Data Center actually released in 2026-10 are 陕西、江苏、吉林、广东、天津、辽宁、安徽 — none of them Hainan. They are two different projects |
 
-**最后两个（CMDS、CEPS）必须主动问项目组。** CEPS 只公开了抽样框结构、没给 28 个入样县的省份名单；CMDS 官方口径含海南但抽样是流入地重点抽样、不按省等概率。「覆盖全国」这类表述不能当证据。CMDS 要经研究者所在机构批准并签数据使用协议，CEPS 的省级以下地理信息属限制性数据，两条路周期都不可控。**CMDS 只到 2018 年**，2019 年之后没有后续波次，别设计「2009–2024」的面板。
+**The last two (CMDS, CEPS) have to be asked about directly.** CEPS has published only the sampling-frame structure, never the province list for its 28 sampled counties; CMDS nominally covers Hainan but samples by destination weight, not equal probability by province. Phrases like "nationwide coverage" are not evidence. CMDS requires institutional approval plus a signed data-use agreement; CEPS treats sub-provincial geography as restricted data. Neither timeline is controllable. **CMDS stops at 2018** — there are no later waves, so do not design a "2009–2024" panel.
 
-**CNHS 的获取限制是全部调查里最严的。** 仅限中国机构和公民申请、只能在中国境内用于科研和教学、**禁止任何商业用途和国际交流合作**，审核后走「数据可用、不可下载」的远程分析平台。所以它进不了任何国际合作项目，也不能和别的微观数据做个体级合并——模型必须一次跑到位。
+**CNHS has the strictest access terms of any survey here.** Applications are limited to Chinese institutions and citizens, use is confined to research and teaching inside China, **any commercial use and any international collaboration are prohibited**, and after review you work through a "data available, not downloadable" remote analysis platform. So it cannot enter an international project and cannot be merged at individual level with other micro data — the model has to be run once, correctly.
 
-**另外还有一条不走寻常路的路：国家统计局微观数据实验室。** 第五、六、七次全国人口普查、2015 年 1% 人口抽样调查、住户收支与生活状况调查、规模以上工业企业财务状况调查都在里面，分 5 批次开放 16 类数据集。开放对象含「双一流」建设高校和教育部直属高校，机构登记只需通过一家实验室办一次。但**必须预约现场使用**，中间成果带离原则上不超过 5 页，非正式研究人员要 1 名副高级及以上职称的专家签字推荐并盖专家单位公章，公益性说明必填，最终成果还要过审才能发表。异地做研究要把差旅和时间成本算进技术路线。
+**There is also an unconventional route: the NBS microdata lab.** The 5th, 6th and 7th national population censuses, the 2015 1% sample survey, the household income/expenditure survey and the above-scale industrial enterprise finance survey are all in there, with 16 dataset classes opened in 5 batches. Eligibility includes "Double First-Class" universities and Ministry of Education–affiliated universities, and institutional registration only has to be done once through any one lab. But **use is on-site by appointment**, interim output taken out is capped at 5 pages in principle, non-established researchers need a recommendation signed by a professor at associate-senior rank or above with the expert's institution stamp, a public-interest statement is mandatory, and the final output has to pass review before publication. Budget the travel and the calendar into the research design.
 
-**第二个硬约束：公开数据只到省级。** CFPS 明确禁止探索地市、区县、乡镇、村居的具体名称与国标码，发表论文不得出现省级以下地址信息（含地图数据点），违规取消权限。CGSS、CSS、CLDS 也有类似条款。所以全国性调查能做省级比较，**做不了海南的市县面板**。
+**Second hard constraint: public data stops at province level.** CFPS explicitly forbids exploring the names or GB codes of prefecture, county, township or village units, and published papers may not contain sub-provincial address information (including map data points); violations lose access. CGSS, CSS and CLDS have similar clauses. So national surveys support province-level comparison but **cannot support a Hainan city/county panel**.
 
-**抽样设计不可直接比较。** 各调查的 SSU（末端抽样单元）数量从 320（CHFS 2011）到 640（CFPS）不等，多数用地图地址抽样框，但方式不同——CGSS 按门牌号排序系统抽样、CLDS 排除空址和商用地址、CSS 简单随机或等距、CMDS 用分层多阶段 PPS 且只抽流动人口较集中的流入地。跨调查比较或拼数据前先读各自的抽样设计说明。
+**Sampling designs are not directly comparable.** The number of SSUs ranges from 320 (CHFS 2011) to 640 (CFPS). Most use map-address sampling frames but differently — CGSS systematic sampling ordered by street number, CLDS excluding vacant and commercial addresses, CSS simple random or equal-interval, CMDS stratified multi-stage PPS restricted to high-inflow destinations. Read each survey's sampling design note before comparing across surveys or splicing data.
 
-### 国家级（39 个）
+### National (39)
 
-十二项微观调查（CGSS、CFPS、CHARLS、CSS、CLDS、CHNS、CHFS、CMDS、CEPS、CHIP、CLHLS、CNHS），加上国家数据、中国县域/城市统计年鉴、国务院政策文件库、国务院公报、国家哲学社会科学文献中心、中国夜间灯光长时序数据集、中国裁判文书网、中国政府采购网，以及两个聚合平台（人大 CSSD、北大开放研究数据平台）和国家统计局微观数据实验室。
+The twelve micro surveys (CGSS, CFPS, CHARLS, CSS, CLDS, CHNS, CHFS, CMDS, CEPS, CHIP, CLHLS, CNHS), plus 国家数据, 中国县域/城市统计年鉴, 国务院政策文件库, 国务院公报, 国家哲学社会科学文献中心, the China harmonised nighttime-lights series, 中国裁判文书网, 中国政府采购网, two aggregators (人大 CSSD, 北大开放研究数据平台) and the NBS microdata lab.
 
-**六个部委统计发布口**：民政部（季度民政统计数据与民政事业发展统计公报）、国家卫生健康委（卫生健康事业发展统计公报与《中国卫生健康统计年鉴》）、教育部（全国教育事业发展统计公报）、人力资源和社会保障部（事业发展统计公报与月度主要统计数据）、财政部（全国财政收支情况与预算执行报告）、国家气象信息中心的中国气象数据网。部委公报基本都是全国口径，分省数据要另找专业年鉴或各省厅局——海南对应的是省民政厅、省卫健委、省教育厅、省人社厅、省财政厅。
+**Six ministry statistical releases**: 民政部 (quarterly civil affairs statistics and the annual civil affairs development bulletin), 国家卫生健康委 (health development bulletin and 《中国卫生健康统计年鉴》), 教育部 (national education development bulletin), 人力资源和社会保障部 (development bulletin and monthly headline statistics), 财政部 (national fiscal revenue/expenditure and budget execution reports), and 国家气象信息中心's 中国气象数据网. Ministry bulletins are almost all national-scope; provincial breakdowns require specialised yearbooks or the provincial departments — for Hainan that means 省民政厅、省卫健委、省教育厅、省人社厅、省财政厅.
 
-**四个法规、信用与披露口**：国家法律法规数据库（全国人大常委会办公厅）、信用中国（国家公共信用信息中心）、国家企业信用信息公示系统、巨潮资讯网（深交所信息披露平台）。做法规文本量化与企业面板主要靠这四个，但各有硬约束：法规库的电子文本不是标准文本、行政处罚有公示期、企业年报财务数据自愿公示、巨潮是公告原文不是结构化数据。
+**Four legal, credit and disclosure sources**: 国家法律法规数据库 (National People's Congress Standing Committee General Office), 信用中国 (National Public Credit Information Center), 国家企业信用信息公示系统, and 巨潮资讯网 (the Shenzhen exchange's disclosure platform). These four carry most legal-text quantification and firm-panel work, each with hard constraints: the law database's electronic text is not the authoritative text, administrative penalties have a publication window, firm annual-report financials are voluntarily disclosed, and 巨潮 gives announcement originals rather than structured data.
 
-**两个交易与资源平台**：全国公共资源交易平台（单条公告级，含项目所在地区编码）与中科院 RESDC 资源环境科学与数据平台（1km 栅格加省市县汇总表）。前者「交易公开」栏目只有近 6 个月窗口，后者免费注册每天只能下 3 条。
+**Two transaction and resource platforms**: 全国公共资源交易平台 (per-announcement, with project region codes) and 中科院 RESDC 资源环境科学与数据平台 (1km raster plus province/city/county summary tables). The former's "交易公开" section only holds a 6-month window; the latter allows 3 downloads a day on free registration.
 
-**四个收费数据库**：CSMAR（国泰安）、CNRDS、北大法宝、Wind 金融终端（万得）。四个都是机构订阅制、个人买不到，走学校图书馆 IP；采购均为单一来源，理由是「由具有单一知识产权并单独销售的供应商提供，只能从唯一数据库供应商采购」。价格已核到各校实际成交价，写在各自的 `cost` 字段里：CSMAR 49,980 至 485,000 元、CNRDS 约 28 万元（150 个子库）、北大法宝 59,500 至 90,000 元、Wind 单账号 68,000 元到整单 162.9 万元。CSMAR 与 Wind 品类大幅重叠，学校通常只订一家。
+**Four paid databases**: CSMAR（国泰安）, CNRDS, 北大法宝 and the Wind financial terminal. All four are institutional subscriptions that individuals cannot buy; access is via the university library's IP range. Procurement is single-source in every case, on the grounds that "the supplier holds a single intellectual property right and sells alone, so it can only be procured from the sole database supplier". Actual transaction prices at individual universities have been verified and recorded in each source's `cost` field: CSMAR CNY 49,980–485,000; CNRDS about CNY 280,000 (150 sub-libraries); 北大法宝 CNY 59,500–90,000; Wind CNY 68,000 for a single account up to CNY 1,629,000 for a full order. CSMAR and Wind overlap heavily, so universities usually subscribe to one.
 
-其中**国家哲学社会科学文献中心**（ncpssd.cn）补上了文献检索这一块：免费注册后检索、在线阅读，中文期刊论文可下载全文，外文期刊与古籍仅在线阅读。收录中文社科期刊 2400 多种、核心期刊 850 多种。
+**国家哲学社会科学文献中心** (ncpssd.cn) fills the literature-search gap: free registration gives search and online reading, Chinese journal articles can be downloaded in full, foreign journals and classical texts are online-only. It indexes 2,400+ Chinese social-science journals, 850+ of them core journals.
 
-**国务院公报**值得单独说：《立法法》规定在国务院公报上刊登的行政法规和规章文本为标准文本，刊登的各类公文与正式文件具有同等效力。历史公报可在中国政府网免费浏览下载，但 1967–1979 年缺。
+**国务院公报** deserves its own note: under the Legislation Law, administrative regulations and rules published in the State Council Gazette are the authoritative text, and documents published there carry the same force as the formal documents. Historical issues are free to browse and download on the Chinese government website, but 1967–1979 are missing.
 
-**两个聚合平台**是这轮新增的。人大社会科学数据资源平台（CSSD）2026 年 7 月上线，已发布 CGSS、CEPS、CLASS 中国老年社会追踪调查、中国雇主—雇员匹配数据跟踪调查四个库；北大开放研究数据平台 2015 年建成，含 CFPS、CHARLS、CLHLS、ESIEC 中国企业创新创业调查等空间。两者都要实名认证，公开数据一键下载、受限数据在线申请。它们的价值是一次找到多个调查的统一入口，代价是每个数据集的省份覆盖仍要单独核。
+**The two aggregators** are recent additions. 人大社会科学数据资源平台 (CSSD) launched in July 2026 and has released four libraries: CGSS, CEPS, CLASS 中国老年社会追踪调查 and the China employer–employee matched tracking survey. 北大开放研究数据平台 was built in 2015 and holds CFPS, CHARLS, CLHLS, ESIEC 中国企业创新创业调查 and more. Both require real-name authentication; open data downloads in one click, restricted data is applied for online. Their value is a single entry point to several surveys at once; the cost is that each dataset's provincial coverage still has to be checked separately.
 
-**中国裁判文书网**必须单独提醒。上网文书数量逐年大幅下降：2020 年 1920 万件、2021 年 1490 万件、2022 年 1040 万件、2023 年 511 万件；截至 2025 年 5 月累计公开超 1.54 亿份。Wu 等（2026，*Sociological Methodology*）用 3000 多个法院的数据指出上传率差异极大、大量案件信息缺失，且有案件被静默移除。**做司法实证必须显式处理缺失，不能把「查不到文书」当成「没有这类案件」。** 另外《互联网公布裁判文书的规定》第四条列的四类不公布情形（国家秘密、未成年人犯罪、调解结案、离婚或未成年子女抚养监护）是结构性缺失，不是随机缺失。
+**中国裁判文书网** needs a separate warning. The number of published judgments has fallen sharply year on year: 19.2 million in 2020, 14.9 million in 2021, 10.4 million in 2022, 5.11 million in 2023; cumulative publications passed 154 million as of May 2025. Wu et al. (2026, *Sociological Methodology*), using data from 3,000+ courts, show upload rates vary enormously, large amounts of case information are missing, and some cases are silently removed. **Empirical judicial research has to handle the missingness explicitly — "no judgment found" is not "no such case".** Also, the four non-publication categories in Article 4 of the Provisions on Publishing Judgments Online (state secrets, juvenile offences, cases settled by mediation, divorce and custody of minor children) are structural, not random, missingness.
 
-**中国政府采购网**的数据接口不是给研究者用的。规范 V1.0 由财政部 2024-03 印发、当前 v1.2（2026-03），用途是地方分网向中央主网推送数据，申请需以公函形式向财政部信息网络中心提出、由财政厅局正式人员对接。研究者能用的是网页公开检索。
+**The 中国政府采购网 data interface is not built for researchers.** Specification V1.0 was issued by the Ministry of Finance in 2024-03 and the current version is v1.2 (2026-03). Its purpose is for local sub-networks to push data to the central portal, and applications must be made by official letter to the Ministry's information network centre with a provincial finance department official as the contact. What researchers can actually use is the public web search.
 
-### 国际（22 个）
+### International (22)
 
-| 数据源 | 拿到什么 | 关键提醒 |
+| Source | What you get | Key caveat |
 |---|---|---|
-| World Bank Enterprise Surveys | 企业层面微观数据，181 个经济体；**中国 2024 年调查已发布** | 注册免费下载；指标 CC BY 4.0 |
-| WGI 全球治理指标 | 六维度治理得分，216 个经济体 1996–2025 | **基于感知数据，应视为估计值**；2025 年方法学修订后历史值已回溯重算 |
-| IPUMS International | 104 国 405 次普查 145 项调查 | **中国样本只到 2000 年**（1982/1990/2000），没有 2010 和 2020 |
-| EM-DAT 灾害数据库 | 1900 年至今 27000+ 条灾害记录 | 纳入门槛四者至少一：10 人死亡 / 100 人受影响 / 宣布紧急状态 / 呼吁国际援助；非商业免费 |
-| V-Dem 民主指数 | 531 个指标 + 251 个指数，1900–2025 | 免费无需注册；**衍生产品须按相同许可分发（share-alike）** |
-| Our World in Data | 二次加工的图表数据，CSV + 元数据 | **正式引用应回到原始数据源**；区域平均分国家平均与人口加权两种，结论可能不同 |
-| EOG 夜间灯光 | VIIRS / DMSP 栅格 | DMSP-OLS 无星上定标，有饱和与跨卫星不一致，做趋势要先校正 |
-| Comparative Agendas Project | 政策议题编码，20 多国 | **主站没有中国项目**；国内有学者据 1980–2019《国务院公报》做过，数据集未公开，需向作者索取 |
-| QoG（哥德堡大学） | 约 2100 变量 / 80 个来源，1946–2025，含中国 | **仅学术非商业、禁再分发**；Stata/IC 打不开完整 Standard，要用 `use varlist using` |
-| Open Budget Survey（IBP） | 预算透明度 / 公众参与 / 监督三分，2006 起 | **109 题简单平均隐含加权严重不均**（54 题评预算草案，公民预算只 4 题）；只评中央政府 |
-| Asian Barometer | 个体级政治态度，含中国大陆 | **中国大陆只到 Wave 3（2011）**；国别专属变量不开放；与 AsiaBarometer 是两个项目 |
-| Transparency International CPI | 0–100 清廉指数，约 180 国 | **测感知不测腐败本身**；1–2 分变化不显著；2012 年之前不可比 |
-| World Bank WDI | 1960–2025，近 16000 条时间序列 | CC BY 4.0；**只有国家级粒度**；API v1 已于 2020-06-19 关闭要用 v2 |
-| GHSL 全球人类住区图层 | 建成区 / 人口栅格，1975–2030 每 5 年 | **必须引用同行评议论文**；四种坐标系取错面积就错；2030 是预测值 |
-| WHO 全球卫生观察站（GHO） | 国家级卫生指标，部分有次国家估计 | **中国人口数用的是 UNDESA WPP 2022 估计**，与国家统计局、卫健委三套口径会打架 |
-| IHME 全球疾病负担（GBD） | 204 国 + 660 个次国家级（含中国省级） | 必须注册账号；学术免费但要接受非商业用户协议 |
-| WorldPop 全球人口栅格 | 100m / 1km 栅格，Global2 R2025A | **2025–2030 是预测值不是观测值**；国家总量对齐 UN WPP 2024，与统计局口径不同 |
-| UN Comtrade 商品贸易统计 | 报告国 × 伙伴国 × HS 编码 × 年份 | **免费版每次请求上限 100,000 条**、API 每天 500 次，大面板会被静默截断 |
-| ASEANstats 东盟统计门户 | 成员国 × 年份（国家级） | **东帝汶是 2025 年版才纳入统计覆盖的**，做长面板早期年份会缺 |
-| WJP 法治指数 | 143 个国家与法域 | **Factor 9（非正式司法）不计入总分与排名**，做子维度分析要确认用的是总分还是分项 |
-| UNODC 数据门户 | 国家级为主，故意杀人有城市级 | 国家数据由成员国自愿提交，提交率与口径差异大；区域与全球估计是 UNODC 生成的，不是实测加总 |
-| OECD 数据浏览器与 Government at a Glance | 国家级，38 个成员国加部分伙伴经济体 | **中国不是 OECD 成员国**，做不了中国对 OECD 的完整比较 |
+| World Bank Enterprise Surveys | Firm-level microdata, 181 economies; **the China 2024 round is published** | Free download with registration; indicators are CC BY 4.0 |
+| WGI 全球治理指标 | Six governance dimensions, 216 economies, 1996–2025 | **Perception-based, treat as estimates**; the 2025 methodology revision back-cast the historical values |
+| IPUMS International | 405 censuses and 145 surveys across 104 countries | **The China sample stops at 2000** (1982/1990/2000); no 2010 or 2020 |
+| EM-DAT 灾害数据库 | 27,000+ disaster records from 1900 | Entry threshold is any one of: 10 deaths / 100 affected / declared state of emergency / international assistance requested; free for non-commercial use |
+| V-Dem 民主指数 | 531 indicators + 251 indices, 1900–2025 | Free, no registration; **derivative products must be shared under the same licence (share-alike)** |
+| Our World in Data | Repackaged chart data, CSV + metadata | **For formal citation go back to the original source**; regional averages come in country-average and population-weighted variants and can give different answers |
+| EOG 夜间灯光 | VIIRS / DMSP rasters | DMSP-OLS has no on-board calibration, saturates and is inconsistent across satellites — calibrate before trending |
+| Comparative Agendas Project | Policy-topic coding, 20+ countries | **The main site has no China project**; Chinese scholars have done it from the 1980–2019 《国务院公报》 but the dataset is unpublished and must be requested from the authors |
+| QoG（哥德堡大学） | ~2,100 variables / 80 sources, 1946–2025, includes China | **Academic non-commercial only, no redistribution**; Stata/IC cannot open the full Standard library, use `use varlist using` |
+| Open Budget Survey（IBP） | Budget transparency / public participation / oversight, from 2006 | **A simple average over 109 questions implies badly uneven weighting** (54 questions score the draft budget, only 4 the citizens' budget); covers central government only |
+| Asian Barometer | Individual-level political attitudes, includes mainland China | **Mainland China stops at Wave 3 (2011)**; country-specific variables are not released; it is a different project from AsiaBarometer |
+| Transparency International CPI | 0–100 corruption index, ~180 countries | **Measures perception, not corruption**; a 1–2 point move is not significant; not comparable before 2012 |
+| World Bank WDI | 1960–2025, ~16,000 time series | CC BY 4.0; **national granularity only**; API v1 was retired on 2020-06-19, use v2 |
+| GHSL 全球人类住区图层 | Built-up area / population rasters, every 5 years 1975–2030 | **Must cite the peer-reviewed paper**; picking the wrong of four coordinate systems gives the wrong area; 2030 is a projection |
+| WHO 全球卫生观察站（GHO） | National health indicators, some with subnational estimates | **China's population uses the UNDESA WPP 2022 estimate**, which will disagree with the NBS and the health commission |
+| IHME 全球疾病负担（GBD） | 204 countries + 660 subnational units (including Chinese provinces) | Account required; free for academic use but you must accept the non-commercial user agreement |
+| WorldPop 全球人口栅格 | 100m / 1km rasters, Global2 R2025A | **2025–2030 are projections, not observations**; national totals align to UN WPP 2024, which differs from the NBS definition |
+| UN Comtrade 商品贸易统计 | Reporter × partner × HS code × year | **The free tier caps each request at 100,000 records** and the API at 500 calls a day; a large panel will be silently truncated |
+| ASEANstats 东盟统计门户 | Member state × year (national) | **Timor-Leste only entered statistical coverage in the 2025 edition**, so early years of a long panel will be missing |
+| WJP 法治指数 | 143 countries and jurisdictions | **Factor 9 (informal justice) is excluded from the total score and ranking**; for sub-dimension work confirm whether you are using the total or the component |
+| UNODC 数据门户 | Mostly national; intentional homicide has city level | National data is voluntarily submitted by member states, with wide variation in submission rates and definitions; regional and global estimates are UNODC-generated, not summed from measurements |
+| OECD 数据浏览器与 Government at a Glance | National, 38 members plus some partner economies | **China is not an OECD member**, so a full China-versus-OECD comparison is not possible |
 
-**三条通用的口径提醒**
+**Three general definition reminders**
 
-- **国际源绝大多数是国家层面的。** 除 WBES（企业层面）、Asian Barometer（个体层面）、IPUMS（个体层面）外，WGI、V-Dem、EM-DAT、OWID、QoG、OBS、CPI、WDI、WHO GHO、UN Comtrade、ASEANstats、WJP、UNODC、OECD 的分析单位都是国家或经济体。海南是省，跟这些数据对不上——它们的价值在于做国际比较或给制度背景，不能替代本地数据。GHSL 与 WorldPop 是两个例外，给的是栅格，可以分区统计到海南各市县；IHME GBD 有次国家级估计，含中国省级。
-- **灾害事件数的上升主要反映报告改善**，不能用来判断灾害总数变化。这是 EM-DAT 自己的口径提醒，OWID 转述时也强调了。
-- **感知类指标不能当客观度量。** WGI 与 CPI 都是感知数据，CPI 明确不覆盖公民直接经历、税务欺诈、非法资金流动、洗钱、私营部门腐败与非正规经济。写「腐败程度」而不写「腐败感知」会被审稿人抓。
+- **Almost all international sources are national-level.** Apart from WBES (firm level), Asian Barometer (individual) and IPUMS (individual), the unit of analysis for WGI, V-Dem, EM-DAT, OWID, QoG, OBS, CPI, WDI, WHO GHO, UN Comtrade, ASEANstats, WJP, UNODC and OECD is the country or economy. Hainan is a province and does not line up with any of them — their value is international comparison or institutional context, not a substitute for local data. GHSL and WorldPop are the two exceptions, since they are rasters and can be aggregated to Hainan's cities and counties; IHME GBD has subnational estimates including Chinese provinces.
+- **A rising disaster count mostly reflects better reporting** and cannot be read as a change in the number of disasters. This is EM-DAT's own caveat, and OWID repeats it.
+- **Perception indices are not objective measures.** Both WGI and CPI are perception data, and CPI explicitly does not cover direct citizen experience, tax fraud, illicit financial flows, money laundering, private-sector corruption or the informal economy. Writing "level of corruption" instead of "perceived corruption" will get caught by reviewers.
 
-## 方法库
+## Methods library
 
-16 个方法，按「什么时候该用、什么时候会废」写，不是软件操作手册。每条含：适用问题、需要的数据条件、样本量下限、前提假设、常见失败原因、不适用情形、海南特定提醒、软件命令、出处。
+16 methods, written as "when to use it, when it fails" rather than a software manual. Each entry carries: applicable question, data requirements, minimum sample size, assumptions, common failure modes, when not to use it, Hainan-specific notes, software commands, provenance.
 
-7 类研究问题：政策效应评估（因果识别）、影响因素与相关关系、描述现状、指数构建与综合评价、政策文本量化、作用机制与渠道、定性案例。
+7 question types: policy effect evaluation (causal identification), determinants and correlation, describing the status quo, index construction and composite evaluation, policy-text quantification, mechanisms and channels, qualitative case work.
 
-**最要紧的一条**：政策分批实施时，双向固定效应（TWFE）不能作为唯一结论。它是若干 2×2 比较的加权平均，其中包含「已处理组当对照组」的禁止比较，处理效应异质时可能给出误导性的量级甚至符号相反的估计。`recommend_method` 传 `staggered_treatment=true` 会直接警告这一点。
+**The one that matters most**: when a policy rolls out in stages, two-way fixed effects (TWFE) cannot be the sole conclusion. It is a weighted average of a set of 2×2 comparisons, some of which use already-treated units as controls — a forbidden comparison — and with heterogeneous treatment effects it can produce a misleading magnitude or even the wrong sign. Passing `staggered_treatment=true` to `recommend_method` warns about this directly.
 
-**一个对「结果不显著」很关键的实证发现**：Chiu 等（2026）重分析了 49 篇已发表的面板研究，换成异质性稳健估计量后，「不再拒绝零假设」的研究从 TWFE 下的 1 篇升到 12 篇。主要原因不是 TWFE 点估计有偏，而是异质性稳健估计量的标准误更宽——同样的数据跨不过显著性门槛。所以「换成 CS/SA 后不显著了」不是算错，是更诚实的推断。
+**One empirical finding that matters a lot for "insignificant results"**: Chiu et al. (2026) reanalysed 49 published panel studies, and after switching to heterogeneity-robust estimators the number of studies that "no longer reject the null" rose from 1 under TWFE to 12. The main reason is not that the TWFE point estimate is biased but that heterogeneity-robust estimators have wider standard errors — the same data no longer clears the significance threshold. So "it became insignificant after switching to CS/SA" is not a calculation error, it is a more honest inference.
 
-**机制检验按江艇（2022）的建议写**：只考察 X→M，不照搬心理学的逐步法。江艇原文指出，中介效应检验的适用前提是识别 X→M 和 M→Y 的因果关系都比较容易，而观测性数据里两条都成立的情况很少。
+**Write mechanism tests the way 江艇 (2022) recommends**: examine X→M only, and do not copy the stepwise procedure from psychology. 江艇's point is that mediation testing presupposes that both X→M and M→Y are easy to identify causally, and in observational data both holding at once is rare.
 
-## 不显著了怎么办
+## When results come out insignificant
 
-`diagnose_insignificance` 返回六步排查清单，顺序不要跳：
+`diagnose_insignificance` returns a six-step checklist. Do not skip ahead:
 
-1. 确认代码、数据和变量没有基础错误
-2. 回到研究设计与样本形成过程
-3. 检查模型假设与分析选择
-4. 看效应大小和置信区间，而不是只看 P 值
-5. 区分「不支持假设」与「证明没有效应」
-6. 区分验证性与探索性分析
+1. Confirm there are no basic errors in code, data or variables
+2. Go back to the research design and how the sample was formed
+3. Check model assumptions and analytical choices
+4. Look at effect sizes and confidence intervals, not just P values
+5. Distinguish "the hypothesis is not supported" from "there is proven to be no effect"
+6. Distinguish confirmatory from exploratory analysis
 
-同时给出 7 条禁止动作（删掉让结果不显著的样本、无依据换变量、跑一堆模型只报显著的等）、三种证据状态各自的写法、合规表述模板和统计功效要点。
+It also returns 7 forbidden moves (dropping the observations that make the result insignificant, swapping variables without justification, running a pile of models and reporting only the significant ones, and so on), how to write up each of three evidence states, compliant phrasing templates, and the statistical-power essentials.
 
-## 试试看
+## Try it
 
-装好之后可以直接问 AI：
+Once installed, you can just ask the AI:
 
-- 「海南做政策文本量化有哪些免费数据？」
-- 「我要测市县政务服务效能，数据拿得到吗？」
-- 「海南 19 个市县怎么分组？」
-- 「12345 热线的满意率能直接引用吗？」
-- 「政策是分批落地的，我该用什么方法？」
-- 「我想做市县面板，19 个市县够跑固定效应吗？」
-- 「回归结果不显著，是不是样本太少了？」
-- 「机制检验怎么做才算规范？」
-- 「CGSS 和 CFPS 哪个覆盖海南？」
-- 「我想做企业层面的研究，有哪些数据能用？」
-- 「海南的夜间灯光数据怎么拿？」
-- 「国际治理指标能拿来比较海南吗？」
+- "What free data is there for policy-text quantification in Hainan?"
+- "I want to measure city/county government-service efficiency — can I get the data?"
+- "How are Hainan's 19 cities and counties grouped?"
+- "Can I cite the 12345 hotline satisfaction rate directly?"
+- "The policy rolled out in stages — what method should I use?"
+- "I want a city/county panel; are 19 units enough for fixed effects?"
+- "The regression is insignificant — is the sample too small?"
+- "What counts as a properly specified mechanism test?"
+- "Which of CGSS and CFPS covers Hainan?"
+- "I want firm-level research — what data can I use?"
+- "How do I get nighttime-lights data for Hainan?"
+- "Can international governance indicators be used to compare Hainan?"
 
-## 数据从哪来
+## Where the data comes from
 
-`data/` 下五个 JSON，每条记录都带 `evidence_url`（原始出处）和 `verified`（核验日期）：
+Five JSON files under `data/`, every record carrying `evidence_url` (original source) and `verified` (date checked):
 
-- `sources.json` — 94 个数据源（海南 33 / 国家级 39 / 国际 22）+ 19 个市县与经济圈分组
-- `pitfalls.json` — 83 条口径坑（high 42 / medium 37 / low 4）
-- `journals.json` — CSSCI 期刊
-- `methods.json` — 16 个实证方法 + 期刊报告要求
-- `diagnostics.json` — 不显著六步排查、禁止动作、合规表述
+- `sources.json` — 94 data sources (33 Hainan / 39 national / 22 international) + 19 city/county and economic-circle groupings
+- `pitfalls.json` — 83 definition traps (42 high / 37 medium / 4 low)
+- `journals.json` — CSSCI journals
+- `methods.json` — 16 empirical methods + journal reporting requirements
+- `diagnostics.json` — the six-step insignificance checklist, forbidden moves, compliant phrasing
 
-**所有数字都会过期。** 政策文件库的条数、开放平台的数据集数、12345 的年度办件量，官方随时在更新。引用前必须回到 `evidence_url` 核验。方法规范同样会随学界共识变化——交叠 DID 这一波方法更替就发生在最近五年内。
+**Every number goes stale.** The document count in the policy library, the dataset count on the open platform, the annual 12345 case volume — all of it changes without notice. Go back to `evidence_url` and verify before citing. Method norms shift with scholarly consensus too — the staggered-DID turnover happened within the last five years.
 
-## 目录结构
+## Directory structure
 
 ```
 hainan-pa-data/
-├── server.py          # 本地版 MCP server（stdio + Streamable HTTP，零依赖）
-├── data/              # 五个 JSON 数据文件（两个实现共用）
+├── server.py          # Local MCP server (stdio + Streamable HTTP, zero dependencies)
+├── data/              # Five JSON data files (shared by both implementations)
 ├── worker/
-│   ├── src/index.js   # Cloudflare Worker 版入口（零依赖）
-│   ├── test.mjs       # Worker 版自检，110 项
-│   └── parity.mjs     # Worker 与 Python 版的一致性对照
-├── wrangler.jsonc     # Cloudflare 部署配置
-├── package.json       # 只为 npm 脚本，零依赖
+│   ├── src/index.js   # Cloudflare Worker entry point (zero dependencies)
+│   ├── test.mjs       # Worker self-test, 110 checks
+│   └── parity.mjs     # Parity check between the Worker and Python builds
+├── wrangler.jsonc     # Cloudflare deployment config
+├── package.json       # Only for npm scripts, zero dependencies
 ├── README.md
+├── README.zh-CN.md
 ├── LICENSE
 └── .gitignore
 ```
 
-## 自检
+## Self-tests
 
 ```bash
-# 本地版（Python）
+# Local build (Python)
 python server.py --selftest
 
-# 远程版（Cloudflare Worker，不需要装 wrangler）
+# Remote build (Cloudflare Worker, no wrangler needed)
 node worker/test.mjs
 
-# 两个实现的输出是否一致（需要 Python）
+# Whether the two implementations agree (needs Python)
 node worker/parity.mjs
 ```
 
-**本地版 97 项**：JSON 能加载、结构完整、id 无重复、字段齐全、`related_topics` 指向已定义方向、`unit_levels` 取值合法、`scope` 取值合法且三种范围都有源、海南本地源不含微观单位而国家级源里有、市县名单 19 个且无重复、经济圈成员都在名单内、方法库的前提问答类型都指向已定义类型、六步排查序号连续、10 个工具已注册、关键行为符合预期（未知工具报错、个体层面触发警告、中文长词能匹配、市县筛选正确、scope 筛选正确、分批实施触发 TWFE 警告、不传参数也能返回六步），以及 **HTTP 端到端**（起临时端口真发 initialize / tools/list / tools/call / 批量请求 / 只含通知的 202）。
+**Local build, 97 checks**: JSON loads, structure is complete, ids are unique, fields are present, `related_topics` point at defined directions, `unit_levels` values are legal, `scope` values are legal with all three scopes populated, Hainan-local sources carry no micro units while national ones do, the city/county list has 19 unique entries, economic-circle members are all in that list, the method library's question types all point at defined types, the six-step sequence is contiguous, 10 tools are registered, key behaviours behave as expected (unknown tool errors, individual-level triggers a warning, long Chinese terms match, city/county filtering is correct, scope filtering is correct, staggered treatment triggers the TWFE warning, the six steps come back even with no arguments), plus **HTTP end-to-end** (a temporary port really receives initialize / tools/list / tools/call / batched requests / a notification-only 202).
 
-**Worker 版 110 项**：同样覆盖上面这些，另外加了 `fetch` 处理器的端到端（healthz、Origin 白名单、405 / 204 / 404 / 400）和 CPU 预算实测——本机最慢的工具是 `assess_feasibility` 约 2.1 ms，占免费版每请求 10 ms 预算的约五分之一（Workers 的 CPU 通常比桌面慢，但仍很宽裕）。打包后 896 KB / gzip 206 KB。
+**Worker build, 110 checks**: everything above, plus `fetch`-handler end-to-end (healthz, Origin allowlist, 405 / 204 / 404 / 400) and a CPU budget measurement — the slowest tool on this machine is `assess_feasibility` at about 2.1 ms, roughly a fifth of the free tier's 10 ms per-request budget (Workers CPUs are usually slower than a desktop, but there is plenty of headroom). Bundled size is 896 KB / 206 KB gzipped.
 
-**一致性对照 53 个用例**：对同一组输入分别调两边的 10 个工具，逐字比较输出，含各类报错文案。
+**Parity, 53 cases**: calls all 10 tools on both builds with the same inputs and compares the output byte for byte, including the various error messages.
 
-## 怎么加一个数据源
+## How to add a data source
 
-编辑 `data/sources.json`，在 `sources` 数组里加一项，必填：
+Edit `data/sources.json` and add an entry to the `sources` array. Required fields:
 
-- `id` — 唯一标识
-- `scope` — 数据范围，取值 `hainan` / `national` / `international`
+- `id` — unique identifier
+- `scope` — data scope, one of `hainan` / `national` / `international`
 - `name` / `provider` / `url`
 - `access` / `cost` / `granularity` / `time_span`
-- `unit_levels` — 分析单位，取值 `individual` / `household` / `firm` / `city-county` / `district` / `province` / `country` / `grid` / `document` / `mixed`
-- `related_topics` — 指向 `topics` 里已定义的 id
-- `evidence_url` / `verified` — **出处和核验日期，不填自检会失败**
+- `unit_levels` — unit of analysis, one of `individual` / `household` / `firm` / `city-county` / `district` / `province` / `country` / `grid` / `document` / `mixed`
+- `related_topics` — must point at an id defined in `topics`
+- `evidence_url` / `verified` — **provenance and verification date; the self-test fails without them**
 
-加完跑一遍 `python server.py --selftest`，再跑 `node worker/parity.mjs` 确认两边一致。
+After adding, run `python server.py --selftest`, then `node worker/parity.mjs` to confirm both builds agree.
 
-## 局限
+## Limitations
 
-- 只收**官方或权威机构发布、来源可核验**的数据源。免费源优先使用；权威机构（官方统计部门、政府部委、科研院所、国际组织、有明确学术出版责任的数据库商）通过正规渠道提供的收费数据同样收录，收费标准与获取门槛写在 `cost` 字段。爬取转卖、来源不明、无法追溯原始出处的二手数据包，以及把免费年鉴拆包转卖的第三方站不在其中。
-- **CHNS 与 CHNCS 是两套覆盖口径，「第 12 轮」这个说法还有第三套。** CHNS 官网 Study Population 页列 15 省，不含海南与河北；但 2026 年两篇基于「中国健康与营养队列（CHNCS）」的论文分别列 17 省（含海南、河北）和 16 省（含海南、不含北京）。冲突的根源不是哪一方错了，而是两个名字对应两套覆盖范围：CHNS 是北卡罗来纳大学人口研究中心侧的英文项目名，CHNCS 是中国疾控中心营养与健康所侧的队列名。两者不能互相替用。另外两篇都自称「第 12 轮」的论文省份名单也完全不同——China CDC Weekly 2025 年那篇写 10 个省级行政区（含山西，而山西不在官网 15 省名单里）、10,103 名对象，《卫生研究》2026 年那篇写 16 省含海南、17,087 名有效样本。所以「第 12 轮」不能当省份名单用。
-- **CHIP 七轮全部不覆盖海南，CLHLS 的海南在名单里但没有抽样点。** CHIP 1988–2023 七轮的省份名单没有任何一轮含海南，选题阶段就该排除。CLHLS 的 23 省名单含海南，但抽样点只在 22 个调研省份（不含海南）选，海南是第 5、6、7 波才作为第 23 个省加入——「名单里有海南」不等于「海南有样本」。
-- **CNHS 的数据论文说含海南，实际发布的数据集一个都不含。** IJE 的 Data Resource Profile 列 11 省含海南（2012–2017、53,895 人、10 个民族），但国家人口健康科学数据中心 2026-10 实际发布的 7 个省级数据集是陕西、江苏、吉林、广东、天津、辽宁、安徽，全是汉族单省数据集。而且两者是两个不同项目，不能互相替用。获取限制也是全部调查里最严的：仅限中国机构和公民、境内科研教学、禁商业与国际交流合作、走「数据可用、不可下载」的远程分析平台。
-- **国家统计局微观数据实验室必须现场使用。** 人口普查微观数据、住户收支、规上工业企业财务数据都在里面，但审核通过后要按预约时间去实验室，不能远程下载。中间成果带离原则上不超过 5 页，非正式研究人员要副高级及以上职称专家签字推荐并盖专家单位公章，最终成果还要过审才能发表。做技术路线时不能按「填表等审核」估周期。
-- **自贸港园区营收口径被批发业主导。** 2026 年前三季度 13 个重点园区营收同比下降 18.0%，剔除批发业影响后降幅收窄 14 个百分点，而同期税收 +12.8%、货物进出口 +18.2%、固投 +6.9%。拿园区营收做时间序列或 DID 会得到假结果，要么换税收、投资、进出口口径，要么把批发业单独拆出来做稳健性检验。
-- **海南统计月报的栏目不固定，网页版分市县表是图片。** 分市县生产总值、地区生产总值增长速度、分市县社会消费品零售总额只在季度末的期次里有，2026 年 10 月和 11 月期都没有。统计局「数据发布与解读」栏目发的分市县表是 PNG 图片，要批量取数得 OCR 或回月报 PDF。采集成本要算进技术路线。
-- **海南「十五五」规划纲要的指标表有三条表注，不读会取错数。** 纲要（琼府〔2026〕10 号）专栏 1 的 24 项主要指标表头写「2025年」，但表注第②条写明带 * 的 6 个数据行是 2024 年数据：全员劳动生产率增长 1.9、每千人口执业医师数 2.78、注册护士数 4.02、人均预期寿命 80.5、非化石能源占能源消费总量比重 20.9、能源综合生产能力 1086.47 万吨标准煤。第③条说明优良水体比例因增加了水生态监测评价内容、正按生态环境部部署开展全面监测，暂无 2025 年现状值。指标 14「3 岁以下婴幼儿入托率提高」既无基期值也无 2030 目标值，只有 5 年累计〔8 以上〕个百分点。纲要全文是政府网通知页挂的 .doc 附件，通知正文只有 685 字且标注「此文有删减」，不含指标表。
-- **2025 年海南货物进出口总额增长是 -0.7%，而「十五五」目标年均 +10%。** 这是纲要专栏 1 那组开放指标里唯一基期为负的（同表服务进出口总额增长 2025 年 +22.1%、目标年均 20%；实际使用外资 +19.9%、目标年均 10%；出入境人次 271.2 万人次、2030 年 520 万人次）。「十四五」章给的基数是货物贸易年均增长 24.1%，说明 2025 年是明显掉速的一年。做贸易类政策的 DID 基期或合成控制拟合期时要把这个掉速算进去。
-- **「十五五」8 项约束性指标里有 5 项的 2030 目标不是具体数值。** 单位地区生产总值二氧化碳排放降低、市县 PM2.5 年均浓度、优良水体比例、非化石能源占能源消费总量比重、粮食综合生产能力写的是「完成国家下达目标」或「完成经国家审核衔接后确定的目标」，海南自己没给数；其中碳排放和优良水体比例连 2025 年基期值都没有。24 项里能做目标达成度评估的是有具体 2030 数值的 18 项（16 项预期性里除指标 14 外的 15 项，加劳动年龄人口平均受教育年限 11.8 年、森林覆盖率 ≥62%、能源综合生产能力 1800 万吨标准煤这 3 项约束性）。技术路线里要写清哪些指标因为缺目标值被排除。
-- **海南日报封关一年数据正文比同版 infographic 和政府网实录大 10 倍。** 2026-12-18 第 3 版正文写「零关税」综合享惠货值 3864 亿元、加工增值免关税内销货值 103.3 亿元、进出境旅客 2722 万人次；同一份 PDF 的 infographic 写 386.4 亿元、10.3 亿元，海南省人民政府网 2026-12-17 发布会实录与人民网转载是 386.4 亿元、10.3 亿元、272.2 万人次。减免关税 6136.4 万元两处一致，所以不是整体小数点错位。同版还有一处口径冲突：正文写「海南企业货物贸易进出口 3685.1 亿元、同比增长 40.53%」，infographic 写「货物贸易进出口总额 3435 亿元、同比增长 40.5%」，政府网实录是 3435 亿元。封关数据一律回政府网发布会实录取数；三个发布时点的统计截止日不同（封关半年发布会截至 2026-05-31、人大执法检查组报告截至 2026-09-30、封关一年发布会截至 2026-11-30），拼时间序列要统一截止日。
-- **自贸港统计监测制度公开了 72 项指标体系，但数据「暂不对外发布」。** 《海南自由贸易港建设统计监测制度》是国家统计局 2024 年 4 月制定的国统字〔2024〕37 号，有效期至 2027 年 4 月，监测范围海南岛全岛、实际监测海南省全省，1 张综合表 72 项指标（代码 01–72）加 28 张部门情况表（区监 HN302–HN329 表，报送单位从省委人才发展局、省高院、省发改委到海口海关、省税务局共 28 家），年报加半年报。制度文本、第四章主要指标解释、第五章 2025 年参考目标值全公开，但总说明第（七）条写明「本制度取得的统计资料主要用于海南自由贸易港建设统计监测分析，暂不对外发布」。所以这份制度能当指标体系与口径定义的权威来源用，不能当数据源用——72 项指标的数值要回各部门公开渠道分别找。数据来源写明是海南省统计局、国家统计局海南调查总队和海南省相关部门，且无新增统计调查，全部指标都是现有统计的再组织。两处容易踩：它挂在三亚市统计局网站的「统计调查制度」栏目下，容易被当成三亚市自己的制度；第五章的参考目标值是 2025 年的、来源是「十四五」纲要和各部门规划，现在已过期，和「十五五」纲要专栏 1 的 2030 年目标是两套体系不能混用，72 项里也只有 41 项有具体数值，另 31 项写的是「监测指标」「逐年增加」「完成年度目标」这类没法算完成率的表述。
-- **海南部门统计资料与统计局数据重复交叉时，未经协商一致不得公布。** 《海南省统计管理规定》（2023-07-21 省七届人大常委会第五次会议第二次修订、2023-08-01 施行）第十三条要求部门实施统计调查取得的资料由本部门依法公布、公布前抄送同级统计机构；与统计机构数据有重复交叉的，应就指标涵义、调查方法和计算方法协商，未经协商一致不得公布；新闻、出版等单位发布统计资料，内容上应当与其保持一致。第十五条要求政府考核评价涉及现行统计指标的，统一使用经同级统计机构核准的统计数据。这是上面那条海南日报 10 倍错误的法律背景，也是判断某个部门数字能不能引的依据。第十四条另给了一条合法渠道：单位和个人需要了解有关统计资料，可以向统计机构和有关部门查询，统计机构和有关部门应当提供可以公开的统计资料、不得收取费用——下「数据拿不到」的判断前先试这条路。
-- **海南公众满意度调查的方案和样本配额全公开，但原始数据保密，小市县样本只有 121 个。** 海南省统计局「统计知识 → 统计制度」栏目公开了群众安全感（2025 年方案）、食品安全群众满意度、旅游服务满意度、公众生态环境满意度、三亚市城市园林绿化满意度、「谁执法谁普法」履职报告群众满意度这一批调查方案，连抽样方法和样本配额都给了。2025 年群众安全感调查全省目标样本量 8470 个、城乡比约 63:37，方法为计算机辅助电话调查（CATI），对象为全省 16 周岁以上城乡常住居民，2026 年 1—3 月实施。但方案第八条写明原始数据、调查结论、调查资料应当保密、不得对外提供。配额按市县分：海口 2299（秀英 484、龙华 605、琼山 484、美兰 726）、三亚 968（海棠 121、吉阳 363、天涯 363、崖州 121）、儋州 726、文昌 / 琼海 / 万宁各 484、澄迈 / 临高 / 东方 / 乐东 / 陵水各 363、定安 / 屯昌 / 昌江各 242、**五指山 / 琼中 / 保亭 / 白沙各只有 121**。合计只覆盖 18 个市县，**三沙市不在抽样范围内**。做功效分析直接用这组真实配额，别按「每市县几百个样本」估。
-- **综合绩效考核社会评价的评价维度公开，但结果不对社会公布。** 《2022 年度海南省直机关和市县综合绩效考核社会评价调查方案》给了完整维度：省直机关 6 个方面（作风建设、履职尽责、为民办实事、服务市场主体、依法行政、廉洁自律），市县党委政府 13 个方面（作风建设、履职尽责、依法行政、为民办实事、服务市场主体、民生事业、环境保护、营商环境、乡村振兴、基础设施建设、基层党建、党风廉政建设、平安建设）。方法为百人评议，公开评价与群众满意度测评各占综合得分 50%——公开评价从指定部门名册随机抽取后集中面访，群众满意度测评的管理对象与服务对象从被评单位名册随机抽取，**社会公众从全省通信用户中随机抽取、用 12340 热线访问**。但方案第六条写明调查结果仅供省综合绩效考核领导小组办公室实施考核评价参考使用，不对各被评单位及社会公布。这 13 个方面可以当官方绩效指标体系的参照用，具体得分拿不到。
-- **统计制度公开不等于数据公开——每份制度的「统计资料报送和公布」条款措辞不同。** 上面那个栏目 40 份制度与方案，每份「主要内容」都是七段式，第七段决定数据可得性，而措辞差别很大：《海南省新型离岸国际贸易统计报表制度》写「可与省统计局等部门进行共享、对外公开发布按统计法执行」，群众安全感调查方案写「不得对外提供、泄露」，综合绩效考核社会评价写「不对各被评单位及社会公布」。三种措辞对应三种完全不同的可得性，得逐份读第七段，不能因为制度公开就假定数据可得。另外栏目给的是七段式摘要，不含报表表式和指标解释——要表式得另找制度全文（如国统字〔2024〕37 号那份 .doc）。栏目第 2 页的国家统计报表制度（固投、房地产、工业、能源、企业研发、企业创新）还是 2021 版，GDP 核算制度是 2019 版，引用要说明版本年份。
-- **只剩 CMDS、CEPS 两个调查的海南覆盖没核到。** CEPS 只公开了抽样框结构（全国 2870 县抽 15、上海 18 县抽 3、全国 107 个流动人口大县抽 10），28 个入样县的具体省份名单始终未公开；CMDS 官方口径含海南但抽样是流入地重点抽样、不按省等概率。这两个只能主动问项目组。
-- **裁判文书网的数据严重不完整。** 上网量从 2020 年 1920 万件掉到 2023 年 511 万件，各法院上传率差异极大，且有案件被静默移除。做司法实证必须显式处理缺失，不能把「查不到」当成「没发生」。
-- **海南省生态环境厅的月报是 PDF 不是数据表。** 要做 19 市县月度环境质量面板得自己从 PDF 里抄数或写解析脚本，采集成本要算进技术路线；首页实时 AQI 表只列 13 个市县，不能当全样本用。
-- 是静态目录，不联网抓取。判断「能不能拿到」时，它给的是基于目录的推断，不等于数据一定拿得到；有条件开放类数据由数源单位审核。
-- 市县财政预决算和 12345 分平台数据都没有统一入口，采集成本要算进开题的技术路线。
-- 营商环境评价指标体系的总表在商业文库流传，官方原文需向省营商环境建设厅索取，引用定义前务必取得官方版本。
-- 方法库是通用方法学规范，不是某个期刊的投稿要求。`methods.json` 里的报告要求出自《广东财经大学学报》一家，投稿前必须读目标期刊当期的投稿须知。
-- 样本量下限是经验判断，不是硬阈值。同一方法在不同数据生成过程下功效差别很大，最终要自己跑功效分析。
+- Only sources that are **published by an official or authoritative body and verifiable at the origin** are included. Free sources are preferred, but paid data offered through legitimate channels by authoritative bodies (official statistical agencies, government ministries, research institutes, international organisations, database vendors with a clear academic publishing responsibility) is included too, with the pricing and access threshold written into the `cost` field. Scraped-and-resold packages, data of unknown origin, second-hand packages whose original source cannot be traced, and third-party sites that repackage free yearbooks for sale are all excluded.
+- **CHNS and CHNCS are two different coverage definitions, and "round 12" has a third.** The CHNS official Study Population page lists 15 provinces, excluding Hainan and Hebei. But two 2026 papers based on the "China Health and Nutrition Cohort (CHNCS)" list 17 provinces (including Hainan and Hebei) and 16 provinces (including Hainan, excluding Beijing) respectively. The conflict is not that one side is wrong — two names map to two coverage ranges. CHNS is the English project name on the UNC Population Center side; CHNCS is the cohort name on the China CDC Nutrition and Health Institute side. They are not interchangeable. Separately, the two papers that both call themselves "round 12" have completely different province lists: the 2025 China CDC Weekly paper says 10 provincial units (including Shanxi, which is not in the official 15) and 10,103 respondents; the 2026 《卫生研究》 paper says 16 provinces including Hainan and 17,087 valid observations. So "round 12" cannot be used as a province list.
+- **None of CHIP's seven rounds covers Hainan, and CLHLS lists Hainan but has no sampling point there.** No round of CHIP (1988–2023) includes Hainan in its province list — rule it out at topic-selection stage. CLHLS's 23-province list includes Hainan, but sampling points were drawn in only 22 survey provinces (excluding Hainan); Hainan joined as the 23rd province only in waves 5, 6 and 7. "Hainan is on the list" does not mean "Hainan has observations".
+- **The CNHS data paper says it covers Hainan; not one released dataset does.** The IJE Data Resource Profile lists 11 provinces including Hainan (2012–2017, 53,895 respondents, 10 ethnic groups). But the 7 provincial datasets the National Population Health Data Center actually released in 2026-10 are 陕西、江苏、吉林、广东、天津、辽宁、安徽 — all single-province Han datasets. And the two are different projects, not interchangeable. Its access terms are the strictest of any survey here: Chinese institutions and citizens only, research and teaching inside China, no commercial use and no international collaboration, via a "data available, not downloadable" remote analysis platform.
+- **The NBS microdata lab requires on-site use.** Census microdata, household income and expenditure, and above-scale industrial enterprise financials are all in there, but after approval you attend the lab by appointment — no remote download. Interim output taken out is capped at 5 pages in principle, non-established researchers need a recommendation signed by an associate-senior or higher expert with the expert's institution stamp, and the final output has to pass review before publication. Do not estimate the timeline as "submit the form and wait for approval".
+- **Free-trade-port park revenue is dominated by wholesale trade.** Across Q1–Q3 2026 the 13 key parks' revenue fell 18.0% year on year, but the decline narrows by 14 percentage points once wholesale is excluded, while tax revenue rose 12.8%, goods trade 18.2% and fixed-asset investment 6.9% over the same period. Using park revenue for a time series or a DID will produce a spurious result — either switch to tax, investment or trade, or split wholesale out for a robustness check.
+- **The Hainan statistical monthly report's columns are not fixed, and the web version's city/county tables are images.** City/county GDP, GDP growth rate and city/county retail sales appear only in quarter-end issues; the October and November 2026 issues have none. The city/county tables the bureau publishes under "数据发布与解读" are PNG images, so bulk extraction means OCR or going back to the monthly PDF. Budget the collection cost into the research design.
+- **The Hainan 15th Five-Year Plan outline's indicator table has three footnotes; skip them and you take the wrong numbers.** The outline (琼府〔2026〕10号) Box 1 lists 24 headline indicators under a "2025" column header, but footnote ② states that the 6 rows marked with * are 2024 data: labour productivity growth 1.9, practising physicians per 1,000 population 2.78, registered nurses 4.02, life expectancy 80.5, non-fossil share of energy consumption 20.9, comprehensive energy production capacity 10.8647 million tonnes of standard coal. Footnote ③ explains that the share of good-quality water bodies has no 2025 current value because aquatic-ecology monitoring content was added and comprehensive monitoring is under way per Ministry of Ecology and Environment deployment. Indicator 14, "increase in the under-3 childcare enrolment rate", has neither a base value nor a 2030 target — only a five-year cumulative "8 or more" percentage points. The outline's full text is a .doc attachment on the government website's notice page; the notice body is only 685 characters, marked "此文有删减", and contains no indicator table.
+- **Hainan's 2025 goods trade growth was -0.7%, against a 15th Five-Year Plan target of +10% a year.** This is the only negative base in that opening-indicator group (the same table shows services trade +22.1% in 2025 against a 20% annual target; actual FDI +19.9% against 10%; 2.712 million inbound/outbound person-trips against 5.2 million by 2030). The 14th Five-Year Plan chapter gives goods trade annual growth of 24.1%, so 2025 was a clear deceleration. If you use a trade policy DID, put that deceleration into the base period or the synthetic-control fitting period.
+- **Five of the 15th Five-Year Plan's 8 binding indicators have no numeric 2030 target.** CO2 emissions per unit of GDP, city/county annual mean PM2.5, the share of good-quality water bodies, the non-fossil share of energy consumption and comprehensive grain production capacity are all written as "完成国家下达目标" or "完成经国家审核衔接后确定的目标" — Hainan published no number of its own; CO2 and the water-body share do not even have a 2025 base value. Of the 24 indicators, the 18 with concrete 2030 values are the ones you can assess target attainment on (15 of the 16 anticipatory indicators, excluding indicator 14, plus 3 binding ones: mean years of schooling for the working-age population 11.8, forest coverage ≥62%, comprehensive energy production capacity 18 million tonnes of standard coal). State explicitly in the research design which indicators you excluded for lack of a target.
+- **Hainan Daily's one-year-after-customs-closure figures are 10× larger in the body text than in the same issue's infographic and the government transcript.** The 2026-12-18 page 3 body text gives "zero-tariff" beneficiary goods value of CNY 386.4 billion, processing-value-added duty-free domestic sales of CNY 10.33 billion and 27.22 million inbound/outbound person-trips. The infographic in the same PDF says CNY 38.64 billion and CNY 1.03 billion; the Hainan provincial government's 2026-12-17 press conference transcript and the People's Daily Online reprint say CNY 38.64 billion, CNY 1.03 billion and 2.722 million trips. The CNY 61.364 million in tariff relief agrees in both places, so this is not a wholesale decimal shift. The same page has a second definition conflict: the body says "Hainan firms' goods trade CNY 368.51 billion, up 40.53%", the infographic says "total goods trade CNY 343.5 billion, up 40.5%", and the government transcript says CNY 343.5 billion. Take customs-closure figures from the government press conference transcript every time. The three publication points have different statistical cut-offs (the half-year press conference to 2026-05-31, the NPC law-enforcement inspection group report to 2026-09-30, the one-year press conference to 2026-11-30), so unify the cut-off before splicing a series.
+- **The free-trade-port statistical monitoring system publishes its 72-indicator framework, but the data is "not for external release".** 《海南自由贸易港建设统计监测制度》 is 国统字〔2024〕37号, issued by the National Bureau of Statistics in April 2024 and valid to April 2027. Its monitoring scope is the whole of Hainan Island, in practice all of Hainan province. It has 1 comprehensive table with 72 indicators (codes 01–72) plus 28 departmental tables (区监 HN302–HN329, reported by 28 bodies from the provincial Party committee talent bureau, the provincial high court and the provincial development and reform commission through to Haikou Customs and the provincial tax bureau), annual plus semi-annual. The system text, the Chapter 4 indicator definitions and the Chapter 5 2025 reference targets are all public, but General Note (7) states that "本制度取得的统计资料主要用于海南自由贸易港建设统计监测分析，暂不对外发布". So the system is usable as an authoritative source for the indicator framework and the definitions, not as a data source — the values for those 72 indicators have to be found in each department's own public channels. The data-source clause names the Hainan provincial bureau of statistics, the NBS Hainan survey team and relevant provincial departments, with no new statistical surveys, meaning every indicator is a reorganisation of existing statistics. Two traps: it is posted under Sanya municipal bureau of statistics' "统计调查制度" column and is easily mistaken for a Sanya-only system; and the Chapter 5 reference targets are 2025 values drawn from the 14th Five-Year Plan outline and departmental plans, so they are now out of date and are a different system from the 15th Five-Year Plan outline's Box 1 2030 targets — of the 72, only 41 have numeric values, the other 31 being written as "监测指标", "逐年增加" or "完成年度目标", none of which supports an attainment calculation.
+- **Where Hainan departmental statistics overlap the bureau's, they may not be published without agreement.** Article 13 of 《海南省统计管理规定》 (second revision 2023-07-21 by the 5th session of the 7th provincial People's Congress Standing Committee, effective 2023-08-01) requires that statistics a department obtains from its own survey be published by that department, copied to the same-level statistical agency beforehand; where they overlap or intersect the agency's data, the two must agree on indicator meaning, survey method and calculation method, and **may not be published without agreement**; and news, publishing and similar bodies must keep their published statistics consistent with the original. Article 15 requires that performance evaluations involving current statistical indicators use only data approved by the same-level statistical agency. This is the legal background to the Hainan Daily 10× discrepancy above, and the basis for judging whether a departmental figure can be cited. Article 14 also provides a legitimate channel: any unit or individual may ask the statistical agency or the relevant department for statistical data, and they must provide what is publishable **free of charge** — try that route before concluding the data is unobtainable.
+- **Hainan's public satisfaction surveys publish their design and sample quotas, but the raw data is confidential and the small counties get only 121 responses.** The Hainan bureau of statistics' "统计知识 → 统计制度" column publishes the design for a batch of surveys: public safety perception (2025 design), food-safety satisfaction (2025), tourism-service satisfaction (2026), public environmental satisfaction (2022), Sanya urban-greening satisfaction (2025) and "谁执法谁普法" duty-report public satisfaction (2026) — sampling method and sample quotas included. The 2025 public safety survey targets 8,470 responses province-wide, urban:rural about 63:37, by computer-assisted telephone interviewing (CATI) of residents aged 16 and over, fielded January–March 2026. But clause 8 of the design states that the raw data, findings and survey materials must be kept confidential and may not be released. Quotas by city/county: 海口 2,299 (秀英 484, 龙华 605, 琼山 484, 美兰 726); 三亚 968 (海棠 121, 吉阳 363, 天涯 363, 崖州 121); 儋州 726; 文昌 / 琼海 / 万宁 484 each; 澄迈 / 临高 / 东方 / 乐东 / 陵水 363 each; 定安 / 屯昌 / 昌江 242 each; **五指山 / 琼中 / 保亭 / 白沙 only 121 each**. That covers 18 units — **三沙市 is not in the sampling frame at all**. Use these real quotas for your power analysis rather than assuming a few hundred per unit.
+- **The comprehensive performance-appraisal social evaluation publishes its dimensions but not its results.** 《2022年度海南省直机关和市县综合绩效考核社会评价调查方案》 gives the full set: 6 dimensions for provincial organs (work style, fulfilling duties, delivering for the public, serving market entities, law-based administration, integrity) and 13 for city/county Party committees and governments (work style, fulfilling duties, law-based administration, delivering for the public, serving market entities, livelihood, environmental protection, business environment, rural revitalisation, infrastructure, grassroots Party building, Party conduct and clean government, public safety). The method is a hundred-person appraisal, with open evaluation and public satisfaction measurement each worth 50% of the composite score — open evaluation draws randomly from a departmental roster for face-to-face interviews, while the satisfaction measurement draws management and service subjects from each appraised unit's roster and **draws the general public randomly from the province's mobile subscribers, interviewed via the 12340 public-opinion hotline**. But clause 6 states the results are for the provincial comprehensive performance-appraisal leading group's office only and are not released to the appraised units or the public. The 13 dimensions are usable as a reference framework for an official performance indicator system; the actual scores are not obtainable.
+- **A published statistical system does not mean published data — the "statistical data submission and release" clause differs from system to system.** The 40 systems and designs in the column above each carry a seven-part summary, and part 7 determines availability, with wording that varies widely. Three verified examples: 《海南省新型离岸国际贸易统计报表制度》 says the monthly and annual headline data "可与省统计局等部门进行共享" with external release governed by the Statistics Law; the public safety survey design says the raw data "不得对外提供、泄露"; and the comprehensive performance-appraisal social evaluation says the results are "不对各被评单位及社会公布". Three wordings, three completely different availability outcomes — read part 7 for each one rather than assuming that a published system implies obtainable data. Also, the column gives a seven-part summary without report forms or indicator definitions; for the forms you need the full system text (such as the 国统字〔2024〕37号 .doc). The national statistical reporting systems on page 2 of the column (fixed-asset investment, real estate development, industry, energy, enterprise R&D, enterprise innovation) are still the 2021 editions and the GDP accounting system is the 2019 edition — state the edition year when citing.
+- **Hainan coverage is still unverified for two surveys, CMDS and CEPS.** CEPS has published only its sampling-frame structure (15 of 2,870 counties nationwide, 3 of 18 in Shanghai, 10 of the 107 high-inflow counties) and never the province list for its 28 sampled counties; CMDS nominally covers Hainan but samples by destination weight, not equal probability by province. Both have to be asked about directly.
+- **The judgments database is severely incomplete.** Published volume fell from 19.2 million in 2020 to 5.11 million in 2023, upload rates vary enormously across courts, and some cases are silently removed. Empirical judicial research must handle the missingness explicitly — "not found" is not "did not happen".
+- **The Hainan Department of Ecology and Environment's monthly report is a PDF, not a data table.** A 19-unit monthly environmental-quality panel means transcribing from the PDF or writing a parser, and that collection cost belongs in the research design; the homepage live AQI table lists only 13 units and cannot be treated as the full sample.
+- This is a static catalogue and does not fetch anything over the network. When it says whether something is obtainable, that is an inference from the catalogue, not a guarantee; conditionally-open data is reviewed by the data owner.
+- City/county budget final accounts and 12345 sub-platform data have no unified entry point, so budget the collection cost into the proposal's research design.
+- The business-environment evaluation indicator system's master table circulates on commercial document sites; the official original has to be requested from the provincial business environment construction department. Get the official version before citing any definition.
+- The methods library is general methodological guidance, not any particular journal's submission requirements. The reporting requirements in `methods.json` come from a single journal, 《广东财经大学学报》; read your target journal's current submission guidelines before submitting.
+- The minimum sample sizes are rules of thumb, not hard thresholds. The same method has very different power under different data-generating processes, so run your own power analysis in the end.
 
 ## License
 
