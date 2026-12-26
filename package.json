@@ -1,6 +1,6 @@
 {
   "name": "hainan-pa-data",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
   "type": "module",
   "description": "Data source navigator for empirical public administration research — an MCP server. Local stdio via server.py, remote via Cloudflare Worker (worker/src/index.js).",
