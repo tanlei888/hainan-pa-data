@@ -23,10 +23,13 @@ import methodsDoc from "../../data/methods.json" with { type: "json" };
 import diagnosticsDoc from "../../data/diagnostics.json" with { type: "json" };
 
 const SERVER_NAME = "hainan-pa-data";
-const SERVER_VERSION = "0.20.0";
+const SERVER_VERSION = "0.21.0";
 
 const SUPPORTED_PROTOCOLS = ["2026-07-28", "2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL = "2025-06-18";
+
+const INSTRUCTIONS =
+  "海南公共管理实证研究数据源目录（只读）。选题/开题前先用 assess_feasibility 判断数据可得性；找数据源用 find_data_sources，拿到 id 后用 get_source 看完整条目与注意事项；引用任何统计数字前先用 list_pitfalls 核对口径（默认返回精简列表，detail=true 取全文）；做市县面板前先调 list_cities；选方法用 recommend_method + get_method；结果不显著用 diagnose_insignificance。目录只收官方或权威机构发布、可回溯核验的数据源；每条带 evidence_url 与 verified 日期，引用前回原出处复核。";
 
 const MCP_PATH = "/mcp";
 const HEALTH_PATH = "/healthz";
@@ -360,7 +363,34 @@ function toolGetSource(args) {
   const sid = args.source_id ?? "";
   const found = SOURCES.find((s) => s.id === sid);
   if (found) return ok(found);
-  return err(`没有 id 为 '${sid}' 的数据源。可用 id：` + SOURCES.map((s) => s.id).join("、"));
+  const needle = String(sid).toLowerCase();
+  const similar = SOURCES
+    .filter((s) => needle && (s.id.includes(needle) || needle.includes(s.id)))
+    .slice(0, 5)
+    .map((s) => s.id);
+  const hint = similar.length
+    ? "相近的 id：" + similar.join("、") + "。"
+    : "先用 find_data_sources 按关键词查，拿到 id 再调本工具。";
+  return err(`没有 id 为 '${sid}' 的数据源。${hint}`);
+}
+
+const SLIM_PITFALL_KEYS = ["id", "title", "severity", "topics", "verified"];
+
+/** 口径坑的列表视图：只给判断相关性所需的，detail=true 才给全文。 */
+function slimPitfall(p) {
+  const out = {};
+  for (const k of SLIM_PITFALL_KEYS) if (k in p) out[k] = p[k];
+  return out;
+}
+
+const PITFALL_DEFAULT_LIMIT = 30;
+const PITFALL_MAX_LIMIT = 200;
+
+/** 解析 limit 参数；合法返回钳制后的值，非法返回 null。 */
+function parseLimit(raw) {
+  if (raw === undefined || raw === null) return PITFALL_DEFAULT_LIMIT;
+  if (!Number.isInteger(raw) || raw < 1) return null;
+  return Math.min(raw, PITFALL_MAX_LIMIT);
 }
 
 function toolListPitfalls(args) {
@@ -373,6 +403,12 @@ function toolListPitfalls(args) {
     return err("severity 只能是 high / medium / low，或不传。");
   }
 
+  const limit = parseLimit(args.limit);
+  if (limit === null) {
+    return err(`limit 必须是 1–${PITFALL_MAX_LIMIT} 的整数，或不传（默认 ${PITFALL_DEFAULT_LIMIT}）。`);
+  }
+  const detail = args.detail === true;
+
   const keyword = args.keyword ?? "";
   const hits = [];
   PITFALLS.forEach((p, i) => {
@@ -382,12 +418,23 @@ function toolListPitfalls(args) {
     hits.push(p);
   });
 
-  return ok({
-    query: { topic: topic || "all", severity: severity || "any", keyword },
+  const page = hits.slice(0, limit);
+  const result = {
+    query: { topic: topic || "all", severity: severity || "any", keyword, limit, detail },
     match_count: hits.length,
-    pitfalls: hits,
+    returned_count: page.length,
+    pitfalls: detail ? page : page.map(slimPitfall),
     note: pitfallsDoc.meta?.how_to_use,
-  });
+  };
+  if (hits.length > page.length) {
+    result.hint =
+      `还有 ${hits.length - page.length} 条未返回。用 topic/severity/keyword 缩小范围，` +
+      `或加大 limit（上限 ${PITFALL_MAX_LIMIT}）。`;
+  }
+  if (!detail) {
+    result.detail_hint = "当前是精简列表（id/标题/严重程度/方向）；传 detail=true 返回错误做法、正确做法与原始出处全文。";
+  }
+  return ok(result);
 }
 
 function toolListJournals(args) {
@@ -656,12 +703,14 @@ const TOOLS = [
     name: "list_topics",
     description:
       "列出海南公共管理实证研究的几个方向（政策文本量化、营商环境与数字政府、社会保障、应急管理、土地资源管理），以及每个方向下有多少个免费数据源。",
+    annotations: { readOnlyHint: true, openWorldHint: false },
     inputSchema: { type: "object", properties: {} },
   },
   {
     name: "find_data_sources",
     description:
       "按方向、关键词、分析单位、数据范围查数据源。返回粒度、时间跨度、获取方式、注意事项数量。买来的二手数据包不在目录内。加 unit_of_analysis=city-county 可以只留下真能下到 19 个市县的源；加 scope=hainan 可以只留海南本地源（默认含国家级与国际源）。",
+    annotations: { readOnlyHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -693,12 +742,14 @@ const TOOLS = [
     name: "list_cities",
     description:
       "海南 19 个市、县、自治县名单，官方经济圈分组（海口经济圈/三亚经济圈/儋洋经济圈/滨海城市带/中部生态保育区，可直接当区域变量），以及哪些数据源真能下到市县级。做市县面板前先调这个。",
+    annotations: { readOnlyHint: true, openWorldHint: false },
     inputSchema: { type: "object", properties: {} },
   },
   {
     name: "get_source",
     description:
       "按 id 取某个数据源的完整条目，含字段清单、适用选题、全部注意事项、口径警告、原始出处与核验日期。",
+    annotations: { readOnlyHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -713,7 +764,8 @@ const TOOLS = [
   {
     name: "list_pitfalls",
     description:
-      "列出口径坑与数据陷阱：同一指标两套官方数字、初版与定稿数据混用、统计符号误读、样本过小、二手数据包不可核验等。每条给出错误做法、正确做法和原始出处。",
+      "列出口径坑与数据陷阱：同一指标两套官方数字、初版与定稿数据混用、统计符号误读、样本过小、二手数据包不可核验等。默认返回精简列表（最多 30 条），传 detail=true 返回错误做法、正确做法和原始出处全文。",
+    annotations: { readOnlyHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -724,6 +776,14 @@ const TOOLS = [
           description: "只列某一严重程度。",
         },
         keyword: { type: "string", description: "关键词，空格分隔按 AND 匹配。" },
+        limit: {
+          type: "integer", minimum: 1, maximum: 200,
+          description: "最多返回几条，默认 30，上限 200。",
+        },
+        detail: {
+          type: "boolean",
+          description: "true 时返回每条全文（detail/wrong_way/right_way/evidence_url）；默认精简列表。",
+        },
       },
     },
   },
@@ -731,6 +791,7 @@ const TOOLS = [
     name: "list_journals",
     description:
       "公共管理方向的 CSSCI（2025–2026）来源期刊。附现有开源期刊 skill 的覆盖缺口与投稿体例要求。",
+    annotations: { readOnlyHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -745,6 +806,7 @@ const TOOLS = [
     name: "assess_feasibility",
     description:
       "开题前的数据可得性预判。给出想测的变量和期望的分析单位，返回能支撑的数据源、粒度不匹配的数据源、相关口径坑，以及明确拿不到的部分（例如个体层面数据在公开渠道不存在）。",
+    annotations: { readOnlyHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -770,6 +832,7 @@ const TOOLS = [
     name: "recommend_method",
     description:
       "按研究问题类型、分析单位、是否分批实施推荐实证方法。每个方法给出样本量下限和海南特定提醒。返回前提假设数量与常见失败原因数量，完整条目用 get_method 查。政策分批实施时会给 TWFE 的警告。",
+    annotations: { readOnlyHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -806,6 +869,7 @@ const TOOLS = [
     name: "get_method",
     description:
       "按 id 取某个方法的完整条目：适用问题、需要的数据条件、样本量下限、前提假设、常见失败原因、不适用情形、海南特定提醒、软件命令、原始出处与核验日期。",
+    annotations: { readOnlyHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -822,6 +886,7 @@ const TOOLS = [
     name: "diagnose_insignificance",
     description:
       "结果不显著怎么查、怎么写。返回六步排查清单（先排除基础错误，再谈功效与设计）、三种证据状态的写法、禁止动作（涉及科研失信）、合规表述模板、统计功效要点与审稿人视角。传 staggered_treatment=true 会附交叠 DID 的特别提醒。",
+    annotations: { readOnlyHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -882,6 +947,7 @@ function dispatch(msg) {
       protocolVersion: proto,
       capabilities: { tools: {} },
       serverInfo: { name: SERVER_NAME, version: SERVER_VERSION },
+      instructions: INSTRUCTIONS,
     });
   }
   if (method === "ping") return rpcResult(id, {});

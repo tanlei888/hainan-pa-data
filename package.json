@@ -1,12 +1,46 @@
 {
+  "author": "Tan Lei",
+  "bin": {
+    "hainan-pa-data": "bin/hainan-pa-data.mjs"
+  },
+  "bugs": {
+    "url": "https://github.com/tanlei888/hainan-pa-data/issues"
+  },
+  "description": "Data source navigator for empirical public administration research — an MCP server. 120 verifiable sources, 197 definition traps, 16 empirical methods. Zero dependencies; stdio + Streamable HTTP.",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "bin/",
+    "data/",
+    "worker/src/",
+    "server.py",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/tanlei888/hainan-pa-data",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "public-administration",
+    "china-data",
+    "empirical-research",
+    "data-sources"
+  ],
+  "license": "MIT",
   "name": "hainan-pa-data",
-  "version": "0.20.0",
-  "private": true,
-  "type": "module",
-  "description": "Data source navigator for empirical public administration research — an MCP server. Local stdio via server.py, remote via Cloudflare Worker (worker/src/index.js).",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tanlei888/hainan-pa-data.git"
+  },
   "scripts": {
-    "test": "node worker/test.mjs",
+    "deploy": "wrangler deploy",
+    "parity": "node worker/parity.mjs",
     "selftest": "python server.py --selftest",
-    "deploy": "wrangler deploy"
-  }
+    "test": "node worker/test.mjs"
+  },
+  "type": "module",
+  "version": "0.21.0",
+  "mcpName": "io.github.tanlei888/hainan-pa-data"
 }

@@ -25,7 +25,15 @@ Meanwhile the published numbers are full of definition traps. The same 12345 hot
 
 ## Install: local stdio
 
-Clone the repo and note the absolute path to `server.py`.
+**With Node.js 22+ (no clone):**
+
+```bash
+claude mcp add hainan-pa-data -- npx -y hainan-pa-data
+```
+
+Any stdio MCP client can use `command = "npx"`, `args = ["-y", "hainan-pa-data"]`.
+
+**With Python (clone the repo):** note the absolute path to `server.py`.
 
 **Codex** (`~/.codex/config.toml`)
 
@@ -111,13 +119,7 @@ mcp.example.com {
 
 This is what the remote build uses. The data is static JSON and the Worker is stateless, so there is **no server, no machine that has to stay on, and no domain of your own** — you get a `https://hainan-pa-data.<your-account-subdomain>.workers.dev/mcp` as soon as it deploys.
 
-**A working public endpoint**
-
-```
-https://hainan-pa-data.2517613727.workers.dev/mcp
-```
-
-Already deployed. Paste it into any remote-MCP client and it works. Read-only, public information only, no auth.
+Deploy your own and use the `workers.dev` URL Cloudflare gives you (or bind a custom domain). The endpoint is read-only and returns only public information, but it has no built-in auth — treat the URL as yours to share or not.
 
 **Option 1: connect GitHub for automatic deploys**
 
@@ -386,10 +388,12 @@ hainan-pa-data/
 ├── data/              # Five JSON data files (shared by both implementations)
 ├── worker/
 │   ├── src/index.js   # Cloudflare Worker entry point (zero dependencies)
-│   ├── test.mjs       # Worker self-test, 110 checks
+│   ├── test.mjs       # Worker self-test, 115 checks
 │   └── parity.mjs     # Parity check between the Worker and Python builds
 ├── wrangler.jsonc     # Cloudflare deployment config
-├── package.json       # Only for npm scripts, zero dependencies
+├── bin/               # npm entry point (stdio, reuses the Worker build)
+├── server.json        # MCP Registry metadata
+├── package.json       # npm package + scripts, zero dependencies
 ├── README.md
 ├── README.zh-CN.md
 ├── LICENSE
@@ -409,11 +413,11 @@ node worker/test.mjs
 node worker/parity.mjs
 ```
 
-**Local build, 97 checks**: JSON loads, structure is complete, ids are unique, fields are present, `related_topics` point at defined directions, `unit_levels` values are legal, `scope` values are legal with all three scopes populated, Hainan-local sources carry no micro units while national ones do, the city/county list has 19 unique entries, economic-circle members are all in that list, the method library's question types all point at defined types, the six-step sequence is contiguous, 10 tools are registered, key behaviours behave as expected (unknown tool errors, individual-level triggers a warning, long Chinese terms match, city/county filtering is correct, scope filtering is correct, staggered treatment triggers the TWFE warning, the six steps come back even with no arguments), plus **HTTP end-to-end** (a temporary port really receives initialize / tools/list / tools/call / batched requests / a notification-only 202).
+**Local build, 103 checks**: JSON loads, structure is complete, ids are unique, fields are present, `related_topics` point at defined directions, `unit_levels` values are legal, `scope` values are legal with all three scopes populated, Hainan-local sources carry no micro units while national ones do, the city/county list has 19 unique entries, economic-circle members are all in that list, the method library's question types all point at defined types, the six-step sequence is contiguous, 10 tools are registered, key behaviours behave as expected (unknown tool errors, individual-level triggers a warning, long Chinese terms match, city/county filtering is correct, scope filtering is correct, staggered treatment triggers the TWFE warning, the six steps come back even with no arguments), plus **HTTP end-to-end** (a temporary port really receives initialize / tools/list / tools/call / batched requests / a notification-only 202).
 
-**Worker build, 110 checks**: everything above, plus `fetch`-handler end-to-end (healthz, Origin allowlist, 405 / 204 / 404 / 400) and a CPU budget measurement — the slowest tool on this machine is `list_pitfalls` at about 1.5 ms, under a fifth of the free tier's 10 ms per-request budget (Workers CPUs are usually slower than a desktop, but there is plenty of headroom). Bundled size is 1552 KB / 354 KB gzipped.
+**Worker build, 115 checks**: everything above, plus `fetch`-handler end-to-end (healthz, Origin allowlist, 405 / 204 / 404 / 400) and a CPU budget measurement — the slowest tool on this machine is `list_pitfalls` at about 1.5 ms, under a fifth of the free tier's 10 ms per-request budget (Workers CPUs are usually slower than a desktop, but there is plenty of headroom). Bundled size is 1552 KB / 354 KB gzipped.
 
-**Parity, 53 cases**: calls all 10 tools on both builds with the same inputs and compares the output byte for byte, including the various error messages.
+**Parity, 59 cases**: calls all 10 tools on both builds with the same inputs and compares the output byte for byte, including the various error messages.
 
 ## How to add a data source
 

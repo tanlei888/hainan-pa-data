@@ -93,6 +93,7 @@ let d = dispatch({
 check("initialize 回请求的协议版本", d.result.protocolVersion === "2025-06-18");
 check("initialize 回 serverInfo", d.result.serverInfo.name === "hainan-pa-data");
 check("initialize 回 tools 能力", Boolean(d.result.capabilities.tools));
+check("initialize 回 instructions", typeof d.result.instructions === "string" && d.result.instructions.length > 0);
 d = dispatch({
   jsonrpc: "2.0", id: 2, method: "initialize",
   params: { protocolVersion: "1999-01-01" },
@@ -182,6 +183,15 @@ check(
   "非法 severity 返回 isError",
   isError(HANDLERS.list_pitfalls({ severity: "nonsense" })),
 );
+r = parse(HANDLERS.list_pitfalls({}));
+check("list_pitfalls 默认限 30 条精简列表",
+  r.returned_count === 30 && r.match_count > 30 && !("detail" in r.pitfalls[0]));
+r = parse(HANDLERS.list_pitfalls({ keyword: "12345", detail: true }));
+check("list_pitfalls detail=true 给全文",
+  r.pitfalls.length > 0 && typeof r.pitfalls[0].right_way === "string");
+check("非法 limit 返回 isError", isError(HANDLERS.list_pitfalls({ limit: 0 })));
+check("工具都标 readOnlyHint",
+  TOOLS.every((t) => t.annotations?.readOnlyHint === true));
 
 r = parse(HANDLERS.list_journals({}));
 check("list_journals 有期刊", r.journals.length > 0);

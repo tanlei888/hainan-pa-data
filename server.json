@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "description": "Data sources, definition traps and methods for empirical public administration research.",
+  "name": "io.github.tanlei888/hainan-pa-data",
+  "packages": [
+    {
+      "identifier": "hainan-pa-data",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.21.0"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/tanlei888/hainan-pa-data"
+  },
+  "version": "0.21.0"
+}

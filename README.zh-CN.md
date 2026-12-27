@@ -25,7 +25,15 @@
 
 ## 安装：本地 stdio
 
-把仓库克隆到本地，记下 `server.py` 的绝对路径。
+**有 Node.js 22+（不用克隆）：**
+
+```bash
+claude mcp add hainan-pa-data -- npx -y hainan-pa-data
+```
+
+任何 stdio MCP 客户端都可以用 `command = "npx"`、`args = ["-y", "hainan-pa-data"]`。
+
+**用 Python（克隆仓库）：**记下 `server.py` 的绝对路径。
 
 **Codex**（`~/.codex/config.toml`）
 
@@ -112,13 +120,7 @@ mcp.example.com {
 
 远程版用这个。数据是静态 JSON，Worker 无状态，所以**不需要服务器、不需要机器一直开机、也不需要自备域名**——部署完自动拿到一个 `https://hainan-pa-data.<你的账号子域名>.workers.dev/mcp`。
 
-**现成可用的公共端点**
-
-```
-https://hainan-pa-data.2517613727.workers.dev/mcp
-```
-
-已经部署好，填进任何支持远程 MCP 的客户端就能用。接口只读、只返回公开信息，无鉴权。
+部署完用 Cloudflare 给你的 `workers.dev` 地址（或绑自定义域名）。接口只读、只返回公开信息，但没有内置鉴权——地址分享给谁由你决定。
 
 **方式一：连 GitHub 自动部署**
 
@@ -387,10 +389,12 @@ hainan-pa-data/
 ├── data/              # 五个 JSON 数据文件（两个实现共用）
 ├── worker/
 │   ├── src/index.js   # Cloudflare Worker 版入口（零依赖）
-│   ├── test.mjs       # Worker 版自检，110 项
+│   ├── test.mjs       # Worker 版自检，115 项
 │   └── parity.mjs     # Worker 与 Python 版的一致性对照
 ├── wrangler.jsonc     # Cloudflare 部署配置
-├── package.json       # 只为 npm 脚本，零依赖
+├── bin/               # npm 入口（stdio，复用 Worker 版实现）
+├── server.json        # MCP Registry 元数据
+├── package.json       # npm 包与脚本，零依赖
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -409,11 +413,11 @@ node worker/test.mjs
 node worker/parity.mjs
 ```
 
-**本地版 97 项**：JSON 能加载、结构完整、id 无重复、字段齐全、`related_topics` 指向已定义方向、`unit_levels` 取值合法、`scope` 取值合法且三种范围都有源、海南本地源不含微观单位而国家级源里有、市县名单 19 个且无重复、经济圈成员都在名单内、方法库的前提问答类型都指向已定义类型、六步排查序号连续、10 个工具已注册、关键行为符合预期（未知工具报错、个体层面触发警告、中文长词能匹配、市县筛选正确、scope 筛选正确、分批实施触发 TWFE 警告、不传参数也能返回六步），以及 **HTTP 端到端**（起临时端口真发 initialize / tools/list / tools/call / 批量请求 / 只含通知的 202）。
+**本地版 103 项**：JSON 能加载、结构完整、id 无重复、字段齐全、`related_topics` 指向已定义方向、`unit_levels` 取值合法、`scope` 取值合法且三种范围都有源、海南本地源不含微观单位而国家级源里有、市县名单 19 个且无重复、经济圈成员都在名单内、方法库的前提问答类型都指向已定义类型、六步排查序号连续、10 个工具已注册、关键行为符合预期（未知工具报错、个体层面触发警告、中文长词能匹配、市县筛选正确、scope 筛选正确、分批实施触发 TWFE 警告、不传参数也能返回六步），以及 **HTTP 端到端**（起临时端口真发 initialize / tools/list / tools/call / 批量请求 / 只含通知的 202）。
 
-**Worker 版 110 项**：同样覆盖上面这些，另外加了 `fetch` 处理器的端到端（healthz、Origin 白名单、405 / 204 / 404 / 400）和 CPU 预算实测——本机最慢的工具是 `list_pitfalls` 约 1.5 ms，占免费版每请求 10 ms 预算的不到五分之一（Workers 的 CPU 通常比桌面慢，但仍很宽裕）。打包后 1552 KB / gzip 354 KB。
+**Worker 版 115 项**：同样覆盖上面这些，另外加了 `fetch` 处理器的端到端（healthz、Origin 白名单、405 / 204 / 404 / 400）和 CPU 预算实测——本机最慢的工具是 `list_pitfalls` 约 1.5 ms，占免费版每请求 10 ms 预算的不到五分之一（Workers 的 CPU 通常比桌面慢，但仍很宽裕）。打包后 1552 KB / gzip 354 KB。
 
-**一致性对照 53 个用例**：对同一组输入分别调两边的 10 个工具，逐字比较输出，含各类报错文案。
+**一致性对照 59 个用例**：对同一组输入分别调两边的 10 个工具，逐字比较输出，含各类报错文案。
 
 ## 怎么加一个数据源
 
